@@ -10,14 +10,49 @@
 
 set -e
 
-# Check if tool ID is provided
-if [ -z "$1" ]; then
-    echo "Usage: ./create-tool.sh <tool-id>"
-    echo "Example: ./create-tool.sh my_new_tool"
+FORMATTER=false
+TOOL_ID=""
+
+usage() {
+    echo "Usage: ./new-tool.sh [--formatter] <tool-id>"
+    echo ""
+    echo "Options:"
+    echo "  --formatter    Scaffold a formatter tool (uses the shared FormatterView)"
+    echo "  -h, --help     Show this help message"
+    echo ""
+    echo "Examples:"
+    echo "  ./new-tool.sh my_new_tool"
+    echo "  ./new-tool.sh --formatter xml_formatter"
+}
+
+# Parse arguments
+while [ $# -gt 0 ]; do
+    case "$1" in
+        --formatter)
+            FORMATTER=true
+            shift
+            ;;
+        -h|--help)
+            usage
+            exit 0
+            ;;
+        -*)
+            echo "Unknown option: $1"
+            usage
+            exit 1
+            ;;
+        *)
+            TOOL_ID="$1"
+            shift
+            ;;
+    esac
+done
+
+if [ -z "$TOOL_ID" ]; then
+    usage
     exit 1
 fi
 
-TOOL_ID="$1"
 TOOL_ID_UPPER=$(echo "$TOOL_ID" | tr '[:lower:]' '[:upper:]')
 TOOL_ID_PASCAL=$(echo "$TOOL_ID" | sed -r 's/(^|_)([a-z])/\U\2/g')
 TOOL_ID_WIDGET="${TOOL_ID_PASCAL}Widget"
@@ -30,13 +65,52 @@ if [ -d "$TOOL_DIR" ]; then
     exit 1
 fi
 
-echo "Creating tool: $TOOL_ID"
+# Formatter tools depend on the shared formatter framework
+if [ "$FORMATTER" = true ] && [ ! -f "src/formatters/formatter.rs" ]; then
+    echo "Error: src/formatters/formatter.rs not found. The formatter framework must exist before adding formatters."
+    exit 1
+fi
+
+if [ "$FORMATTER" = true ]; then
+    echo "Creating formatter tool: $TOOL_ID"
+else
+    echo "Creating tool: $TOOL_ID"
+fi
 echo ""
 
 # MARK: Create tool directory
 mkdir -p "$TOOL_DIR"
 
 # MARK: Create mod.rs
+if [ "$FORMATTER" = true ]; then
+cat > "$TOOL_DIR/mod.rs" << EOF
+/*
+ * mod.rs
+ *
+ * Copyright (C) 2025 Alessandro Iepure
+ * SPDX-License-Identifier: GPL-3.0-or-later
+*/
+
+use crate::define_tool;
+use crate::formatters::FormatterView;
+use crate::tools::macros::ToolCategory;
+use gtk::prelude::*;
+
+mod $TOOL_ID;
+use $TOOL_ID::$TOOL_ID_PASCAL;
+use gettextrs::pgettext;
+
+define_tool!(
+    create: || FormatterView::new(Box::new($TOOL_ID_PASCAL)).upcast(),
+    id: "$TOOL_ID",
+    title: pgettext("Tool Title", ""),  // TODO: add title
+    description: pgettext("Tool Description", ""), // TODO: add description
+    sidebar_title: None, // Some(pgettext("Tool Sidebar Title", "")),
+    category: &ToolCategory::Formatters,
+    keywords: ["".to_string()], // TODO: add keywords
+);
+EOF
+else
 cat > "$TOOL_DIR/mod.rs" << EOF
 /*
  * mod.rs
@@ -47,13 +121,14 @@ cat > "$TOOL_DIR/mod.rs" << EOF
 
 use crate::define_tool;
 use crate::tools::macros::ToolCategory;
+use gtk::prelude::*;
 
 mod $TOOL_ID;
 pub use $TOOL_ID::$TOOL_ID_WIDGET;
 use gettextrs::pgettext;
 
 define_tool!(
-    widget: $TOOL_ID_WIDGET,
+    create: || $TOOL_ID_WIDGET::new().upcast(),
     id: "$TOOL_ID",
     title: pgettext("Tool Title", ""),  // TODO: add title
     description: pgettext("Tool Description", ""), // TODO: add description
@@ -62,9 +137,60 @@ define_tool!(
     keywords: ["".to_string()], // TODO: add keywords
 );
 EOF
+fi
 echo "$TOOL_DIR/mod.rs: file created."
 
 # MARK: Create rust file
+if [ "$FORMATTER" = true ]; then
+cat > "$TOOL_DIR/$TOOL_ID.rs" << EOF
+/*
+ * $TOOL_ID.rs
+ *
+ * Copyright (C) 2025 Alessandro Iepure
+ * SPDX-License-Identifier: GPL-3.0-or-later
+*/
+
+use gettextrs::{gettext, pgettext};
+
+use crate::formatters::Formatter;
+
+pub struct $TOOL_ID_PASCAL;
+
+impl Formatter for $TOOL_ID_PASCAL {
+    fn format(&self, text: &str, indents: u32) -> Result<String, String> {
+        // TODO: implement the formatting logic
+        Err(gettext("Not implemented"))
+    }
+
+    fn syntax_language(&self) -> Option<&'static str> {
+        // TODO: set the sourceview language id, or None to disable highlighting
+        None
+    }
+
+    fn show_line_numbers(&self) -> bool {
+        // TODO: set line numbers visibility
+        true
+    }
+
+    fn open_dialog_filter_extensions(&self) -> Option<&'static str> {
+        // TODO: comma-separated list of extensions, or None to show all files
+        None
+    }
+
+    fn action_button_label(&self) -> String {
+        pgettext("verb/action", "Format").to_string()
+    }
+
+    fn text_area_title(&self) -> String {
+        gettext("").to_string() // TODO: add text area title
+    }
+
+    fn show_tool_options(&self) -> bool {
+        false
+    }
+}
+EOF
+else
 cat > "$TOOL_DIR/$TOOL_ID.rs" << EOF
 /*
  * $TOOL_ID.rs
@@ -141,7 +267,7 @@ mod imp {
             SIGNALS
         }
     }
-    
+
     impl WidgetImpl for $TOOL_ID_WIDGET {}
     impl BinImpl for $TOOL_ID_WIDGET {}
 }
@@ -158,9 +284,11 @@ impl $TOOL_ID_WIDGET {
     }
 }
 EOF
+fi
 echo "$TOOL_DIR/$TOOL_ID.rs: file created."
 
-# MARK: Create blueprint file
+# MARK: Create blueprint file (regular tools only; formatters reuse FormatterView)
+if [ "$FORMATTER" = false ]; then
 cat > "$TOOL_DIR/$TOOL_ID.blp" << EOF
 /*
  * $TOOL_ID.blp
@@ -205,6 +333,7 @@ template \$$TOOL_ID_WIDGET : Adw.Bin {
 }
 EOF
 echo "$TOOL_DIR/$TOOL_ID.blp: file created."
+fi
 
 # MARK: Update src/tools/mod.rs
 TOOLS_MOD="src/tools/mod.rs"
@@ -216,68 +345,68 @@ if ! grep -q "^pub mod $TOOL_ID;" "$TOOLS_MOD"; then
 fi
 
 # Add to ALL_TOOLS array
+# Add to ALL_TOOLS array
 if ! grep -q "${TOOL_ID}::${TOOL_ID_UPPER}_TOOL_METADATA" "$TOOLS_MOD"; then
-    # Add before the comment line "// TODO: add new tools here"
-    sed -i "/\/\/ TODO: add new tools here/i\        \&*${TOOL_ID}::${TOOL_ID_UPPER}_TOOL_METADATA," "$TOOLS_MOD"
+    # Insert before the closing `];` of the `vec!` inside ALL_TOOLS
+    sed -i "/pub static ALL_TOOLS/,/^    ];$/ {
+        /^    ];$/i\        \&*${TOOL_ID}::${TOOL_ID_UPPER}_TOOL_METADATA,
+    }" "$TOOLS_MOD"
 fi
 echo "$TOOLS_MOD: file updated."
 
 # MARK: Update gresource.xml
 GRESOURCE="src/devtoolbox.gresource.xml"
 
-# Add icon entry
-if ! grep -q "alias=\"${TOOL_ID}_symbolic.svg\"" "$GRESOURCE"; then
-    # Find the last tool icon line (before </gresource> in icons section)
+# Add icon entry (all tools)
+if ! grep -q "alias=\"${TOOL_ID}-symbolic.svg\"" "$GRESOURCE"; then
     sed -i "/<!-- Tool icons -->/,/<\/gresource>/ {
         /<\/gresource>/i\    <file compressed=\"true\" alias=\"${TOOL_ID}-symbolic.svg\">..\/data\/icons\/symbolic\/tools\/${TOOL_ID}-symbolic.svg<\/file>
     }" "$GRESOURCE"
 fi
 
-# Add UI entry
-if ! grep -q "tools/${TOOL_ID}/${TOOL_ID}.ui" "$GRESOURCE"; then
-    # Find the Tools comment section and add before next closing tag
-    sed -i "/<!-- Tools -->/,/^  <\/gresource>/ {
-        /^  <\/gresource>/i\    <file>tools\/${TOOL_ID}\/${TOOL_ID}.ui<\/file>
-    }" "$GRESOURCE"
+# Add UI entry (regular tools only; formatters reuse the shared formatter_view.ui)
+if [ "$FORMATTER" = false ]; then
+    if ! grep -q "tools/${TOOL_ID}/${TOOL_ID}.ui" "$GRESOURCE"; then
+        sed -i "/<!-- Tools -->/,/^  <\/gresource>/ {
+            /^  <\/gresource>/i\    <file>tools\/${TOOL_ID}\/${TOOL_ID}.ui<\/file>
+        }" "$GRESOURCE"
+    fi
 fi
 echo "$GRESOURCE: file updated."
 
-# MARK: Update src/meson.build
+# MARK: Update src/meson.build (regular tools only; formatters have no per-tool .blp)
+if [ "$FORMATTER" = false ]; then
 MESON_BUILD="src/meson.build"
 
 if ! grep -q "'tools/${TOOL_ID}/${TOOL_ID}.blp'" "$MESON_BUILD"; then
-    # Find the last line in blueprint_files that ends with .blp', and add after it
     LAST_BLUEPRINT_LINE=$(grep -n "\.blp'," "$MESON_BUILD" | tail -1 | cut -d: -f1)
     sed -i "${LAST_BLUEPRINT_LINE}a\  'tools/${TOOL_ID}/${TOOL_ID}.blp'," "$MESON_BUILD"
 fi
 echo "$MESON_BUILD: file updated."
+fi
 
 # MARK: Update gschema.xml
 GSETTINGS="data/me.iepure.devtoolbox.gschema.xml"
 
-if ! grep -q "<choice value='${TOOL_ID}'/>" "$GSETTINGS"; then
-    # Add before the </choices> tag for last-tool key
+if ! grep -q "<choice value=\"${TOOL_ID}\" />" "$GSETTINGS"; then
     sed -i "/<key name=\"last-tool\"/,/<\/choices>/ {
-        /<\/choices>/i\                <choice value=\"${TOOL_ID}\"/>
+        /<\/choices>/i\                <choice value=\"${TOOL_ID}\" />
     }" "$GSETTINGS"
 fi
 echo "$GSETTINGS: file updated."
 
-# MARK: Update src/core/window.rs
-WINDOW_RS="src/core/window.rs"
-
-if ! grep -q "\"${TOOL_ID}\"" "$WINDOW_RS"; then
-    # Find the last tool case in the match statement and add before the _ => panic line
-    sed -i "/fn create_tool_view/,/_ => {$/ {
-        /_ => {$/i\                \"${TOOL_ID}\" => {\n                    use crate::tools::${TOOL_ID}::${TOOL_ID_WIDGET};\n                    ${TOOL_ID_WIDGET}::new().upcast()\n                }
-    }" "$WINDOW_RS"
-fi
-echo "$WINDOW_RS: file updated."
-
 echo ""
-echo "Boilerplate creation for tool '$TOOL_ID' completed."
-echo "Manual steps:"
-echo "1. Add icon: data/resources/icons/symbolic/tools/${TOOL_ID}_symbolic.svg"
-echo "2. Fill in metadata in src/tools/${TOOL_ID}/mod.rs"
-echo "3. Implement tool UI in src/tools/${TOOL_ID}/${TOOL_ID}.blp"
-echo "4. Implement tool logic in src/tools/${TOOL_ID}/${TOOL_ID}.rs"
+if [ "$FORMATTER" = true ]; then
+    echo "Boilerplate creation for formatter '$TOOL_ID' completed."
+    echo "Manual steps:"
+    echo "1. Add icon: data/icons/symbolic/tools/${TOOL_ID}-symbolic.svg"
+    echo "2. Fill in metadata in src/tools/${TOOL_ID}/mod.rs"
+    echo "3. Implement the formatting logic in src/tools/${TOOL_ID}/${TOOL_ID}.rs"
+else
+    echo "Boilerplate creation for tool '$TOOL_ID' completed."
+    echo "Manual steps:"
+    echo "1. Add icon: data/icons/symbolic/tools/${TOOL_ID}-symbolic.svg"
+    echo "2. Fill in metadata in src/tools/${TOOL_ID}/mod.rs"
+    echo "3. Implement tool UI in src/tools/${TOOL_ID}/${TOOL_ID}.blp"
+    echo "4. Implement tool logic in src/tools/${TOOL_ID}/${TOOL_ID}.rs"
+fi
