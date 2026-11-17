@@ -57,6 +57,8 @@ blueprint_files = files(
   'core/widgets/actionable_entryrow/actionable_entryrow.blp',
   'core/widgets/image_area/image_area.blp',
 
+  'formatters/formatter_view.blp',
+
   'tools/cron_parser/specifier_row.blp',
 
   'tools/config_format/config_format.blp',

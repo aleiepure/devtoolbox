@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: devtoolbox\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-07-04 11:17+0200\n"
+"POT-Creation-Date: 2026-11-17 17:35+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -43,11 +43,11 @@ msgstr ""
 msgid "Window maximized"
 msgstr ""
 
-#: data/me.iepure.devtoolbox.gschema.xml:47
+#: data/me.iepure.devtoolbox.gschema.xml:49
 msgid "Last used tool"
 msgstr ""
 
-#: data/me.iepure.devtoolbox.gschema.xml:51
+#: data/me.iepure.devtoolbox.gschema.xml:53
 msgid "Sidebar open"
 msgstr ""
 
@@ -220,19 +220,19 @@ msgstr ""
 msgid "_About Dev Toolbox"
 msgstr ""
 
-#: src/core/widgets/actionable_entryrow/actionable_entryrow.blp:19
+#: src/core/widgets/actionable_entryrow/actionable_entryrow.blp:26
 msgid "Generate"
 msgstr ""
 
-#: src/core/widgets/actionable_entryrow/actionable_entryrow.blp:29
+#: src/core/widgets/actionable_entryrow/actionable_entryrow.blp:36
 msgid "Copy to Clipboard"
 msgstr ""
 
-#: src/core/widgets/actionable_entryrow/actionable_entryrow.blp:39
+#: src/core/widgets/actionable_entryrow/actionable_entryrow.blp:46
 msgid "Paste from Clipboard"
 msgstr ""
 
-#: src/core/widgets/actionable_entryrow/actionable_entryrow.blp:49
+#: src/core/widgets/actionable_entryrow/actionable_entryrow.blp:56
 msgid "Clear Field"
 msgstr ""
 
@@ -246,7 +246,8 @@ msgstr ""
 #: src/core/widgets/text_area/text_area.blp:116
 #: src/core/widgets/text_area/text_area.blp:257
 #: src/tools/cert_parse/cert_parse.blp:46
-#: src/tools/cert_parse/cert_parse.blp:164
+#: src/tools/cert_parse/cert_parse.blp:170 src/tools/hash/hash.blp:43
+#: src/tools/hash/hash.blp:217
 msgid "Open"
 msgstr ""
 
@@ -269,7 +270,7 @@ msgstr ""
 
 #: src/core/widgets/image_area/image_area.blp:250
 #: src/core/widgets/text_area/text_area.blp:256
-#: src/tools/cert_parse/cert_parse.blp:163
+#: src/tools/cert_parse/cert_parse.blp:169 src/tools/hash/hash.blp:216
 msgid "Open File"
 msgstr ""
 
@@ -290,7 +291,7 @@ msgstr ""
 
 #: src/core/widgets/image_area/image_area.rs:217
 #: src/core/widgets/text_area/text_area.rs:251
-#: src/tools/cert_parse/cert_parse.rs:128
+#: src/tools/cert_parse/cert_parse.rs:128 src/tools/hash/hash.rs:133
 msgctxt "File filter"
 msgid "All Files"
 msgstr ""
@@ -299,7 +300,7 @@ msgstr ""
 #: src/core/widgets/image_area/image_area.rs:242
 #: src/core/widgets/image_area/image_area.rs:369
 #: src/core/widgets/text_area/text_area.rs:276
-#: src/tools/cert_parse/cert_parse.rs:150
+#: src/tools/cert_parse/cert_parse.rs:150 src/tools/hash/hash.rs:155
 #, rust-format
 msgctxt "Error message"
 msgid "Unable to open file: {message}"
@@ -410,7 +411,7 @@ msgstr ""
 msgid "Remove from Favorites"
 msgstr ""
 
-#: src/tools/base64/base64.blp:26
+#: src/formatters/formatter_view.blp:27 src/tools/base64/base64.blp:26
 #: src/tools/color_blindness/color_blindness.blp:26
 #: src/tools/color_spaces/color_spaces.blp:26
 #: src/tools/config_format/config_format.blp:25
@@ -421,6 +422,18 @@ msgstr ""
 #: src/tools/timestamp/timestamp.blp:25 src/tools/url_enc/url_enc.blp:26
 #: src/tools/uuid/uuid.blp:26
 msgid "Options"
+msgstr ""
+
+#: src/formatters/formatter_view.blp:31
+msgid "Indents"
+msgstr ""
+
+#: src/formatters/formatter_view.blp:32
+msgid "Number of spaces to use for indentation"
+msgstr ""
+
+#: src/formatters/formatter_view.rs:169
+msgid "Formatting failed unexpectedly"
 msgstr ""
 
 #: src/tools/base64/base64.blp:29 src/tools/html_enc/html_enc.blp:28
@@ -437,7 +450,8 @@ msgid "Use URL and Filename safe alphabet"
 msgstr ""
 
 #: src/tools/base64/base64.blp:64 src/tools/config_format/config_format.blp:94
-#: src/tools/html_enc/html_enc.blp:57 src/tools/url_enc/url_enc.blp:58
+#: src/tools/hash/hash.blp:26 src/tools/html_enc/html_enc.blp:57
+#: src/tools/url_enc/url_enc.blp:58
 msgid "Input"
 msgstr ""
 
@@ -446,32 +460,32 @@ msgstr ""
 msgid "Output"
 msgstr ""
 
-#: src/tools/base64/mod.rs:18
+#: src/tools/base64/mod.rs:19
 msgctxt "Tool Title"
 msgid "Base64 Encoder & Decoder"
 msgstr ""
 
-#: src/tools/base64/mod.rs:19
+#: src/tools/base64/mod.rs:20
 msgctxt "Tool Description"
 msgid "Encode and decode text in Base64 format"
 msgstr ""
 
-#: src/tools/base64/mod.rs:20
+#: src/tools/base64/mod.rs:21
 msgctxt "Tool Sidebar Title"
 msgid "Base64"
 msgstr ""
 
-#: src/tools/base64/mod.rs:23
+#: src/tools/base64/mod.rs:24
 msgctxt "Keyword"
 msgid "string"
 msgstr ""
 
-#: src/tools/base64/mod.rs:24 src/tools/html_enc/mod.rs:25
+#: src/tools/base64/mod.rs:25 src/tools/html_enc/mod.rs:26
 msgctxt "Keyword"
 msgid "text"
 msgstr ""
 
-#: src/tools/base64/mod.rs:25
+#: src/tools/base64/mod.rs:26 src/tools/json_formatter/mod.rs:29
 msgctxt "Keyword"
 msgid "data"
 msgstr ""
@@ -568,32 +582,32 @@ msgstr ""
 msgid "Certificate Fingerprints"
 msgstr ""
 
-#: src/tools/cert_parse/mod.rs:19
+#: src/tools/cert_parse/mod.rs:20
 msgctxt "Tool Title"
 msgid "Certificate Parser"
 msgstr ""
 
-#: src/tools/cert_parse/mod.rs:20
+#: src/tools/cert_parse/mod.rs:21
 msgctxt "Tool Description"
 msgid "Parse and display information from X.509 certificates"
 msgstr ""
 
-#: src/tools/cert_parse/mod.rs:29
+#: src/tools/cert_parse/mod.rs:30
 msgctxt "Keyword"
 msgid "security"
 msgstr ""
 
-#: src/tools/cert_parse/mod.rs:30
+#: src/tools/cert_parse/mod.rs:31
 msgctxt "Keyword"
 msgid "public key"
 msgstr ""
 
-#: src/tools/cert_parse/mod.rs:31
+#: src/tools/cert_parse/mod.rs:32
 msgctxt "Keyword"
 msgid "private key"
 msgstr ""
 
-#: src/tools/cert_parse/mod.rs:32
+#: src/tools/cert_parse/mod.rs:33
 msgctxt "Keyword"
 msgid "cryptography"
 msgstr ""
@@ -609,6 +623,7 @@ msgid "Could not parse certificate as DER or PEM"
 msgstr ""
 
 #: src/tools/cert_parse/parser.rs:213 src/tools/cert_parse/parser.rs:341
+#: src/tools/hash/hash.blp:183
 msgid "Algorithm"
 msgstr ""
 
@@ -845,52 +860,52 @@ msgstr ""
 msgid "Image saved"
 msgstr ""
 
-#: src/tools/color_blindness/mod.rs:18
+#: src/tools/color_blindness/mod.rs:19
 msgctxt "Tool Title"
 msgid "Color Blindness Simulation"
 msgstr ""
 
-#: src/tools/color_blindness/mod.rs:19
+#: src/tools/color_blindness/mod.rs:20
 msgctxt "Tool Description"
 msgid "Simulate color blindness effects on images"
 msgstr ""
 
-#: src/tools/color_blindness/mod.rs:20
+#: src/tools/color_blindness/mod.rs:21
 msgctxt "Tool Sidebar Title"
 msgid "Color Blindness"
 msgstr ""
 
-#: src/tools/color_blindness/mod.rs:23
+#: src/tools/color_blindness/mod.rs:24
 msgctxt "Keyword"
 msgid "simulation"
 msgstr ""
 
-#: src/tools/color_blindness/mod.rs:24
+#: src/tools/color_blindness/mod.rs:25
 msgctxt "Keyword"
 msgid "daltonism"
 msgstr ""
 
-#: src/tools/color_blindness/mod.rs:25
+#: src/tools/color_blindness/mod.rs:26
 msgctxt "Keyword"
 msgid "deficiency"
 msgstr ""
 
-#: src/tools/color_blindness/mod.rs:26
+#: src/tools/color_blindness/mod.rs:27
 msgctxt "Keyword"
 msgid "vision"
 msgstr ""
 
-#: src/tools/color_blindness/mod.rs:27
+#: src/tools/color_blindness/mod.rs:28
 msgctxt "Keyword"
 msgid "protanopia"
 msgstr ""
 
-#: src/tools/color_blindness/mod.rs:28
+#: src/tools/color_blindness/mod.rs:29
 msgctxt "Keyword"
 msgid "deuteranopia"
 msgstr ""
 
-#: src/tools/color_blindness/mod.rs:29
+#: src/tools/color_blindness/mod.rs:30
 msgctxt "Keyword"
 msgid "tritanopia"
 msgstr ""
@@ -988,28 +1003,28 @@ msgstr ""
 msgid "Lightness"
 msgstr ""
 
-#: src/tools/color_spaces/mod.rs:19
+#: src/tools/color_spaces/mod.rs:20
 msgctxt "Tool Title"
 msgid "Color Spaces"
 msgstr ""
 
-#: src/tools/color_spaces/mod.rs:20
+#: src/tools/color_spaces/mod.rs:21
 msgctxt "Tool Description"
 msgid "Convert colors between different color spaces"
 msgstr ""
 
-#: src/tools/color_spaces/mod.rs:30 src/tools/timestamp/mod.rs:25
-#: src/tools/timestamp/mod.rs:31
+#: src/tools/color_spaces/mod.rs:31 src/tools/timestamp/mod.rs:26
+#: src/tools/timestamp/mod.rs:32
 msgctxt "Keyword"
 msgid "format"
 msgstr ""
 
-#: src/tools/color_spaces/mod.rs:31
+#: src/tools/color_spaces/mod.rs:32
 msgctxt "Keyword"
 msgid "conversion"
 msgstr ""
 
-#: src/tools/color_spaces/mod.rs:32
+#: src/tools/color_spaces/mod.rs:33
 msgctxt "Keyword"
 msgid "palette"
 msgstr ""
@@ -1060,33 +1075,33 @@ msgctxt "Error message"
 msgid "Conversion Error: {error}"
 msgstr ""
 
-#: src/tools/config_format/mod.rs:20
+#: src/tools/config_format/mod.rs:21
 msgctxt "Tool Title"
 msgid "Configuration Format Converter"
 msgstr ""
 
-#: src/tools/config_format/mod.rs:21
+#: src/tools/config_format/mod.rs:22
 msgctxt "Tool Description"
 msgid "Convert configuration files between different formats"
 msgstr ""
 
-#: src/tools/config_format/mod.rs:22
+#: src/tools/config_format/mod.rs:23
 msgctxt "Tool Sidebar Title"
 msgid "Configuration Format"
 msgstr ""
 
-#: src/tools/config_format/mod.rs:25 src/tools/cron_gen/mod.rs:25
-#: src/tools/cron_parser/mod.rs:29
+#: src/tools/config_format/mod.rs:26 src/tools/cron_gen/mod.rs:26
+#: src/tools/cron_parser/mod.rs:30
 msgctxt "Keyword"
 msgid "parser"
 msgstr ""
 
-#: src/tools/config_format/mod.rs:26
+#: src/tools/config_format/mod.rs:27
 msgctxt "Keyword"
 msgid "document"
 msgstr ""
 
-#: src/tools/config_format/mod.rs:27
+#: src/tools/config_format/mod.rs:28
 msgctxt "Keyword"
 msgid "development"
 msgstr ""
@@ -1137,22 +1152,22 @@ msgstr ""
 msgid "Large"
 msgstr ""
 
-#: src/tools/contrast_check/mod.rs:18
+#: src/tools/contrast_check/mod.rs:19
 msgctxt "Tool Title"
 msgid "Contrast Checker"
 msgstr ""
 
-#: src/tools/contrast_check/mod.rs:19
+#: src/tools/contrast_check/mod.rs:20
 msgctxt "Tool Description"
 msgid "Check color combinations for WCAG compliance"
 msgstr ""
 
-#: src/tools/contrast_check/mod.rs:23
+#: src/tools/contrast_check/mod.rs:24
 msgctxt "Keyword"
 msgid "accessibility"
 msgstr ""
 
-#: src/tools/contrast_check/mod.rs:24
+#: src/tools/contrast_check/mod.rs:25
 msgctxt "Keyword"
 msgid "ratio"
 msgstr ""
@@ -1454,39 +1469,39 @@ msgstr ""
 msgid "Select days of week"
 msgstr ""
 
-#: src/tools/cron_gen/mod.rs:19
+#: src/tools/cron_gen/mod.rs:20
 msgctxt "Tool Title"
 msgid "CRON Expressions"
 msgstr ""
 
-#: src/tools/cron_gen/mod.rs:20
+#: src/tools/cron_gen/mod.rs:21
 msgctxt "Tool Description"
 msgid "Generate CRON expressions"
 msgstr ""
 
-#: src/tools/cron_gen/mod.rs:24 src/tools/cron_parser/mod.rs:28
+#: src/tools/cron_gen/mod.rs:25 src/tools/cron_parser/mod.rs:29
 msgctxt "Keyword"
 msgid "schedule"
 msgstr ""
 
-#: src/tools/cron_gen/mod.rs:26
+#: src/tools/cron_gen/mod.rs:27
 msgctxt "Keyword"
 msgid "convert"
 msgstr ""
 
-#: src/tools/cron_gen/mod.rs:27 src/tools/cron_parser/mod.rs:30
-#: src/tools/timestamp/mod.rs:24
+#: src/tools/cron_gen/mod.rs:28 src/tools/cron_parser/mod.rs:31
+#: src/tools/timestamp/mod.rs:25
 msgctxt "Keyword"
 msgid "time"
 msgstr ""
 
-#: src/tools/cron_gen/mod.rs:28 src/tools/cron_parser/mod.rs:31
-#: src/tools/timestamp/mod.rs:30
+#: src/tools/cron_gen/mod.rs:29 src/tools/cron_parser/mod.rs:32
+#: src/tools/timestamp/mod.rs:31
 msgctxt "Keyword"
 msgid "date"
 msgstr ""
 
-#: src/tools/cron_gen/mod.rs:29 src/tools/cron_parser/mod.rs:32
+#: src/tools/cron_gen/mod.rs:30 src/tools/cron_parser/mod.rs:33
 msgctxt "Keyword"
 msgid "job"
 msgstr ""
@@ -1780,12 +1795,12 @@ msgstr ""
 msgid "Copied to Clipboard"
 msgstr ""
 
-#: src/tools/cron_parser/mod.rs:22
+#: src/tools/cron_parser/mod.rs:23
 msgctxt "Tool Title"
 msgid "CRON Parser"
 msgstr ""
 
-#: src/tools/cron_parser/mod.rs:23
+#: src/tools/cron_parser/mod.rs:24
 msgctxt "Tool Description"
 msgid "Convert CRON expressions to human-readable format"
 msgstr ""
@@ -1794,38 +1809,200 @@ msgstr ""
 msgid "Example"
 msgstr ""
 
+#: src/tools/hash/hash.blp:29
+msgid "File"
+msgstr ""
+
+#: src/tools/hash/hash.blp:30
+msgid "Open a file to hash"
+msgstr ""
+
+#: src/tools/hash/hash.blp:54
+msgid "Hashes"
+msgstr ""
+
+#: src/tools/hash/hash.blp:102
+msgid "Validation"
+msgstr ""
+
+#: src/tools/hash/hash.blp:118
+msgid "The calculated hash matches the known hash"
+msgstr ""
+
+#: src/tools/hash/hash.blp:129
+msgid "Valid"
+msgstr ""
+
+#: src/tools/hash/hash.blp:140
+msgid "The calculated hash does not match the known hash"
+msgstr ""
+
+#: src/tools/hash/hash.blp:151
+msgid "Invalid"
+msgstr ""
+
+#: src/tools/hash/hash.blp:161
+msgid "Waiting for the hash calculation to complete"
+msgstr ""
+
+#: src/tools/hash/hash.blp:170
+msgid "Waiting"
+msgstr ""
+
+#: src/tools/hash/hash.blp:177
+msgid "Validate Hash"
+msgstr ""
+
+#: src/tools/hash/hash.blp:178
+msgid "Enable validation of the file against a known hash"
+msgstr ""
+
+#: src/tools/hash/hash.blp:200
+msgid "Known Hash"
+msgstr ""
+
+#: src/tools/hash/hash.rs:184
+msgid "Computing..."
+msgstr ""
+
+#: src/tools/hash/mod.rs:19
+msgctxt "Tool Title"
+msgid "Hash"
+msgstr ""
+
+#: src/tools/hash/mod.rs:20
+msgctxt "Tool Description"
+msgid "Calculate file hashes and check for integrity"
+msgstr ""
+
+#: src/tools/hash/mod.rs:24
+msgctxt "keyword"
+msgid "checksum"
+msgstr ""
+
+#: src/tools/hash/mod.rs:25
+msgctxt "keyword"
+msgid "digest"
+msgstr ""
+
+#: src/tools/hash/mod.rs:26
+msgctxt "keyword"
+msgid "security"
+msgstr ""
+
+#: src/tools/hash/mod.rs:27
+msgctxt "keyword"
+msgid "cryptography"
+msgstr ""
+
+#: src/tools/hash/mod.rs:28
+msgctxt "keyword"
+msgid "md5"
+msgstr ""
+
+#: src/tools/hash/mod.rs:29
+msgctxt "keyword"
+msgid "sha1"
+msgstr ""
+
+#: src/tools/hash/mod.rs:30
+msgctxt "keyword"
+msgid "sha256"
+msgstr ""
+
+#: src/tools/hash/mod.rs:31
+msgctxt "keyword"
+msgid "sha512"
+msgstr ""
+
+#: src/tools/hash/mod.rs:32
+msgctxt "keyword"
+msgid "sha3"
+msgstr ""
+
+#: src/tools/hash/mod.rs:33
+msgctxt "keyword"
+msgid "blake3"
+msgstr ""
+
 #: src/tools/html_enc/html_enc.rs:108
 msgid "Invalid input. Check the syntax"
 msgstr ""
 
-#: src/tools/html_enc/mod.rs:18
+#: src/tools/html_enc/mod.rs:19
 msgctxt "Tool Title"
 msgid "HTML Encoder & Decoder"
 msgstr ""
 
-#: src/tools/html_enc/mod.rs:19
+#: src/tools/html_enc/mod.rs:20
 msgctxt "Tool Description"
 msgid "Encode and decode special characters in HTML"
 msgstr ""
 
-#: src/tools/html_enc/mod.rs:20
+#: src/tools/html_enc/mod.rs:21
 msgctxt "Tool Sidebar Title"
 msgid "HTML"
 msgstr ""
 
-#: src/tools/html_enc/mod.rs:23
+#: src/tools/html_enc/mod.rs:24
 msgctxt "Keyword"
 msgid "escape"
 msgstr ""
 
-#: src/tools/html_enc/mod.rs:24
+#: src/tools/html_enc/mod.rs:25
 msgctxt "Keyword"
 msgid "markup"
 msgstr ""
 
-#: src/tools/html_enc/mod.rs:26
+#: src/tools/html_enc/mod.rs:27
 msgctxt "Keyword"
 msgid "website"
+msgstr ""
+
+#. Translator: {error} is the error message from the JSON parser.
+#: src/tools/json_formatter/json_formatter.rs:20
+#, rust-format
+msgctxt "error message"
+msgid "Invalid JSON: {error}"
+msgstr ""
+
+#: src/tools/json_formatter/json_formatter.rs:49
+msgctxt "verb/action"
+msgid "Format"
+msgstr ""
+
+#: src/tools/json_formatter/json_formatter.rs:53
+msgid "JSON Text"
+msgstr ""
+
+#: src/tools/json_formatter/mod.rs:20
+msgctxt "Tool Title"
+msgid "JSON Formatter"
+msgstr ""
+
+#: src/tools/json_formatter/mod.rs:21
+msgctxt "Tool Description"
+msgid "Format JSON data with proper indentation and structure."
+msgstr ""
+
+#: src/tools/json_formatter/mod.rs:25
+msgctxt "Keyword"
+msgid "pretty"
+msgstr ""
+
+#: src/tools/json_formatter/mod.rs:26
+msgctxt "Keyword"
+msgid "indentation"
+msgstr ""
+
+#: src/tools/json_formatter/mod.rs:27
+msgctxt "Keyword"
+msgid "beautify"
+msgstr ""
+
+#: src/tools/json_formatter/mod.rs:28 src/tools/timestamp/mod.rs:27
+msgctxt "Keyword"
+msgid "parse"
 msgstr ""
 
 #: src/tools/linux_permissions/linux_permissions.blp:29
@@ -1884,27 +2061,27 @@ msgstr ""
 msgid "Symbolic Value"
 msgstr ""
 
-#: src/tools/linux_permissions/mod.rs:19
+#: src/tools/linux_permissions/mod.rs:20
 msgctxt "Tool Title"
 msgid "Linux Permissions"
 msgstr ""
 
-#: src/tools/linux_permissions/mod.rs:20
+#: src/tools/linux_permissions/mod.rs:21
 msgctxt "Tool Description"
 msgid "Calculate permissions values"
 msgstr ""
 
-#: src/tools/linux_permissions/mod.rs:24
+#: src/tools/linux_permissions/mod.rs:25
 msgctxt "Keyword"
 msgid "file"
 msgstr ""
 
-#: src/tools/linux_permissions/mod.rs:27
+#: src/tools/linux_permissions/mod.rs:28
 msgctxt "Keyword"
 msgid "mode"
 msgstr ""
 
-#: src/tools/linux_permissions/mod.rs:28
+#: src/tools/linux_permissions/mod.rs:29
 msgctxt "Keyword"
 msgid "access"
 msgstr ""
@@ -1933,32 +2110,32 @@ msgstr ""
 msgid "Generated Text"
 msgstr ""
 
-#: src/tools/lipsum/mod.rs:19
+#: src/tools/lipsum/mod.rs:20
 msgctxt "Tool Title"
 msgid "Lorem Ipsum"
 msgstr ""
 
-#: src/tools/lipsum/mod.rs:20
+#: src/tools/lipsum/mod.rs:21
 msgctxt "Tool Description"
 msgid "Generate placeholder text"
 msgstr ""
 
-#: src/tools/lipsum/mod.rs:24
+#: src/tools/lipsum/mod.rs:25
 msgctxt "Keyword"
 msgid "dummy"
 msgstr ""
 
-#: src/tools/lipsum/mod.rs:25
+#: src/tools/lipsum/mod.rs:26
 msgctxt "Keyword"
 msgid "sample"
 msgstr ""
 
-#: src/tools/lipsum/mod.rs:26
+#: src/tools/lipsum/mod.rs:27
 msgctxt "Keyword"
 msgid "filler"
 msgstr ""
 
-#: src/tools/lipsum/mod.rs:27
+#: src/tools/lipsum/mod.rs:28
 msgctxt "Keyword"
 msgid "latin"
 msgstr ""
@@ -1998,42 +2175,42 @@ msgctxt "ToolCategory"
 msgid "Certificates"
 msgstr ""
 
-#: src/tools/number_bases/mod.rs:20
+#: src/tools/number_bases/mod.rs:21
 msgctxt "Tool Title"
 msgid "Number Bases"
 msgstr ""
 
-#: src/tools/number_bases/mod.rs:21
+#: src/tools/number_bases/mod.rs:22
 msgctxt "Tool Description"
 msgid "Convert numbers across different bases."
 msgstr ""
 
-#: src/tools/number_bases/mod.rs:28
+#: src/tools/number_bases/mod.rs:29
 msgctxt "Keyword"
 msgid "representation"
 msgstr ""
 
-#: src/tools/number_bases/mod.rs:29
+#: src/tools/number_bases/mod.rs:30
 msgctxt "Keyword"
 msgid "binary"
 msgstr ""
 
-#: src/tools/number_bases/mod.rs:30
+#: src/tools/number_bases/mod.rs:31
 msgctxt "Keyword"
 msgid "decimal"
 msgstr ""
 
-#: src/tools/number_bases/mod.rs:31
+#: src/tools/number_bases/mod.rs:32
 msgctxt "Keyword"
 msgid "hexadecimal"
 msgstr ""
 
-#: src/tools/number_bases/mod.rs:32
+#: src/tools/number_bases/mod.rs:33
 msgctxt "Keyword"
 msgid "octal"
 msgstr ""
 
-#: src/tools/number_bases/mod.rs:33
+#: src/tools/number_bases/mod.rs:34
 msgctxt "Keyword"
 msgid "integer"
 msgstr ""
@@ -2054,27 +2231,27 @@ msgstr ""
 msgid "Hexadecimal"
 msgstr ""
 
-#: src/tools/qrcode/mod.rs:19
+#: src/tools/qrcode/mod.rs:20
 msgctxt "Tool Title"
 msgid "QR Code"
 msgstr ""
 
-#: src/tools/qrcode/mod.rs:20
+#: src/tools/qrcode/mod.rs:21
 msgctxt "Tool Description"
 msgid "Generate QR codes with various content"
 msgstr ""
 
-#: src/tools/qrcode/mod.rs:24
+#: src/tools/qrcode/mod.rs:25
 msgctxt "Keyword"
 msgid "barcode"
 msgstr ""
 
-#: src/tools/qrcode/mod.rs:25
+#: src/tools/qrcode/mod.rs:26
 msgctxt "Keyword"
 msgid "matrix"
 msgstr ""
 
-#: src/tools/qrcode/mod.rs:26
+#: src/tools/qrcode/mod.rs:27
 msgctxt "Keyword"
 msgid "image"
 msgstr ""
@@ -2201,37 +2378,37 @@ msgstr ""
 msgid "Showing QR code with previous valid data"
 msgstr ""
 
-#: src/tools/random/mod.rs:18
+#: src/tools/random/mod.rs:19
 msgctxt "Tool Title"
 msgid "Random Generator"
 msgstr ""
 
-#: src/tools/random/mod.rs:19
+#: src/tools/random/mod.rs:20
 msgctxt "Tool Description"
 msgid "Generate random numbers, strings, and passphrases"
 msgstr ""
 
-#: src/tools/random/mod.rs:20
+#: src/tools/random/mod.rs:21
 msgctxt "Tool Sidebar Title"
 msgid "Random"
 msgstr ""
 
-#: src/tools/random/mod.rs:23
+#: src/tools/random/mod.rs:24
 msgctxt "Keyword"
 msgid "password"
 msgstr ""
 
-#: src/tools/random/mod.rs:24
+#: src/tools/random/mod.rs:25
 msgctxt "Keyword"
 msgid "token"
 msgstr ""
 
-#: src/tools/random/mod.rs:25
+#: src/tools/random/mod.rs:26
 msgctxt "Keyword"
 msgid "entropy"
 msgstr ""
 
-#: src/tools/random/mod.rs:26
+#: src/tools/random/mod.rs:27
 msgctxt "Keyword"
 msgid "secure"
 msgstr ""
@@ -2328,37 +2505,37 @@ msgstr ""
 msgid "Generated Passphrase"
 msgstr ""
 
-#: src/tools/regex/mod.rs:18
+#: src/tools/regex/mod.rs:19
 msgctxt "Tool Title"
 msgid "Regular Expression Tester"
 msgstr ""
 
-#: src/tools/regex/mod.rs:19
+#: src/tools/regex/mod.rs:20
 msgctxt "Tool Description"
 msgid "Test your regular expressions in text"
 msgstr ""
 
-#: src/tools/regex/mod.rs:20
+#: src/tools/regex/mod.rs:21
 msgctxt "Tool Sidebar Title"
 msgid "Regex Tester"
 msgstr ""
 
-#: src/tools/regex/mod.rs:23
+#: src/tools/regex/mod.rs:24
 msgctxt "Keyword"
 msgid "find"
 msgstr ""
 
-#: src/tools/regex/mod.rs:24
+#: src/tools/regex/mod.rs:25
 msgctxt "Keyword"
 msgid "search"
 msgstr ""
 
-#: src/tools/regex/mod.rs:25
+#: src/tools/regex/mod.rs:26
 msgctxt "Keyword"
 msgid "match"
 msgstr ""
 
-#: src/tools/regex/mod.rs:26
+#: src/tools/regex/mod.rs:27
 msgctxt "Keyword"
 msgid "pattern"
 msgstr ""
@@ -2371,22 +2548,22 @@ msgstr ""
 msgid "Text"
 msgstr ""
 
-#: src/tools/text_diff/mod.rs:19
+#: src/tools/text_diff/mod.rs:20
 msgctxt "Tool Title"
 msgid "Text Diff"
 msgstr ""
 
-#: src/tools/text_diff/mod.rs:20
+#: src/tools/text_diff/mod.rs:21
 msgctxt "Tool Description"
 msgid "Compare two text inputs and highlight the differences."
 msgstr ""
 
-#: src/tools/text_diff/mod.rs:24
+#: src/tools/text_diff/mod.rs:25
 msgctxt "Keyword"
 msgid "changes"
 msgstr ""
 
-#: src/tools/text_diff/mod.rs:25
+#: src/tools/text_diff/mod.rs:26
 msgctxt "Keyword"
 msgid "modifications"
 msgstr ""
@@ -2403,52 +2580,52 @@ msgstr ""
 msgid "Differences"
 msgstr ""
 
-#: src/tools/text_inspector/mod.rs:19
+#: src/tools/text_inspector/mod.rs:20
 msgctxt "Tool Title"
 msgid "Text Inspector & Case Converter"
 msgstr ""
 
-#: src/tools/text_inspector/mod.rs:20
+#: src/tools/text_inspector/mod.rs:21
 msgctxt "Tool Description"
 msgid "View statistics and convert case of text"
 msgstr ""
 
-#: src/tools/text_inspector/mod.rs:24
+#: src/tools/text_inspector/mod.rs:25
 msgctxt "Keyword"
 msgid "analyze"
 msgstr ""
 
-#: src/tools/text_inspector/mod.rs:25
+#: src/tools/text_inspector/mod.rs:26
 msgctxt "Keyword"
 msgid "uppercase"
 msgstr ""
 
-#: src/tools/text_inspector/mod.rs:26
+#: src/tools/text_inspector/mod.rs:27
 msgctxt "Keyword"
 msgid "lowercase"
 msgstr ""
 
-#: src/tools/text_inspector/mod.rs:27
+#: src/tools/text_inspector/mod.rs:28
 msgctxt "Keyword"
 msgid "capitalize"
 msgstr ""
 
-#: src/tools/text_inspector/mod.rs:28
+#: src/tools/text_inspector/mod.rs:29
 msgctxt "Keyword"
 msgid "count"
 msgstr ""
 
-#: src/tools/text_inspector/mod.rs:29
+#: src/tools/text_inspector/mod.rs:30
 msgctxt "Keyword"
 msgid "words"
 msgstr ""
 
-#: src/tools/text_inspector/mod.rs:30
+#: src/tools/text_inspector/mod.rs:31
 msgctxt "Keyword"
 msgid "characters"
 msgstr ""
 
-#: src/tools/text_inspector/mod.rs:31
+#: src/tools/text_inspector/mod.rs:32
 msgctxt "Keyword"
 msgid "lines"
 msgstr ""
@@ -2542,87 +2719,82 @@ msgstr ""
 msgid "Lines: "
 msgstr ""
 
-#: src/tools/timestamp/mod.rs:18
+#: src/tools/timestamp/mod.rs:19
 msgctxt "Tool Title"
 msgid "Timestamp Converter"
 msgstr ""
 
-#: src/tools/timestamp/mod.rs:19
+#: src/tools/timestamp/mod.rs:20
 msgctxt "Tool Description"
 msgid "Convert timestamps between different formats"
 msgstr ""
 
-#: src/tools/timestamp/mod.rs:20
+#: src/tools/timestamp/mod.rs:21
 msgctxt "Tool Sidebar Title"
 msgid "Timestamp"
 msgstr ""
 
-#: src/tools/timestamp/mod.rs:23
+#: src/tools/timestamp/mod.rs:24
 msgctxt "Keyword"
 msgid "epoch"
 msgstr ""
 
-#: src/tools/timestamp/mod.rs:26
-msgctxt "Keyword"
-msgid "parse"
-msgstr ""
-
-#: src/tools/timestamp/mod.rs:27
+#: src/tools/timestamp/mod.rs:28
 msgctxt "Keyword"
 msgid "datetime"
 msgstr ""
 
-#: src/tools/timestamp/mod.rs:28
+#: src/tools/timestamp/mod.rs:29
 msgctxt "Keyword"
 msgid "calendar"
 msgstr ""
 
-#: src/tools/timestamp/mod.rs:32
+#: src/tools/timestamp/mod.rs:33
 msgctxt "Keyword"
 msgid "short"
 msgstr ""
 
-#: src/tools/timestamp/mod.rs:33
+#: src/tools/timestamp/mod.rs:34
 msgctxt "Keyword"
 msgid "long"
 msgstr ""
 
-#: src/tools/timestamp/mod.rs:36
+#: src/tools/timestamp/mod.rs:37
 msgctxt "Keyword"
 msgid "years"
 msgstr ""
 
-#: src/tools/timestamp/mod.rs:37
+#: src/tools/timestamp/mod.rs:38
 msgctxt "Keyword"
 msgid "months"
 msgstr ""
 
-#: src/tools/timestamp/mod.rs:38
+#: src/tools/timestamp/mod.rs:39
 msgctxt "Keyword"
 msgid "days"
 msgstr ""
 
-#: src/tools/timestamp/mod.rs:39
+#: src/tools/timestamp/mod.rs:40
 msgctxt "Keyword"
 msgid "hours"
 msgstr ""
 
-#: src/tools/timestamp/mod.rs:40
+#: src/tools/timestamp/mod.rs:41
 msgctxt "Keyword"
 msgid "minutes"
 msgstr ""
 
-#: src/tools/timestamp/mod.rs:41
+#: src/tools/timestamp/mod.rs:42
 msgctxt "Keyword"
 msgid "seconds"
 msgstr ""
 
-#: src/tools/timestamp/mod.rs:42
+#: src/tools/timestamp/mod.rs:43
 msgctxt "Keyword"
 msgid "timezone"
 msgstr ""
 
-#: src/tools/timestamp/mod.rs:43
+#: src/tools/timestamp/mod.rs:44
 msgctxt "Keyword"
 msgid "now"
 msgstr ""
@@ -2687,67 +2859,67 @@ msgstr ""
 msgid "Select the timezone for conversion"
 msgstr ""
 
-#: src/tools/url_enc/mod.rs:18
+#: src/tools/url_enc/mod.rs:19
 msgctxt "Tool Title"
 msgid "URL Encoder & Decoder"
 msgstr ""
 
-#: src/tools/url_enc/mod.rs:19
+#: src/tools/url_enc/mod.rs:20
 msgctxt "Tool Description"
 msgid "Encode and decode special characters in URLs"
 msgstr ""
 
-#: src/tools/url_enc/mod.rs:20
+#: src/tools/url_enc/mod.rs:21
 msgctxt "Tool Sidebar Title"
 msgid "URL"
 msgstr ""
 
-#: src/tools/url_enc/mod.rs:23
+#: src/tools/url_enc/mod.rs:24
 msgctxt "Keyword"
 msgid "unescape"
 msgstr ""
 
-#: src/tools/url_enc/mod.rs:24
+#: src/tools/url_enc/mod.rs:25
 msgctxt "Keyword"
 msgid "web"
 msgstr ""
 
-#: src/tools/url_enc/mod.rs:25
+#: src/tools/url_enc/mod.rs:26
 msgctxt "Keyword"
 msgid "link"
 msgstr ""
 
-#: src/tools/url_enc/mod.rs:26
+#: src/tools/url_enc/mod.rs:27
 msgctxt "Keyword"
 msgid "address"
 msgstr ""
 
-#: src/tools/url_enc/mod.rs:27
+#: src/tools/url_enc/mod.rs:28
 msgctxt "Keyword"
 msgid "uri"
 msgstr ""
 
-#: src/tools/url_enc/mod.rs:28
+#: src/tools/url_enc/mod.rs:29
 msgctxt "Keyword"
 msgid "query"
 msgstr ""
 
-#: src/tools/uuid/mod.rs:18
+#: src/tools/uuid/mod.rs:19
 msgctxt "Tool Title"
 msgid "UUID Generator"
 msgstr ""
 
-#: src/tools/uuid/mod.rs:19
+#: src/tools/uuid/mod.rs:20
 msgctxt "Tool Description"
 msgid "Generate Universal Unique IDs"
 msgstr ""
 
-#: src/tools/uuid/mod.rs:23
+#: src/tools/uuid/mod.rs:24
 msgctxt "Keyword"
 msgid "identifier"
 msgstr ""
 
-#: src/tools/uuid/mod.rs:24
+#: src/tools/uuid/mod.rs:25
 msgctxt "Keyword"
 msgid "random"
 msgstr ""

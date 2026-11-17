@@ -12,9 +12,10 @@ mod color_conversion;
 mod color_spaces;
 pub use color_spaces::ColorSpacesWidget;
 use gettextrs::pgettext;
+use gtk::prelude::*;
 
 define_tool!(
-    widget: ColorSpacesWidget,
+    create: || ColorSpacesWidget::new().upcast(),
     id: "color_spaces",
     title: pgettext("Tool Title", "Color Spaces"),
     description: pgettext("Tool Description", "Convert colors between different color spaces"),

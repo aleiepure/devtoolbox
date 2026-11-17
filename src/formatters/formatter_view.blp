@@ -1,0 +1,69 @@
+/*
+ * formatter_view.blp
+ * 
+ * Copyright (C) 2025 Alessandro Iepure
+ * SPDX-License-Identifier: GPL-3.0-or-later
+*/
+
+using Gtk 4.0;
+using Adw 1;
+
+template $FormatterView: Adw.Bin {
+    Adw.ToastOverlay toast_overlay {
+        child: ScrolledWindow {
+            child: Adw.Clamp {
+                vexpand: true;
+                maximum-size: 1200;
+                tightening-threshold: 600;
+
+                child: Box {
+                    orientation: vertical;
+                    spacing: 12;
+                    margin-bottom: 12;
+                    margin-top: 12;
+
+                    // MARK: - Options
+                    Adw.PreferencesGroup options_group {
+                        title: _("Options");
+                        visible: false;
+
+                        Adw.SpinRow indents_spinrow {
+                            title: _("Indents");
+                            subtitle: _("Number of spaces to use for indentation");
+                            icon-name: "size-horizontally";
+
+                            adjustment: Adjustment {
+                                lower: 2;
+                                upper: 8;
+                                value: 4;
+                                step-increment: 1;
+                            };
+
+                            notify::value => $on_signal_notify_value_indents_spinrow() swapped;
+                        }
+                    }
+
+                    // MARK: - Input
+                    $TextArea text_area {
+                        action-button-visible: true;
+                        open-button-visible: true;
+                        paste-button-visible: true;
+                        clear-button-visible: true;
+                        copy-button-visible: true;
+                        editable: true;
+                        show-line-numbers: false;
+                        highlight-current-line: true;
+                        highlight-syntax: true;
+                        monospace: true;
+                        filter-custom-files: true;
+                        wrap-mode: "none";
+
+                        action-clicked => $on_signal_action_clicked_text_area() swapped;
+                        cleared => $on_signal_cleared_text_area() swapped;
+                        error => $on_signal_error_text_area() swapped;
+                    }
+                };
+            };
+        };
+    }
+}

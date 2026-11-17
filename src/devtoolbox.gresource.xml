@@ -15,6 +15,9 @@
     <file>core/widgets/actionable_entryrow/actionable_entryrow.ui</file>
     <file>core/widgets/image_area/image_area.ui</file>
 
+    <!-- Formatters view -->
+    <file>formatters/formatter_view.ui</file>
+
     <!-- Tool specific widgets -->
     <file>tools/cron_parser/specifier_row.ui</file>
 
@@ -114,5 +117,6 @@
     <file compressed="true" alias="text_diff-symbolic.svg">../data/icons/symbolic/tools/text_diff-symbolic.svg</file>
     <file compressed="true" alias="cert_parse-symbolic.svg">../data/icons/symbolic/tools/cert_parse-symbolic.svg</file>
     <file compressed="true" alias="hash-symbolic.svg">../data/icons/symbolic/tools/hash-symbolic.svg</file>
+    <file compressed="true" alias="json_formatter-symbolic.svg">../data/icons/symbolic/tools/json_formatter-symbolic.svg</file>
   </gresource>
 </gresources>

@@ -11,9 +11,10 @@ use crate::tools::macros::ToolCategory;
 mod base64;
 pub use base64::Base64Widget;
 use gettextrs::pgettext;
+use gtk::prelude::*;
 
 define_tool!(
-    widget: Base64Widget,
+    create: || Base64Widget::new().upcast(),
     id: "base64",
     title: pgettext("Tool Title", "Base64 Encoder & Decoder"),
     description: pgettext("Tool Description", "Encode and decode text in Base64 format"),

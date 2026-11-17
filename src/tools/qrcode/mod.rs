@@ -11,10 +11,11 @@ use crate::tools::macros::ToolCategory;
 mod generator;
 mod qrcode;
 use gettextrs::pgettext;
+use gtk::prelude::*;
 pub use qrcode::QrcodeWidget;
 
 define_tool!(
-    widget: QrcodeWidget,
+    create: || QrcodeWidget::new().upcast(),
     id: "qrcode",
     title: pgettext("Tool Title", "QR Code"),
     description: pgettext("Tool Description", "Generate QR codes with various content"),

@@ -11,10 +11,11 @@ use crate::tools::macros::ToolCategory;
 mod lipsum;
 mod lorem;
 use gettextrs::pgettext;
+use gtk::prelude::*;
 pub use lipsum::LipsumWidget;
 
 define_tool!(
-    widget: LipsumWidget,
+    create: || LipsumWidget::new().upcast(),
     id: "lipsum",
     title: pgettext("Tool Title", "Lorem Ipsum"),
     description: pgettext("Tool Description", "Generate placeholder text"),

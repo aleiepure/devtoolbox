@@ -11,10 +11,11 @@ use crate::tools::macros::ToolCategory;
 mod diff;
 mod text_diff;
 use gettextrs::pgettext;
+use gtk::prelude::*;
 pub use text_diff::TextDiffWidget;
 
 define_tool!(
-    widget: TextDiffWidget,
+    create: || TextDiffWidget::new().upcast(),
     id: "text_diff",
     title: pgettext("Tool Title", "Text Diff"),
     description: pgettext("Tool Description", "Compare two text inputs and highlight the differences."),

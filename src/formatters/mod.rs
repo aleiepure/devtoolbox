@@ -1,0 +1,12 @@
+/*
+ * mod.rs
+ *
+ * Copyright (C) 2025 Alessandro Iepure
+ * SPDX-License-Identifier: GPL-3.0-or-later
+*/
+
+mod formatter;
+mod formatter_view;
+
+pub use formatter::Formatter;
+pub use formatter_view::FormatterView;

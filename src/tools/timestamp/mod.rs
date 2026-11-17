@@ -10,10 +10,11 @@ use crate::tools::macros::ToolCategory;
 
 mod timestamp;
 use gettextrs::pgettext;
+use gtk::prelude::*;
 pub use timestamp::TimestampWidget;
 
 define_tool!(
-    widget: TimestampWidget,
+    create: || TimestampWidget::new().upcast(),
     id: "timestamp",
     title: pgettext("Tool Title", "Timestamp Converter"),
     description: pgettext("Tool Description", "Convert timestamps between different formats"),

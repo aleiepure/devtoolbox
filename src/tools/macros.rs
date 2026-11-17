@@ -35,7 +35,7 @@ impl ToolCategory {
 #[macro_export]
 macro_rules! define_tool {
     (
-        widget: $widget_name:path,
+        create: $create:expr,
         id: $id:literal,
         title: $title:expr,
         description: $description:expr,
@@ -53,6 +53,7 @@ macro_rules! define_tool {
                     category: $category,
                     icon_name: concat!($id, "-symbolic"),
                     keywords: Box::leak(Box::new([$($kw),*])),
+                    create: $create,
                 });
         }
     };

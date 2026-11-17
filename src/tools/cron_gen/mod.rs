@@ -12,9 +12,10 @@ mod cron;
 mod cron_gen;
 pub use cron_gen::CronGenWidget;
 use gettextrs::pgettext;
+use gtk::prelude::*;
 
 define_tool!(
-    widget: CronGenWidget,
+    create: || CronGenWidget::new().upcast(),
     id: "cron_gen",
     title: pgettext("Tool Title", "CRON Expressions"),
     description: pgettext("Tool Description", "Generate CRON expressions"),

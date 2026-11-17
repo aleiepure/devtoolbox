@@ -11,10 +11,11 @@ use crate::tools::macros::ToolCategory;
 mod conversion;
 mod linux_permissions;
 use gettextrs::pgettext;
+use gtk::prelude::*;
 pub use linux_permissions::LinuxPermissionsWidget;
 
 define_tool!(
-    widget: LinuxPermissionsWidget,
+    create: || LinuxPermissionsWidget::new().upcast(),
     id: "linux_permissions",
     title: pgettext("Tool Title", "Linux Permissions"),
     description: pgettext("Tool Description", "Calculate permissions values"),

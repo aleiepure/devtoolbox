@@ -10,10 +10,11 @@ use crate::tools::macros::ToolCategory;
 
 mod regex;
 use gettextrs::pgettext;
+use gtk::prelude::*;
 pub use regex::RegexWidget;
 
 define_tool!(
-    widget: RegexWidget,
+    create: || RegexWidget::new().upcast(),
     id: "regex",
     title: pgettext("Tool Title", "Regular Expression Tester"),
     description: pgettext("Tool Description", "Test your regular expressions in text"),

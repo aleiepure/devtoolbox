@@ -10,10 +10,11 @@ use crate::tools::macros::ToolCategory;
 
 mod hash;
 use gettextrs::pgettext;
+use gtk::prelude::*;
 pub use hash::HashWidget;
 
 define_tool!(
-    widget: HashWidget,
+    create: || HashWidget::new().upcast(),
     id: "hash",
     title: pgettext("Tool Title", "Hash"),
     description: pgettext("Tool Description", "Calculate file hashes and check for integrity"),

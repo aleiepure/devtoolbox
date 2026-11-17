@@ -54,5 +54,12 @@ rm "$TEMP_POTFILES"
 echo "Generated $POTFILES with $(wc -l < "$POTFILES") files"
 
 # Regenerate translation templates in flatpak build terminal
-flatpak build --with-appdir --allow=devel .flatpak/repo bash -lc "ninja -C _build devtoolbox-pot" 
-flatpak build --with-appdir --allow=devel .flatpak/repo bash -lc "ninja -C _build devtoolbox-update-po"
+PROJECT_DIR="$(pwd)"
+flatpak build --with-appdir --allow=devel \
+    --filesystem="$PROJECT_DIR" \
+    "$PROJECT_DIR/.flatpak/repo" \
+    bash -lc "cd '$PROJECT_DIR' && ninja -C _build devtoolbox-pot"
+flatpak build --with-appdir --allow=devel \
+    --filesystem="$PROJECT_DIR" \
+    "$PROJECT_DIR/.flatpak/repo" \
+    bash -lc "cd '$PROJECT_DIR' && ninja -C _build devtoolbox-update-po"

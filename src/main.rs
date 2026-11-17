@@ -6,6 +6,7 @@
 
 mod config;
 mod core;
+mod formatters;
 mod tools;
 
 use core::application::DevtoolboxApplication;

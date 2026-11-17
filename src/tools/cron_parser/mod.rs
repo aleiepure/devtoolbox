@@ -15,9 +15,10 @@ mod specifier_row;
 pub use specifier_row::SpecifierRow;
 
 use gettextrs::pgettext;
+use gtk::prelude::*;
 
 define_tool!(
-    widget: CronParserWidget,
+    create: || CronParserWidget::new().upcast(),
     id: "cron_parser",
     title: pgettext("Tool Title", "CRON Parser"),
     description: pgettext("Tool Description", "Convert CRON expressions to human-readable format"),

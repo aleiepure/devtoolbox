@@ -10,10 +10,11 @@ use crate::tools::macros::ToolCategory;
 
 mod html_enc;
 use gettextrs::pgettext;
+use gtk::prelude::*;
 pub use html_enc::HtmlEncWidget;
 
 define_tool!(
-    widget: HtmlEncWidget,
+    create: || HtmlEncWidget::new().upcast(),
     id: "html_enc",
     title: pgettext("Tool Title", "HTML Encoder & Decoder"),
     description: pgettext("Tool Description", "Encode and decode special characters in HTML"),

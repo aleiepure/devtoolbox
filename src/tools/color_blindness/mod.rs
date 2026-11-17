@@ -11,9 +11,10 @@ use crate::tools::macros::ToolCategory;
 mod color_blindness;
 pub use color_blindness::ColorBlindnessWidget;
 use gettextrs::pgettext;
+use gtk::prelude::*;
 
 define_tool!(
-    widget: ColorBlindnessWidget,
+    create: || ColorBlindnessWidget::new().upcast(),
     id: "color_blindness",
     title: pgettext("Tool Title", "Color Blindness Simulation"),
     description: pgettext("Tool Description", "Simulate color blindness effects on images"),

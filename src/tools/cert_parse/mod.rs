@@ -12,9 +12,10 @@ mod cert_parse;
 mod parser;
 pub use cert_parse::CertParseWidget;
 use gettextrs::pgettext;
+use gtk::prelude::*;
 
 define_tool!(
-    widget: CertParseWidget,
+    create: || CertParseWidget::new().upcast(),
     id: "cert_parse",
     title: pgettext("Tool Title", "Certificate Parser"),
     description: pgettext("Tool Description", "Parse and display information from X.509 certificates"),

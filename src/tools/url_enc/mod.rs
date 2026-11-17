@@ -10,10 +10,11 @@ use crate::tools::macros::ToolCategory;
 
 mod url_enc;
 use gettextrs::pgettext;
+use gtk::prelude::*;
 pub use url_enc::UrlEncWidget;
 
 define_tool!(
-    widget: UrlEncWidget,
+    create: || UrlEncWidget::new().upcast(),
     id: "url_enc",
     title: pgettext("Tool Title", "URL Encoder & Decoder"),
     description: pgettext("Tool Description", "Encode and decode special characters in URLs"),

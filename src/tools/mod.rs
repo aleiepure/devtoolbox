@@ -15,6 +15,7 @@ pub mod cron_gen;
 pub mod cron_parser;
 pub mod hash;
 pub mod html_enc;
+pub mod json_formatter;
 pub mod linux_permissions;
 pub mod lipsum;
 pub mod macros;
@@ -32,7 +33,7 @@ use once_cell::sync::Lazy;
 
 use crate::tools::macros::ToolCategory;
 
-#[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Debug, Clone)]
 pub struct ToolMetadata {
     pub id: &'static str,
     pub title: String,
@@ -41,6 +42,7 @@ pub struct ToolMetadata {
     pub icon_name: &'static str,
     pub category: &'static ToolCategory,
     pub keywords: &'static [String],
+    pub create: fn() -> gtk::Widget,
 }
 
 pub static ALL_TOOLS: Lazy<Vec<&'static ToolMetadata>> = Lazy::new(|| {
@@ -66,7 +68,8 @@ pub static ALL_TOOLS: Lazy<Vec<&'static ToolMetadata>> = Lazy::new(|| {
         &*text_diff::TEXT_DIFF_TOOL_METADATA,
         &*cert_parse::CERT_PARSE_TOOL_METADATA,
         &*hash::HASH_TOOL_METADATA,
-    ]; // TODO: add new tools here
+        &*json_formatter::JSON_FORMATTER_TOOL_METADATA,
+    ];
     tools.sort_by(|a, b| a.category.cmp(&b.category));
     tools
 });

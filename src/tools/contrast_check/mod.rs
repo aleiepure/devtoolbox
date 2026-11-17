@@ -11,9 +11,10 @@ use crate::tools::macros::ToolCategory;
 mod contrast_check;
 pub use contrast_check::ContrastCheckWidget;
 use gettextrs::pgettext;
+use gtk::prelude::*;
 
 define_tool!(
-    widget: ContrastCheckWidget,
+    create: || ContrastCheckWidget::new().upcast(),
     id: "contrast_check",
     title: pgettext("Tool Title", "Contrast Checker"),
     description: pgettext("Tool Description", "Check color combinations for WCAG compliance"),

@@ -11,11 +11,12 @@ use crate::tools::macros::ToolCategory;
 mod config_format;
 pub use config_format::ConfigFormatWidget;
 use gettextrs::pgettext;
+use gtk::prelude::*;
 
 mod conversion;
 
 define_tool!(
-    widget: ConfigFormatWidget,
+    create: || ConfigFormatWidget::new().upcast(),
     id: "config_format",
     title: pgettext("Tool Title", "Configuration Format Converter"),
     description: pgettext("Tool Description", "Convert configuration files between different formats"),

@@ -11,10 +11,11 @@ use crate::tools::macros::ToolCategory;
 mod string_cases;
 mod text_inspector;
 use gettextrs::pgettext;
+use gtk::prelude::*;
 pub use text_inspector::TextInspectorWidget;
 
 define_tool!(
-    widget: TextInspectorWidget,
+    create: || TextInspectorWidget::new().upcast(),
     id: "text_inspector",
     title: pgettext("Tool Title", "Text Inspector & Case Converter"),
     description: pgettext("Tool Description", "View statistics and convert case of text"),

@@ -12,10 +12,11 @@ mod conversion;
 mod number_bases;
 
 pub use gettextrs::pgettext;
+use gtk::prelude::*;
 pub use number_bases::NumberBasesWidget;
 
 define_tool!(
-    widget: NumberBasesWidget,
+    create: || NumberBasesWidget::new().upcast(),
     id: "number_bases",
     title: pgettext("Tool Title", "Number Bases"),
     description: pgettext("Tool Description", "Convert numbers across different bases."),

@@ -10,10 +10,11 @@ use crate::tools::macros::ToolCategory;
 
 mod random;
 use gettextrs::pgettext;
+use gtk::prelude::*;
 pub use random::RandomWidget;
 
 define_tool!(
-    widget: RandomWidget,
+    create: || RandomWidget::new().upcast(),
     id: "random",
     title: pgettext("Tool Title", "Random Generator"),
     description: pgettext("Tool Description", "Generate random numbers, strings, and passphrases"),
