@@ -9,19 +9,19 @@ use gettextrs::{gettext, pgettext};
 use serde::Serialize;
 use serde_json::{ser::PrettyFormatter, Serializer, Value};
 
-use crate::formatters::Formatter;
+use crate::formatters::{Formatter, FormatterOption, FormatterOptions};
 
 pub struct JsonFormatter;
 
 impl Formatter for JsonFormatter {
-    fn format(&self, text: &str, indents: u32) -> Result<String, String> {
+    fn format(&self, text: &str, options: &FormatterOptions) -> Result<String, String> {
         let value: Value = serde_json::from_str(text).map_err(|e| {
             // Translator: {error} is the error message from the JSON parser.
             let tmpl = pgettext("error message", "Invalid JSON: {error}");
             tmpl.replace("{error}", &e.to_string())
         })?;
 
-        let indent = " ".repeat(indents as usize);
+        let indent = " ".repeat(options.indents() as usize);
         let mut buf = Vec::new();
         let formatter = PrettyFormatter::with_indent(indent.as_bytes());
         let mut serializer = Serializer::with_formatter(&mut buf, formatter);
@@ -31,6 +31,10 @@ impl Formatter for JsonFormatter {
             .map_err(|e| e.to_string())?;
 
         String::from_utf8(buf).map_err(|e| e.to_string())
+    }
+
+    fn options(&self) -> Vec<FormatterOption> {
+        vec![FormatterOption::indents(4)]
     }
 
     fn syntax_language(&self) -> Option<&'static str> {
@@ -51,9 +55,5 @@ impl Formatter for JsonFormatter {
 
     fn text_area_title(&self) -> String {
         gettext("JSON Text").to_string()
-    }
-
-    fn show_tool_options(&self) -> bool {
-        true
     }
 }

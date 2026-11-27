@@ -14,6 +14,7 @@ src/core/widgets/image_area/image_area.rs
 src/core/widgets/text_area/text_area.blp
 src/core/widgets/text_area/text_area.rs
 src/core/window.rs
+src/formatters/formatter.rs
 src/formatters/formatter_view.blp
 src/formatters/formatter_view.rs
 src/tools/base64/base64.blp
@@ -62,6 +63,8 @@ src/tools/random/mod.rs
 src/tools/random/random.blp
 src/tools/regex/mod.rs
 src/tools/regex/regex.blp
+src/tools/sql_formatter/mod.rs
+src/tools/sql_formatter/sql_formatter.rs
 src/tools/text_diff/mod.rs
 src/tools/text_diff/text_diff.blp
 src/tools/text_inspector/mod.rs

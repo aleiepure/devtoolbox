@@ -5,7 +5,7 @@
 # Script to create a new tool directory with boilerplate files. See CONTRIBUTING.md
 # for details.
 #
-# Copyright (C) 2025 Alessandro Iepure
+# Copyright (C) 2025-2026 Alessandro Iepure
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 set -e
@@ -87,7 +87,7 @@ cat > "$TOOL_DIR/mod.rs" << EOF
 /*
  * mod.rs
  *
- * Copyright (C) 2025 Alessandro Iepure
+ * Copyright (C) 2025-2026 Alessandro Iepure
  * SPDX-License-Identifier: GPL-3.0-or-later
 */
 
@@ -115,7 +115,7 @@ cat > "$TOOL_DIR/mod.rs" << EOF
 /*
  * mod.rs
  *
- * Copyright (C) 2025 Alessandro Iepure
+ * Copyright (C) 2025-2026 Alessandro Iepure
  * SPDX-License-Identifier: GPL-3.0-or-later
 */
 
@@ -146,20 +146,25 @@ cat > "$TOOL_DIR/$TOOL_ID.rs" << EOF
 /*
  * $TOOL_ID.rs
  *
- * Copyright (C) 2025 Alessandro Iepure
+ * Copyright (C) 2025-2026 Alessandro Iepure
  * SPDX-License-Identifier: GPL-3.0-or-later
 */
 
 use gettextrs::{gettext, pgettext};
 
-use crate::formatters::Formatter;
+use crate::formatters::{Formatter, FormatterOption, FormatterOptions};
 
 pub struct $TOOL_ID_PASCAL;
 
 impl Formatter for $TOOL_ID_PASCAL {
-    fn format(&self, text: &str, indents: u32) -> Result<String, String> {
+    fn format(&self, text: &str, options: &FormatterOptions) -> Result<String, String> {
         // TODO: implement the formatting logic
         Err(gettext("Not implemented"))
+    }
+
+    fn options(&self) -> Vec<FormatterOption> {
+        // TODO: remove if the formatter has no options
+        vec![FormatterOption::indents(4)]
     }
 
     fn syntax_language(&self) -> Option<&'static str> {
@@ -184,10 +189,6 @@ impl Formatter for $TOOL_ID_PASCAL {
     fn text_area_title(&self) -> String {
         gettext("").to_string() // TODO: add text area title
     }
-
-    fn show_tool_options(&self) -> bool {
-        false
-    }
 }
 EOF
 else
@@ -195,7 +196,7 @@ cat > "$TOOL_DIR/$TOOL_ID.rs" << EOF
 /*
  * $TOOL_ID.rs
  *
- * Copyright (C) 2025 Alessandro Iepure
+ * Copyright (C) 2025-2026 Alessandro Iepure
  * SPDX-License-Identifier: GPL-3.0-or-later
 */
 
@@ -293,7 +294,7 @@ cat > "$TOOL_DIR/$TOOL_ID.blp" << EOF
 /*
  * $TOOL_ID.blp
  *
- * Copyright (C) 2025 Alessandro Iepure
+ * Copyright (C) 2025-2026 Alessandro Iepure
  * SPDX-License-Identifier: GPL-3.0-or-later
 */
 using Gtk 4.0;

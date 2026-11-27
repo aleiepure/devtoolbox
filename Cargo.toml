@@ -67,3 +67,5 @@ sha3 = "0.12.0"
 blake3 = "1.8.7"
 digest = "0.11"
 hex = "0.4"
+
+sqlformat = "0.5.0"

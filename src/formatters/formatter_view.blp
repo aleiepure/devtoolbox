@@ -1,7 +1,7 @@
 /*
  * formatter_view.blp
  * 
- * Copyright (C) 2025 Alessandro Iepure
+ * Copyright (C) 2026 Alessandro Iepure
  * SPDX-License-Identifier: GPL-3.0-or-later
 */
 
@@ -26,21 +26,6 @@ template $FormatterView: Adw.Bin {
                     Adw.PreferencesGroup options_group {
                         title: _("Options");
                         visible: false;
-
-                        Adw.SpinRow indents_spinrow {
-                            title: _("Indents");
-                            subtitle: _("Number of spaces to use for indentation");
-                            icon-name: "size-horizontally";
-
-                            adjustment: Adjustment {
-                                lower: 2;
-                                upper: 8;
-                                value: 4;
-                                step-increment: 1;
-                            };
-
-                            notify::value => $on_signal_notify_value_indents_spinrow() swapped;
-                        }
                     }
 
                     // MARK: - Input

@@ -23,6 +23,7 @@ pub mod number_bases;
 pub mod qrcode;
 pub mod random;
 pub mod regex;
+pub mod sql_formatter;
 pub mod text_diff;
 pub mod text_inspector;
 pub mod timestamp;
@@ -69,6 +70,7 @@ pub static ALL_TOOLS: Lazy<Vec<&'static ToolMetadata>> = Lazy::new(|| {
         &*cert_parse::CERT_PARSE_TOOL_METADATA,
         &*hash::HASH_TOOL_METADATA,
         &*json_formatter::JSON_FORMATTER_TOOL_METADATA,
+        &*sql_formatter::SQL_FORMATTER_TOOL_METADATA,
     ];
     tools.sort_by(|a, b| a.category.cmp(&b.category));
     tools

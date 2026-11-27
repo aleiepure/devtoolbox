@@ -94,6 +94,7 @@
     <file compressed="true" alias="star-large-symbolic.svg">../data/icons/symbolic/star-large-symbolic.svg</file>
     <file compressed="true" alias="paper-sheet-symbolic.svg">../data/icons/symbolic/paper-sheet-symbolic.svg</file>
     <file compressed="true" alias="shield-check-symbolic.svg">../data/icons/symbolic/shield-check-symbolic.svg</file>
+    <file compressed="true" alias="translate-symbolic.svg">../data/icons/symbolic/translate-symbolic.svg</file>
 
     <!-- Tool icons -->
     <file compressed="true" alias="config_format-symbolic.svg">../data/icons/symbolic/tools/config_format-symbolic.svg</file>
@@ -118,5 +119,6 @@
     <file compressed="true" alias="cert_parse-symbolic.svg">../data/icons/symbolic/tools/cert_parse-symbolic.svg</file>
     <file compressed="true" alias="hash-symbolic.svg">../data/icons/symbolic/tools/hash-symbolic.svg</file>
     <file compressed="true" alias="json_formatter-symbolic.svg">../data/icons/symbolic/tools/json_formatter-symbolic.svg</file>
+    <file compressed="true" alias="sql_formatter-symbolic.svg">../data/icons/symbolic/tools/sql_formatter-symbolic.svg</file>
   </gresource>
 </gresources>
