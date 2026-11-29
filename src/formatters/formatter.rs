@@ -40,6 +40,11 @@ pub enum FormatterOptionKind {
         value: &'static str,
         choices: Vec<FormatterChoice>,
     },
+    /// Rendered as linked `Adw.ToggleGroup` in an `Adw.ActionRow`
+    Group {
+        value: &'static str,
+        choices: Vec<FormatterChoice>,
+    },
 }
 
 /// Declarative description of a formatter option.
@@ -54,6 +59,9 @@ pub struct FormatterOption {
     pub title: String,
     pub description: String,
     pub kind: FormatterOptionKind,
+    /// Show this option on when another holds a given value (option ID, value).
+    /// If `None` the option is always visible.
+    pub visible_when: Option<(&'static str, &'static str)>,
 }
 
 impl FormatterOption {
@@ -70,6 +78,7 @@ impl FormatterOption {
             title,
             description,
             kind: FormatterOptionKind::Switch(value),
+            visible_when: None,
         }
     }
 
@@ -94,6 +103,7 @@ impl FormatterOption {
                 max,
                 step,
             },
+            visible_when: None,
         }
     }
 
@@ -111,7 +121,33 @@ impl FormatterOption {
             title,
             description,
             kind: FormatterOptionKind::Dropdown { value, choices },
+            visible_when: None,
         }
+    }
+
+    pub fn group(
+        id: &'static str,
+        icon: &'static str,
+        title: String,
+        description: String,
+        value: &'static str,
+        choices: Vec<FormatterChoice>,
+    ) -> Self {
+        Self {
+            id,
+            icon,
+            title,
+            description,
+            kind: FormatterOptionKind::Group { value, choices },
+            visible_when: None,
+        }
+    }
+
+    /// Show this option only while `id` currently has `value`.
+    /// Rows are re-evaluated on every option change.
+    pub fn visible_when(mut self, id: &'static str, value: &'static str) -> Self {
+        self.visible_when = Some((id, value));
+        self
     }
 
     /// Shared indents option for all formatters.
@@ -199,6 +235,13 @@ pub trait Formatter: Send + Sync {
     /// Set to `None` to disable syntax highlighting.
     fn syntax_language(&self) -> Option<&'static str>;
 
+    /// Option-aware variant of [`Formatter::syntax_language`]. `FormatterView`
+    /// calls this whenever an option changes, so a formatter can change the syntax
+    /// highlighting based on the current options.
+    fn syntax_language_for(&self, _options: &FormatterOptions) -> Option<&'static str> {
+        self.syntax_language()
+    }
+
     /// GTK sourceView line numbers visibility. Set to `true` to show line numbers,
     /// `false` to hide them.
     fn show_line_numbers(&self) -> bool;
@@ -211,6 +254,20 @@ pub trait Formatter: Send + Sync {
     /// Label for the action button (shown in the text area toolbar).
     fn action_button_label(&self) -> String;
 
+    /// Option-aware variant of [`Formatter::action_button_label`].
+    /// `FormatterView` calls this whenever an option changes, so a formatter
+    /// can relabel its button based on the current options.
+    fn action_button_label_for(&self, _options: &FormatterOptions) -> String {
+        self.action_button_label()
+    }
+
     /// Text area title
     fn text_area_title(&self) -> String;
+
+    /// Option-aware variant of [`Formatter::text_area_title`].
+    /// `FormatterView` calls this whenever an option changes, so a formatter
+    /// can relabel its text area based on the current options.
+    fn text_area_title_for(&self, _options: &FormatterOptions) -> String {
+        self.text_area_title()
+    }
 }

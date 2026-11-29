@@ -35,7 +35,6 @@ impl Formatter for SqlFormatter {
 
     fn options(&self) -> Vec<FormatterOption> {
         vec![
-            FormatterOption::indents(4),
             FormatterOption::dropdown(
                 "dialect",
                 "translate",
@@ -44,8 +43,8 @@ impl Formatter for SqlFormatter {
                 "generic",
                 vec![
                     FormatterChoice::new("generic", gettext("Generic")),
-                    FormatterChoice::new("postgresql", gettext("PostgreSQL")),
-                    FormatterChoice::new("sqlserver", gettext("SQL Server")),
+                    FormatterChoice::new("postgresql", "PostgreSQL".to_string()),
+                    FormatterChoice::new("sqlserver", "SQL Server".to_string()),
                 ],
             ),
             FormatterOption::switch(
@@ -55,6 +54,7 @@ impl Formatter for SqlFormatter {
                 gettext("Reserved keywords in uppercase"),
                 false,
             ),
+            FormatterOption::indents(4),
         ]
     }
 
@@ -75,6 +75,6 @@ impl Formatter for SqlFormatter {
     }
 
     fn text_area_title(&self) -> String {
-        gettext("SQL Text").to_string()
+        gettext("Type SQL Code Here").to_string()
     }
 }

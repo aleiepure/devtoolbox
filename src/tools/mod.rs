@@ -15,10 +15,12 @@ pub mod cron_gen;
 pub mod cron_parser;
 pub mod hash;
 pub mod html_enc;
+pub mod js_formatter;
 pub mod json_formatter;
 pub mod linux_permissions;
 pub mod lipsum;
 pub mod macros;
+pub mod markup_formatter;
 pub mod number_bases;
 pub mod qrcode;
 pub mod random;
@@ -71,6 +73,8 @@ pub static ALL_TOOLS: Lazy<Vec<&'static ToolMetadata>> = Lazy::new(|| {
         &*hash::HASH_TOOL_METADATA,
         &*json_formatter::JSON_FORMATTER_TOOL_METADATA,
         &*sql_formatter::SQL_FORMATTER_TOOL_METADATA,
+        &*markup_formatter::MARKUP_FORMATTER_TOOL_METADATA,
+        &*js_formatter::JS_FORMATTER_TOOL_METADATA,
     ];
     tools.sort_by(|a, b| a.category.cmp(&b.category));
     tools

@@ -18,7 +18,7 @@ define_tool!(
     create: || FormatterView::new(Box::new(JsonFormatter)).upcast(),
     id: "json_formatter",
     title: pgettext("Tool Title", "JSON Formatter"),
-    description: pgettext("Tool Description", "Format JSON data with proper indentation and structure."),
+    description: pgettext("Tool Description", "Format JSON data"),
     sidebar_title: None, // Some(pgettext("Tool Sidebar Title", "JSON")),
     category: &ToolCategory::Formatters,
     keywords: [

@@ -46,6 +46,8 @@ SPDX-License-Identifier: GPL-3.0-or-later
                 <choice value="hash"/>
                 <choice value="json_formatter"/>
                 <choice value="sql_formatter" />
+                <choice value="markup_formatter" />
+                <choice value="js_formatter" />
 			</choices>
 			<summary>Last used tool</summary>
 			<default>"config_format"</default>

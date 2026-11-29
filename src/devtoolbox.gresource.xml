@@ -120,5 +120,7 @@
     <file compressed="true" alias="hash-symbolic.svg">../data/icons/symbolic/tools/hash-symbolic.svg</file>
     <file compressed="true" alias="json_formatter-symbolic.svg">../data/icons/symbolic/tools/json_formatter-symbolic.svg</file>
     <file compressed="true" alias="sql_formatter-symbolic.svg">../data/icons/symbolic/tools/sql_formatter-symbolic.svg</file>
+    <file compressed="true" alias="markup_formatter-symbolic.svg">../data/icons/symbolic/tools/markup_formatter-symbolic.svg</file>
+    <file compressed="true" alias="js_formatter-symbolic.svg">../data/icons/symbolic/tools/js_formatter-symbolic.svg</file>
   </gresource>
 </gresources>

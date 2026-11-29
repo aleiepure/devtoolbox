@@ -5,10 +5,12 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
 */
 
+use adw::prelude::{ActionRowExt, ComboRowExt, PreferencesGroupExt};
 use adw::subclass::prelude::*;
 use gettextrs::gettext;
 use gtk::prelude::*;
 use gtk::{gio, glib, CompositeTemplate};
+
 use std::cell::RefCell;
 use std::sync::Arc;
 
@@ -18,7 +20,6 @@ use crate::formatters::{
 };
 
 mod imp {
-    use adw::prelude::{ActionRowExt, ComboRowExt, PreferencesGroupExt};
 
     use super::*;
 
@@ -30,6 +31,11 @@ mod imp {
             row: adw::ComboRow,
             values: Vec<&'static str>,
         },
+        Group {
+            row: adw::ActionRow,
+            group: adw::ToggleGroup,
+            values: Vec<&'static str>,
+        },
     }
 
     impl OptionRow {
@@ -38,8 +44,15 @@ mod imp {
                 Self::Switch(row) => row.clone().upcast(),
                 Self::Spin(row) => row.clone().upcast(),
                 Self::Dropdown { row, .. } => row.clone().upcast(),
+                Self::Group { row, .. } => row.clone().upcast(),
             }
         }
+    }
+
+    struct OptionEntry {
+        id: &'static str,
+        row: OptionRow,
+        visible_when: Option<(&'static str, &'static str)>,
     }
 
     #[derive(Default, CompositeTemplate)]
@@ -57,7 +70,7 @@ mod imp {
         pub formatter: RefCell<Option<Arc<dyn Formatter>>>,
 
         // Dynamically created option rows, with id of the option they edit
-        option_rows: RefCell<Vec<(&'static str, OptionRow)>>,
+        option_rows: RefCell<Vec<OptionEntry>>,
 
         // Generation counter used to discard outdated formatting results
         generation: RefCell<u64>,
@@ -90,18 +103,6 @@ mod imp {
                     .as_ref()
                     .expect("Formatter must be set on FormatterView");
 
-                self.text_area.set_title(formatter.text_area_title());
-                match formatter.syntax_language() {
-                    Some(lang) => {
-                        self.text_area.set_highlight_syntax(true);
-                        self.text_area.set_language(lang);
-                    }
-                    None => self.text_area.set_highlight_syntax(false),
-                }
-
-                self.text_area
-                    .set_action_button_label(formatter.action_button_label());
-
                 self.text_area
                     .set_show_line_numbers(formatter.show_line_numbers());
 
@@ -120,13 +121,16 @@ mod imp {
             };
 
             self.build_option_rows(options);
+
+            self.update_rows_visibility();
+            self.update_option_dependent_state();
         }
 
         /// Build a row for each option declared by the formatter.
         fn build_option_rows(&self, options: Vec<FormatterOption>) {
             self.options_group.set_visible(!options.is_empty());
 
-            let mut rows: Vec<(&'static str, OptionRow)> = Vec::with_capacity(options.len());
+            let mut rows: Vec<OptionEntry> = Vec::with_capacity(options.len());
 
             for option in options {
                 let FormatterOption {
@@ -135,11 +139,17 @@ mod imp {
                     title,
                     description,
                     kind,
+                    visible_when,
                 } = option;
 
                 debug_assert!(
-                    !rows.iter().any(|(existing_id, _)| *existing_id == id),
+                    !rows.iter().any(|entry| entry.id == id),
                     "Duplicate formatter option id: {id}"
+                );
+
+                debug_assert!(
+                    visible_when.is_none_or(|(target, _)| rows.iter().any(|e| e.id == target)),
+                    "visible_when on '{id}' references unknown option"
                 );
 
                 let row = match kind {
@@ -216,10 +226,47 @@ mod imp {
 
                         OptionRow::Dropdown { row, values }
                     }
+                    FormatterOptionKind::Group { value, choices } => {
+                        let selected =
+                            choices.iter().position(|c| c.value == value).unwrap_or(0) as u32;
+
+                        let group = adw::ToggleGroup::builder()
+                            .valign(gtk::Align::Center)
+                            .build();
+
+                        for choice in &choices {
+                            let toggle = adw::Toggle::builder().label(&choice.label).build();
+                            group.add(toggle);
+                        }
+                        group.set_active(selected);
+
+                        let row = adw::ActionRow::builder()
+                            .title(title)
+                            .subtitle(description)
+                            .activatable(false)
+                            .build();
+                        row.add_prefix(&gtk::Image::from_icon_name(icon));
+                        row.add_suffix(&group);
+
+                        let obj = self.obj().downgrade();
+                        group.connect_active_notify(move |_| {
+                            if let Some(obj) = obj.upgrade() {
+                                obj.imp().format_text();
+                            }
+                        });
+
+                        let values = choices.into_iter().map(|c| c.value).collect::<Vec<_>>();
+
+                        OptionRow::Group { row, group, values }
+                    }
                 };
 
                 self.options_group.add(&row.widget());
-                rows.push((id, row));
+                rows.push(OptionEntry {
+                    id,
+                    row,
+                    visible_when,
+                });
             }
 
             self.option_rows.replace(rows);
@@ -229,8 +276,8 @@ mod imp {
         fn collect_options(&self) -> FormatterOptions {
             let mut options = FormatterOptions::new();
 
-            for (id, row) in self.option_rows.borrow().iter() {
-                let value = match row {
+            for entry in self.option_rows.borrow().iter() {
+                let value = match &entry.row {
                     OptionRow::Switch(row) => FormatterOptionValue::Switch(row.is_active()),
                     OptionRow::Spin(row) => {
                         FormatterOptionValue::Number(row.value().round() as u32)
@@ -239,10 +286,47 @@ mod imp {
                         let selected = row.selected() as usize;
                         FormatterOptionValue::Choice(values.get(selected).copied().unwrap_or(""))
                     }
+                    OptionRow::Group { group, values, .. } => {
+                        let selected = group.active() as usize;
+                        FormatterOptionValue::Choice(values.get(selected).copied().unwrap_or(""))
+                    }
                 };
-                options.insert(*id, value);
+                options.insert(entry.id, value);
             }
             options
+        }
+
+        // Show or hide rows whose `visible_when` condition is not satisfied
+        fn update_rows_visibility(&self) {
+            let options = self.collect_options();
+            for entry in self.option_rows.borrow().iter() {
+                let visible = match entry.visible_when {
+                    Some((id, value)) => options.choice(id) == Some(value),
+                    None => true,
+                };
+                entry.row.widget().set_visible(visible);
+            }
+        }
+
+        /// Keep option-dependent state in sync with the current option values
+        fn update_option_dependent_state(&self) {
+            let formatter = self.formatter.borrow().clone();
+            let options = self.collect_options();
+            if let Some(formatter) = formatter {
+                self.text_area
+                    .set_action_button_label(formatter.action_button_label_for(&options));
+                self.text_area
+                    .set_title(formatter.text_area_title_for(&options));
+
+                let language = formatter.syntax_language_for(&options);
+                match language {
+                    Some(lang) => {
+                        self.text_area.set_highlight_syntax(true);
+                        self.text_area.set_language(lang);
+                    }
+                    None => self.text_area.set_highlight_syntax(false),
+                }
+            }
         }
 
         // Action button clicked
@@ -270,6 +354,10 @@ mod imp {
             let Some(formatter) = self.formatter.borrow().clone() else {
                 return;
             };
+
+            // An option changed or action was pressed
+            self.update_rows_visibility();
+            self.update_option_dependent_state();
 
             let text = self.text_area.text();
             if text.is_empty() {

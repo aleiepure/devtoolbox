@@ -18,7 +18,7 @@ define_tool!(
     create: || FormatterView::new(Box::new(SqlFormatter)).upcast(),
     id: "sql_formatter",
     title: pgettext("Tool Title", "SQL Formatter"),
-    description: pgettext("Tool Description", "Format SQL queries with proper indentation and structure."),
+    description: pgettext("Tool Description", "Format SQL queries"),
     sidebar_title: None,
     category: &ToolCategory::Formatters,
     keywords: [

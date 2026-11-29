@@ -46,7 +46,7 @@ impl Formatter for JsonFormatter {
     }
 
     fn open_dialog_filter_extensions(&self) -> Option<&'static str> {
-        Some("json,jsonl,jsonc")
+        Some("json")
     }
 
     fn action_button_label(&self) -> String {
@@ -54,6 +54,6 @@ impl Formatter for JsonFormatter {
     }
 
     fn text_area_title(&self) -> String {
-        gettext("JSON Text").to_string()
+        gettext("Type JSON Code Here").to_string()
     }
 }

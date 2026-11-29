@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: devtoolbox\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 18:22+0100\n"
+"POT-Creation-Date: 2026-11-29 18:30+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -43,11 +43,11 @@ msgstr ""
 msgid "Window maximized"
 msgstr ""
 
-#: data/me.iepure.devtoolbox.gschema.xml:50
+#: data/me.iepure.devtoolbox.gschema.xml:52
 msgid "Last used tool"
 msgstr ""
 
-#: data/me.iepure.devtoolbox.gschema.xml:54
+#: data/me.iepure.devtoolbox.gschema.xml:56
 msgid "Sidebar open"
 msgstr ""
 
@@ -411,11 +411,11 @@ msgstr ""
 msgid "Remove from Favorites"
 msgstr ""
 
-#: src/formatters/formatter.rs:122
+#: src/formatters/formatter.rs:158
 msgid "Indents"
 msgstr ""
 
-#: src/formatters/formatter.rs:123
+#: src/formatters/formatter.rs:159
 msgid "Number of spaces to use for indentation"
 msgstr ""
 
@@ -432,7 +432,7 @@ msgstr ""
 msgid "Options"
 msgstr ""
 
-#: src/formatters/formatter_view.rs:313
+#: src/formatters/formatter_view.rs:400
 msgid "Formatting failed unexpectedly"
 msgstr ""
 
@@ -1179,6 +1179,7 @@ msgstr ""
 #: src/tools/cron_gen/cron_gen.blp:28 src/tools/cron_gen/cron_gen.blp:173
 #: src/tools/cron_gen/cron_gen.blp:318 src/tools/cron_gen/cron_gen.blp:463
 #: src/tools/cron_gen/cron_gen.blp:615
+#: src/tools/js_formatter/js_formatter.rs:38
 msgid "Mode"
 msgstr ""
 
@@ -1959,6 +1960,109 @@ msgctxt "Keyword"
 msgid "website"
 msgstr ""
 
+#: src/tools/js_formatter/js_formatter.rs:39
+msgid "Format the code or reduce it to its smallest form"
+msgstr ""
+
+#: src/tools/js_formatter/js_formatter.rs:42
+msgid "Format"
+msgstr ""
+
+#: src/tools/js_formatter/js_formatter.rs:43
+msgid "Minify"
+msgstr ""
+
+#: src/tools/js_formatter/js_formatter.rs:49
+#: src/tools/markup_formatter/markup_formatter.rs:36
+msgid "Language"
+msgstr ""
+
+#: src/tools/js_formatter/js_formatter.rs:50
+msgid "The JavaScript dialect to use for formatting/minifying"
+msgstr ""
+
+#: src/tools/js_formatter/js_formatter.rs:62
+msgid "Mangle names"
+msgstr ""
+
+#: src/tools/js_formatter/js_formatter.rs:63
+msgid "Rename variables and functions to shorter names"
+msgstr ""
+
+#: src/tools/js_formatter/js_formatter.rs:92
+#: src/tools/js_formatter/js_formatter.rs:98
+#: src/tools/json_formatter/json_formatter.rs:53
+#: src/tools/markup_formatter/markup_formatter.rs:80
+#: src/tools/sql_formatter/sql_formatter.rs:74
+msgctxt "verb/action"
+msgid "Format"
+msgstr ""
+
+#: src/tools/js_formatter/js_formatter.rs:97
+msgctxt "verb/action"
+msgid "Minify"
+msgstr ""
+
+#: src/tools/js_formatter/js_formatter.rs:104
+#: src/tools/js_formatter/js_formatter.rs:112
+msgid "Type JavaScript Code Here"
+msgstr ""
+
+#: src/tools/js_formatter/js_formatter.rs:109
+msgid "Type TypeScript Code Here"
+msgstr ""
+
+#: src/tools/js_formatter/js_formatter.rs:110
+msgid "Type JSX Code Here"
+msgstr ""
+
+#: src/tools/js_formatter/js_formatter.rs:111
+msgid "Type TSX Code Here"
+msgstr ""
+
+#: src/tools/js_formatter/js_formatter.rs:118
+#, rust-format
+msgctxt "error message"
+msgid "Invalid JavaScript: {error}"
+msgstr ""
+
+#: src/tools/js_formatter/mod.rs:20
+msgctxt "Tool Title"
+msgid "JavaScript Formatter/Minifier"
+msgstr ""
+
+#: src/tools/js_formatter/mod.rs:21
+msgctxt "Tool Description"
+msgid "Format or minify JavaScript code"
+msgstr ""
+
+#: src/tools/js_formatter/mod.rs:26 src/tools/json_formatter/mod.rs:25
+#: src/tools/markup_formatter/mod.rs:25 src/tools/sql_formatter/mod.rs:25
+msgctxt "Keyword"
+msgid "pretty"
+msgstr ""
+
+#: src/tools/js_formatter/mod.rs:27 src/tools/markup_formatter/mod.rs:26
+msgctxt "Keyword"
+msgid "indent"
+msgstr ""
+
+#: src/tools/js_formatter/mod.rs:28 src/tools/json_formatter/mod.rs:27
+#: src/tools/markup_formatter/mod.rs:27 src/tools/sql_formatter/mod.rs:26
+msgctxt "Keyword"
+msgid "beautify"
+msgstr ""
+
+#: src/tools/js_formatter/mod.rs:29
+msgctxt "Keyword"
+msgid "minify"
+msgstr ""
+
+#: src/tools/js_formatter/mod.rs:30
+msgctxt "Keyword"
+msgid "code"
+msgstr ""
+
 #. Translator: {error} is the error message from the JSON parser.
 #: src/tools/json_formatter/json_formatter.rs:20
 #, rust-format
@@ -1966,14 +2070,8 @@ msgctxt "error message"
 msgid "Invalid JSON: {error}"
 msgstr ""
 
-#: src/tools/json_formatter/json_formatter.rs:53
-#: src/tools/sql_formatter/sql_formatter.rs:74
-msgctxt "verb/action"
-msgid "Format"
-msgstr ""
-
 #: src/tools/json_formatter/json_formatter.rs:57
-msgid "JSON Text"
+msgid "Type JSON Code Here"
 msgstr ""
 
 #: src/tools/json_formatter/mod.rs:20
@@ -1983,22 +2081,12 @@ msgstr ""
 
 #: src/tools/json_formatter/mod.rs:21
 msgctxt "Tool Description"
-msgid "Format JSON data with proper indentation and structure."
-msgstr ""
-
-#: src/tools/json_formatter/mod.rs:25 src/tools/sql_formatter/mod.rs:25
-msgctxt "Keyword"
-msgid "pretty"
+msgid "Format JSON data"
 msgstr ""
 
 #: src/tools/json_formatter/mod.rs:26
 msgctxt "Keyword"
 msgid "indentation"
-msgstr ""
-
-#: src/tools/json_formatter/mod.rs:27 src/tools/sql_formatter/mod.rs:26
-msgctxt "Keyword"
-msgid "beautify"
 msgstr ""
 
 #: src/tools/json_formatter/mod.rs:28 src/tools/sql_formatter/mod.rs:27
@@ -2175,6 +2263,70 @@ msgstr ""
 #: src/tools/macros.rs:30
 msgctxt "ToolCategory"
 msgid "Certificates"
+msgstr ""
+
+#: src/tools/markup_formatter/markup_formatter.rs:25
+#, rust-format
+msgctxt "error message"
+msgid "Invalid {language}: {error}"
+msgstr ""
+
+#: src/tools/markup_formatter/markup_formatter.rs:37
+msgid "The markup language to use for formatting"
+msgstr ""
+
+#: src/tools/markup_formatter/markup_formatter.rs:84
+msgid "Type HTML Code Here"
+msgstr ""
+
+#: src/tools/markup_formatter/markup_formatter.rs:89
+#, rust-format
+msgid "Type {language} Code Here"
+msgstr ""
+
+#: src/tools/markup_formatter/mod.rs:20
+msgctxt "Tool Title"
+msgid "Markup Formatter"
+msgstr ""
+
+#: src/tools/markup_formatter/mod.rs:21
+msgctxt "Tool Description"
+msgid "Format HTML, XML, and template documents"
+msgstr ""
+
+#: src/tools/markup_formatter/mod.rs:28
+msgctxt "Keyword"
+msgid "vue"
+msgstr ""
+
+#: src/tools/markup_formatter/mod.rs:29
+msgctxt "Keyword"
+msgid "svelte"
+msgstr ""
+
+#: src/tools/markup_formatter/mod.rs:30
+msgctxt "Keyword"
+msgid "jinja"
+msgstr ""
+
+#: src/tools/markup_formatter/mod.rs:31
+msgctxt "Keyword"
+msgid "mustache"
+msgstr ""
+
+#: src/tools/markup_formatter/mod.rs:32
+msgctxt "Keyword"
+msgid "astro"
+msgstr ""
+
+#: src/tools/markup_formatter/mod.rs:33
+msgctxt "Keyword"
+msgid "vento"
+msgstr ""
+
+#: src/tools/markup_formatter/mod.rs:34
+msgctxt "Keyword"
+msgid "angular"
 msgstr ""
 
 #: src/tools/number_bases/mod.rs:21
@@ -2557,7 +2709,7 @@ msgstr ""
 
 #: src/tools/sql_formatter/mod.rs:21
 msgctxt "Tool Description"
-msgid "Format SQL queries with proper indentation and structure."
+msgid "Format SQL queries"
 msgstr ""
 
 #: src/tools/sql_formatter/mod.rs:28
@@ -2570,36 +2722,28 @@ msgctxt "Keyword"
 msgid "statement"
 msgstr ""
 
-#: src/tools/sql_formatter/sql_formatter.rs:42
+#: src/tools/sql_formatter/sql_formatter.rs:41
 msgid "Dialect"
 msgstr ""
 
-#: src/tools/sql_formatter/sql_formatter.rs:43
+#: src/tools/sql_formatter/sql_formatter.rs:42
 msgid "The SQL dialect to use for formatting"
 msgstr ""
 
-#: src/tools/sql_formatter/sql_formatter.rs:46
+#: src/tools/sql_formatter/sql_formatter.rs:45
 msgid "Generic"
 msgstr ""
 
-#: src/tools/sql_formatter/sql_formatter.rs:47
-msgid "PostgreSQL"
-msgstr ""
-
-#: src/tools/sql_formatter/sql_formatter.rs:48
-msgid "SQL Server"
-msgstr ""
-
-#: src/tools/sql_formatter/sql_formatter.rs:54
+#: src/tools/sql_formatter/sql_formatter.rs:53
 msgid "Uppercase"
 msgstr ""
 
-#: src/tools/sql_formatter/sql_formatter.rs:55
+#: src/tools/sql_formatter/sql_formatter.rs:54
 msgid "Reserved keywords in uppercase"
 msgstr ""
 
 #: src/tools/sql_formatter/sql_formatter.rs:78
-msgid "SQL Text"
+msgid "Type SQL Code Here"
 msgstr ""
 
 #: src/tools/text_diff/mod.rs:20

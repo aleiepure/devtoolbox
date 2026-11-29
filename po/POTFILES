@@ -47,6 +47,8 @@ src/tools/hash/mod.rs
 src/tools/html_enc/html_enc.blp
 src/tools/html_enc/html_enc.rs
 src/tools/html_enc/mod.rs
+src/tools/js_formatter/js_formatter.rs
+src/tools/js_formatter/mod.rs
 src/tools/json_formatter/json_formatter.rs
 src/tools/json_formatter/mod.rs
 src/tools/linux_permissions/linux_permissions.blp
@@ -54,6 +56,8 @@ src/tools/linux_permissions/mod.rs
 src/tools/lipsum/lipsum.blp
 src/tools/lipsum/mod.rs
 src/tools/macros.rs
+src/tools/markup_formatter/markup_formatter.rs
+src/tools/markup_formatter/mod.rs
 src/tools/number_bases/mod.rs
 src/tools/number_bases/number_bases.blp
 src/tools/qrcode/mod.rs
