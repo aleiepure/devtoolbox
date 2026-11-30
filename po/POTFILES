@@ -41,6 +41,8 @@ src/tools/cron_parser/cron_parser.blp
 src/tools/cron_parser/cron_parser.rs
 src/tools/cron_parser/mod.rs
 src/tools/cron_parser/specifier_row.rs
+src/tools/css_formatter/css_formatter.rs
+src/tools/css_formatter/mod.rs
 src/tools/hash/hash.blp
 src/tools/hash/hash.rs
 src/tools/hash/mod.rs

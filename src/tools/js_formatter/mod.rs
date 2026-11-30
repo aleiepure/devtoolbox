@@ -28,6 +28,8 @@ define_tool!(
         pgettext("Keyword", "beautify"),
         pgettext("Keyword", "minify"),
         pgettext("Keyword", "code"),
+        pgettext("Keyword", "compress"),
+        pgettext("Keyword", "reduce"),
         "typescript".to_string(),
         "ts".to_string(),
     ],

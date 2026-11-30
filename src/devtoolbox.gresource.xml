@@ -122,5 +122,6 @@
     <file compressed="true" alias="sql_formatter-symbolic.svg">../data/icons/symbolic/tools/sql_formatter-symbolic.svg</file>
     <file compressed="true" alias="markup_formatter-symbolic.svg">../data/icons/symbolic/tools/markup_formatter-symbolic.svg</file>
     <file compressed="true" alias="js_formatter-symbolic.svg">../data/icons/symbolic/tools/js_formatter-symbolic.svg</file>
+    <file compressed="true" alias="css_formatter-symbolic.svg">../data/icons/symbolic/tools/css_formatter-symbolic.svg</file>
   </gresource>
 </gresources>

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: devtoolbox\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 18:30+0100\n"
+"POT-Creation-Date: 2026-11-30 18:04+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -43,11 +43,11 @@ msgstr ""
 msgid "Window maximized"
 msgstr ""
 
-#: data/me.iepure.devtoolbox.gschema.xml:52
+#: data/me.iepure.devtoolbox.gschema.xml:53
 msgid "Last used tool"
 msgstr ""
 
-#: data/me.iepure.devtoolbox.gschema.xml:56
+#: data/me.iepure.devtoolbox.gschema.xml:57
 msgid "Sidebar open"
 msgstr ""
 
@@ -432,7 +432,7 @@ msgstr ""
 msgid "Options"
 msgstr ""
 
-#: src/formatters/formatter_view.rs:400
+#: src/formatters/formatter_view.rs:401
 msgid "Formatting failed unexpectedly"
 msgstr ""
 
@@ -1179,6 +1179,7 @@ msgstr ""
 #: src/tools/cron_gen/cron_gen.blp:28 src/tools/cron_gen/cron_gen.blp:173
 #: src/tools/cron_gen/cron_gen.blp:318 src/tools/cron_gen/cron_gen.blp:463
 #: src/tools/cron_gen/cron_gen.blp:615
+#: src/tools/css_formatter/css_formatter.rs:31
 #: src/tools/js_formatter/js_formatter.rs:38
 msgid "Mode"
 msgstr ""
@@ -1810,6 +1811,107 @@ msgstr ""
 msgid "Example"
 msgstr ""
 
+#: src/tools/css_formatter/css_formatter.rs:32
+#: src/tools/js_formatter/js_formatter.rs:39
+msgid "Format the code or reduce it to its smallest form"
+msgstr ""
+
+#: src/tools/css_formatter/css_formatter.rs:35
+#: src/tools/js_formatter/js_formatter.rs:42
+msgid "Format"
+msgstr ""
+
+#: src/tools/css_formatter/css_formatter.rs:36
+#: src/tools/js_formatter/js_formatter.rs:43
+msgid "Minify"
+msgstr ""
+
+#: src/tools/css_formatter/css_formatter.rs:42
+msgid "Syntax"
+msgstr ""
+
+#: src/tools/css_formatter/css_formatter.rs:43
+msgid "The CSS syntax to use for formatting"
+msgstr ""
+
+#: src/tools/css_formatter/css_formatter.rs:83
+#: src/tools/css_formatter/css_formatter.rs:89
+#: src/tools/js_formatter/js_formatter.rs:92
+#: src/tools/js_formatter/js_formatter.rs:98
+#: src/tools/json_formatter/json_formatter.rs:53
+#: src/tools/markup_formatter/markup_formatter.rs:79
+#: src/tools/sql_formatter/sql_formatter.rs:74
+msgctxt "verb/action"
+msgid "Format"
+msgstr ""
+
+#: src/tools/css_formatter/css_formatter.rs:88
+#: src/tools/js_formatter/js_formatter.rs:97
+msgctxt "verb/action"
+msgid "Minify"
+msgstr ""
+
+#: src/tools/css_formatter/css_formatter.rs:94
+msgid "Type CSS Code Here"
+msgstr ""
+
+#: src/tools/css_formatter/css_formatter.rs:103
+#, rust-format
+msgid "Type {syntax} Code Here"
+msgstr ""
+
+#: src/tools/css_formatter/css_formatter.rs:110
+#: src/tools/markup_formatter/markup_formatter.rs:25
+#, rust-format
+msgctxt "error message"
+msgid "Invalid {language}: {error}"
+msgstr ""
+
+#: src/tools/css_formatter/mod.rs:20
+msgctxt "Tool Title"
+msgid "CSS Formatter/Minifier"
+msgstr ""
+
+#: src/tools/css_formatter/mod.rs:21
+msgctxt "Tool Description"
+msgid "Format and minify CSS code"
+msgstr ""
+
+#: src/tools/css_formatter/mod.rs:25 src/tools/js_formatter/mod.rs:26
+#: src/tools/json_formatter/mod.rs:25 src/tools/markup_formatter/mod.rs:25
+#: src/tools/sql_formatter/mod.rs:25
+msgctxt "Keyword"
+msgid "pretty"
+msgstr ""
+
+#: src/tools/css_formatter/mod.rs:26 src/tools/js_formatter/mod.rs:27
+#: src/tools/markup_formatter/mod.rs:26
+msgctxt "Keyword"
+msgid "indent"
+msgstr ""
+
+#: src/tools/css_formatter/mod.rs:27 src/tools/js_formatter/mod.rs:28
+#: src/tools/json_formatter/mod.rs:27 src/tools/markup_formatter/mod.rs:27
+#: src/tools/sql_formatter/mod.rs:26
+msgctxt "Keyword"
+msgid "beautify"
+msgstr ""
+
+#: src/tools/css_formatter/mod.rs:28
+msgctxt "Keyword"
+msgid "stylesheet"
+msgstr ""
+
+#: src/tools/css_formatter/mod.rs:29 src/tools/js_formatter/mod.rs:31
+msgctxt "Keyword"
+msgid "compress"
+msgstr ""
+
+#: src/tools/css_formatter/mod.rs:30 src/tools/js_formatter/mod.rs:32
+msgctxt "Keyword"
+msgid "reduce"
+msgstr ""
+
 #: src/tools/hash/hash.blp:29
 msgid "File"
 msgstr ""
@@ -1960,18 +2062,6 @@ msgctxt "Keyword"
 msgid "website"
 msgstr ""
 
-#: src/tools/js_formatter/js_formatter.rs:39
-msgid "Format the code or reduce it to its smallest form"
-msgstr ""
-
-#: src/tools/js_formatter/js_formatter.rs:42
-msgid "Format"
-msgstr ""
-
-#: src/tools/js_formatter/js_formatter.rs:43
-msgid "Minify"
-msgstr ""
-
 #: src/tools/js_formatter/js_formatter.rs:49
 #: src/tools/markup_formatter/markup_formatter.rs:36
 msgid "Language"
@@ -1987,20 +2077,6 @@ msgstr ""
 
 #: src/tools/js_formatter/js_formatter.rs:63
 msgid "Rename variables and functions to shorter names"
-msgstr ""
-
-#: src/tools/js_formatter/js_formatter.rs:92
-#: src/tools/js_formatter/js_formatter.rs:98
-#: src/tools/json_formatter/json_formatter.rs:53
-#: src/tools/markup_formatter/markup_formatter.rs:80
-#: src/tools/sql_formatter/sql_formatter.rs:74
-msgctxt "verb/action"
-msgid "Format"
-msgstr ""
-
-#: src/tools/js_formatter/js_formatter.rs:97
-msgctxt "verb/action"
-msgid "Minify"
 msgstr ""
 
 #: src/tools/js_formatter/js_formatter.rs:104
@@ -2034,23 +2110,6 @@ msgstr ""
 #: src/tools/js_formatter/mod.rs:21
 msgctxt "Tool Description"
 msgid "Format or minify JavaScript code"
-msgstr ""
-
-#: src/tools/js_formatter/mod.rs:26 src/tools/json_formatter/mod.rs:25
-#: src/tools/markup_formatter/mod.rs:25 src/tools/sql_formatter/mod.rs:25
-msgctxt "Keyword"
-msgid "pretty"
-msgstr ""
-
-#: src/tools/js_formatter/mod.rs:27 src/tools/markup_formatter/mod.rs:26
-msgctxt "Keyword"
-msgid "indent"
-msgstr ""
-
-#: src/tools/js_formatter/mod.rs:28 src/tools/json_formatter/mod.rs:27
-#: src/tools/markup_formatter/mod.rs:27 src/tools/sql_formatter/mod.rs:26
-msgctxt "Keyword"
-msgid "beautify"
 msgstr ""
 
 #: src/tools/js_formatter/mod.rs:29
@@ -2265,21 +2324,15 @@ msgctxt "ToolCategory"
 msgid "Certificates"
 msgstr ""
 
-#: src/tools/markup_formatter/markup_formatter.rs:25
-#, rust-format
-msgctxt "error message"
-msgid "Invalid {language}: {error}"
-msgstr ""
-
 #: src/tools/markup_formatter/markup_formatter.rs:37
 msgid "The markup language to use for formatting"
 msgstr ""
 
-#: src/tools/markup_formatter/markup_formatter.rs:84
+#: src/tools/markup_formatter/markup_formatter.rs:83
 msgid "Type HTML Code Here"
 msgstr ""
 
-#: src/tools/markup_formatter/markup_formatter.rs:89
+#: src/tools/markup_formatter/markup_formatter.rs:88
 #, rust-format
 msgid "Type {language} Code Here"
 msgstr ""
