@@ -84,4 +84,6 @@ src/tools/url_enc/mod.rs
 src/tools/url_enc/url_enc.blp
 src/tools/uuid/mod.rs
 src/tools/uuid/uuid.blp
+src/tools/xml_validator/mod.rs
+src/tools/xml_validator/xml_validator.rs
 src/validators/validator_view.rs

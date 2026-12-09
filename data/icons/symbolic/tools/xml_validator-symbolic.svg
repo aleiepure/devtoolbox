@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   gpa:rendering="symbolic"
+   width="16"
+   height="16"
+   gpa:version="1"
+   gpa:state="0"
+   gpa:state-names="outline empty"
+   version="1.1"
+   id="svg1"
+   sodipodi:docname="xml_validator-symbolic.svg"
+   inkscape:version="1.4.4 (dcaf3e7d9e, 2026-05-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:cc="http://creativecommons.org/ns#"
+   xmlns:dc="http://purl.org/dc/elements/1.1/"
+   xmlns:gpa="https://www.gtk.org/grappa">
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:zoom="50"
+     inkscape:cx="8"
+     inkscape:cy="8"
+     inkscape:window-width="1920"
+     inkscape:window-height="1011"
+     inkscape:window-x="0"
+     inkscape:window-y="0"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg1" />
+  <defs
+     id="defs1"
+     class=""
+     gpa:states="none"
+     gpa:animation-repeat="0"
+     gpa:animation-segment="0" />
+  <metadata
+     id="metadata1">
+    <rdf:RDF>
+      <cc:Work>
+        <cc:license
+           rdf:resource="https://creativecommons.org/publicdomain/zero/1.0/" />
+        <dc:subject>
+          <rdf:Bag>
+            <rdf:li>arrow pointer right next code tag</rdf:li>
+          </rdf:Bag>
+        </dc:subject>
+        <dc:creator>
+          <cc:Agent>
+            <dc:title>Jakub Steiner</dc:title>
+          </cc:Agent>
+        </dc:creator>
+      </cc:Work>
+    </rdf:RDF>
+  </metadata>
+  <path
+     style="baseline-shift:baseline;display:inline;overflow:visible;vector-effect:none;stroke-linecap:round;stroke-linejoin:round;enable-background:accumulate;stop-color:#000000;stop-opacity:1;opacity:1"
+     d="m 11.539063,4.0097656 a 1,1 0 0 0 -0.707032,0.2929688 1,1 0 0 0 0,1.4140625 L 13.125,8.0097656 10.832031,10.302734 a 1,1 0 0 0 0,1.414063 1,1 0 0 0 1.416016,0 l 3,-3.0000001 a 1.0001,1.0001 0 0 0 0,-1.4140625 l -3,-3 A 1,1 0 0 0 11.539063,4.0097656 Z"
+     id="path1" />
+  <path
+     style="baseline-shift:baseline;display:inline;overflow:visible;vector-effect:none;stroke-linecap:round;stroke-linejoin:round;enable-background:accumulate;stop-color:#000000;stop-opacity:1;opacity:1"
+     d="M 4.4394531,3.9902344 A 1,1 0 0 0 3.7324219,4.2832031 l -3.00000003,3 a 1.0001,1.0001 0 0 0 0,1.4140625 L 3.7324219,11.697266 a 1,1 0 0 0 1.4140625,0 1,1 0 0 0 0,-1.414063 L 2.8535156,7.9902344 5.1464844,5.6972656 a 1,1 0 0 0 0,-1.4140625 1,1 0 0 0 -0.7070313,-0.2929687 z"
+     id="path1-6" />
+  <path
+     d="M 9.8374616,5.58645 C 9.6642272,5.598456 9.5012842,5.67907 9.3863672,5.8094237 L 6.8478941,8.7115161 6.0177447,7.6052221 C 5.7999162,7.3136405 5.3865568,7.2553245 5.0949752,7.473153 4.9560454,7.5777792 4.8634252,7.7338611 4.8394128,7.9070946 4.8136849,8.0803281 4.859995,8.2569923 4.9646212,8.3959221 l 1.3172617,1.7563499 c 0.1200632,0.157797 0.303588,0.255563 0.502549,0.262423 0.1972464,0.0069 0.389347,-0.07547 0.5197011,-0.224689 L 10.377745,6.6773074 C 10.616155,6.4028778 10.588712,5.9878029 10.315998,5.7476771 10.183929,5.6327601 10.01241,5.5744436 9.8374616,5.58645 Z m 0,0"
+     fill="#222222"
+     id="path1-2"
+     style="stroke-width:0.439087" />
+</svg>

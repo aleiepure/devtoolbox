@@ -82,3 +82,6 @@ oxc_span = "0.160.0"
 lightningcss = "1.0.0-alpha.72"
 
 jsonschema = { version = "0.65", default-features = false }
+
+xmlschema = "=0.0.22"
+oxml = "=0.0.22"

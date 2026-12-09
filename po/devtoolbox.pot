@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: devtoolbox\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-09 15:33+0100\n"
+"POT-Creation-Date: 2026-12-09 16:25+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -44,11 +44,11 @@ msgstr ""
 msgid "Window maximized"
 msgstr ""
 
-#: data/me.iepure.devtoolbox.gschema.xml:54
+#: data/me.iepure.devtoolbox.gschema.xml:55
 msgid "Last used tool"
 msgstr ""
 
-#: data/me.iepure.devtoolbox.gschema.xml:58
+#: data/me.iepure.devtoolbox.gschema.xml:59
 msgid "Sidebar open"
 msgstr ""
 
@@ -487,7 +487,7 @@ msgid "text"
 msgstr ""
 
 #: src/tools/base64/mod.rs:26 src/tools/json_formatter/mod.rs:29
-#: src/tools/json_validator/mod.rs:26
+#: src/tools/json_validator/mod.rs:26 src/tools/xml_validator/mod.rs:26
 msgctxt "Keyword"
 msgid "data"
 msgstr ""
@@ -1934,7 +1934,7 @@ msgstr ""
 msgid "The calculated hash matches the known hash"
 msgstr ""
 
-#: src/tools/hash/hash.blp:129 src/validators/validator_view.rs:236
+#: src/tools/hash/hash.blp:129 src/validators/validator_view.rs:235
 msgid "Valid"
 msgstr ""
 
@@ -1942,7 +1942,7 @@ msgstr ""
 msgid "The calculated hash does not match the known hash"
 msgstr ""
 
-#: src/tools/hash/hash.blp:151 src/validators/validator_view.rs:239
+#: src/tools/hash/hash.blp:151 src/validators/validator_view.rs:241
 msgid "Invalid"
 msgstr ""
 
@@ -2054,7 +2054,7 @@ msgctxt "Keyword"
 msgid "escape"
 msgstr ""
 
-#: src/tools/html_enc/mod.rs:25
+#: src/tools/html_enc/mod.rs:25 src/tools/xml_validator/mod.rs:25
 msgctxt "Keyword"
 msgid "markup"
 msgstr ""
@@ -2169,6 +2169,7 @@ msgid "The document is valid against the provided schema."
 msgstr ""
 
 #: src/tools/json_validator/json_validator.rs:71
+#: src/tools/xml_validator/xml_validator.rs:56
 #, rust-format
 msgid "The document does not match the provided schema (1 violation)."
 msgid_plural ""
@@ -2194,7 +2195,7 @@ msgctxt "Tool Description"
 msgid "Validate a JSON document against a JSON Schema"
 msgstr ""
 
-#: src/tools/json_validator/mod.rs:25
+#: src/tools/json_validator/mod.rs:25 src/tools/xml_validator/mod.rs:27
 msgctxt "Keyword"
 msgid "check"
 msgstr ""
@@ -3257,6 +3258,36 @@ msgstr ""
 msgid "Generated UUIDs"
 msgstr ""
 
-#: src/validators/validator_view.rs:211
+#: src/tools/xml_validator/mod.rs:20
+msgctxt "Tool Title"
+msgid "XML Schema Validator"
+msgstr ""
+
+#: src/tools/xml_validator/mod.rs:21
+msgctxt "Tool Description"
+msgid "Validate a XML document against a XSD schema"
+msgstr ""
+
+#: src/tools/xml_validator/xml_validator.rs:29
+msgid "Invalid XSD Schema"
+msgstr ""
+
+#: src/tools/xml_validator/xml_validator.rs:39
+msgid "Invalid XML Document"
+msgstr ""
+
+#: src/tools/xml_validator/xml_validator.rs:49
+msgid "The document is valid against the provided schema"
+msgstr ""
+
+#: src/tools/xml_validator/xml_validator.rs:80
+msgid "XML Document"
+msgstr ""
+
+#: src/tools/xml_validator/xml_validator.rs:84
+msgid "XSD Schema"
+msgstr ""
+
+#: src/validators/validator_view.rs:210
 msgid "Validation failed unexpectedly"
 msgstr ""

@@ -33,6 +33,7 @@ pub mod text_inspector;
 pub mod timestamp;
 pub mod url_enc;
 pub mod uuid;
+pub mod xml_validator;
 
 use once_cell::sync::Lazy;
 
@@ -79,6 +80,7 @@ pub static ALL_TOOLS: Lazy<Vec<&'static ToolMetadata>> = Lazy::new(|| {
         &*js_formatter::JS_FORMATTER_TOOL_METADATA,
         &*css_formatter::CSS_FORMATTER_TOOL_METADATA,
         &*json_validator::JSON_VALIDATOR_TOOL_METADATA,
+        &*xml_validator::XML_VALIDATOR_TOOL_METADATA,
     ];
     tools.sort_by(|a, b| a.category.cmp(&b.category));
     tools

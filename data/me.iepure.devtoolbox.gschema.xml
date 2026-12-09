@@ -50,6 +50,7 @@ SPDX-License-Identifier: GPL-3.0-or-later
                 <choice value="js_formatter" />
                 <choice value="css_formatter" />
                 <choice value="json_validator" />
+                <choice value="xml_validator" />
 			</choices>
 			<summary>Last used tool</summary>
 			<default>"config_format"</default>

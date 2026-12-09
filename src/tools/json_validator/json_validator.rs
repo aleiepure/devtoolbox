@@ -18,7 +18,7 @@ pub struct JsonValidator;
 impl JsonValidator {
     /// Turn a serde error into a one-line message
     fn json_error(context: &str, error: &serde_json::Error) -> String {
-        format!("{}: {}", context, error)
+        format!("{context}: {error}")
     }
 }
 
