@@ -18,6 +18,9 @@
     <!-- Formatters view -->
     <file>formatters/formatter_view.ui</file>
 
+    <!-- Validators view -->
+    <file>validators/validator_view.ui</file>
+
     <!-- Tool specific widgets -->
     <file>tools/cron_parser/specifier_row.ui</file>
 
@@ -95,6 +98,7 @@
     <file compressed="true" alias="paper-sheet-symbolic.svg">../data/icons/symbolic/paper-sheet-symbolic.svg</file>
     <file compressed="true" alias="shield-check-symbolic.svg">../data/icons/symbolic/shield-check-symbolic.svg</file>
     <file compressed="true" alias="translate-symbolic.svg">../data/icons/symbolic/translate-symbolic.svg</file>
+    <file compressed="true" alias="round-exclamation-symbolic.svg">../data/icons/symbolic/round-exclamation-symbolic.svg</file>
 
     <!-- Tool icons -->
     <file compressed="true" alias="config_format-symbolic.svg">../data/icons/symbolic/tools/config_format-symbolic.svg</file>
@@ -123,5 +127,6 @@
     <file compressed="true" alias="markup_formatter-symbolic.svg">../data/icons/symbolic/tools/markup_formatter-symbolic.svg</file>
     <file compressed="true" alias="js_formatter-symbolic.svg">../data/icons/symbolic/tools/js_formatter-symbolic.svg</file>
     <file compressed="true" alias="css_formatter-symbolic.svg">../data/icons/symbolic/tools/css_formatter-symbolic.svg</file>
+    <file compressed="true" alias="json_validator-symbolic.svg">../data/icons/symbolic/tools/json_validator-symbolic.svg</file>
   </gresource>
 </gresources>

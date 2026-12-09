@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: devtoolbox\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 18:04+0100\n"
+"POT-Creation-Date: 2026-12-09 15:33+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -16,6 +16,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
 
 #. TRANSLATORS: do not translate
 #: data/me.iepure.devtoolbox.desktop.in.in:6
@@ -43,11 +44,11 @@ msgstr ""
 msgid "Window maximized"
 msgstr ""
 
-#: data/me.iepure.devtoolbox.gschema.xml:53
+#: data/me.iepure.devtoolbox.gschema.xml:54
 msgid "Last used tool"
 msgstr ""
 
-#: data/me.iepure.devtoolbox.gschema.xml:57
+#: data/me.iepure.devtoolbox.gschema.xml:58
 msgid "Sidebar open"
 msgstr ""
 
@@ -486,6 +487,7 @@ msgid "text"
 msgstr ""
 
 #: src/tools/base64/mod.rs:26 src/tools/json_formatter/mod.rs:29
+#: src/tools/json_validator/mod.rs:26
 msgctxt "Keyword"
 msgid "data"
 msgstr ""
@@ -1179,7 +1181,7 @@ msgstr ""
 #: src/tools/cron_gen/cron_gen.blp:28 src/tools/cron_gen/cron_gen.blp:173
 #: src/tools/cron_gen/cron_gen.blp:318 src/tools/cron_gen/cron_gen.blp:463
 #: src/tools/cron_gen/cron_gen.blp:615
-#: src/tools/css_formatter/css_formatter.rs:31
+#: src/tools/css_formatter/css_formatter.rs:37
 #: src/tools/js_formatter/js_formatter.rs:38
 msgid "Mode"
 msgstr ""
@@ -1811,31 +1813,31 @@ msgstr ""
 msgid "Example"
 msgstr ""
 
-#: src/tools/css_formatter/css_formatter.rs:32
+#: src/tools/css_formatter/css_formatter.rs:38
 #: src/tools/js_formatter/js_formatter.rs:39
 msgid "Format the code or reduce it to its smallest form"
 msgstr ""
 
-#: src/tools/css_formatter/css_formatter.rs:35
+#: src/tools/css_formatter/css_formatter.rs:41
 #: src/tools/js_formatter/js_formatter.rs:42
 msgid "Format"
 msgstr ""
 
-#: src/tools/css_formatter/css_formatter.rs:36
+#: src/tools/css_formatter/css_formatter.rs:42
 #: src/tools/js_formatter/js_formatter.rs:43
 msgid "Minify"
 msgstr ""
 
-#: src/tools/css_formatter/css_formatter.rs:42
+#: src/tools/css_formatter/css_formatter.rs:48
 msgid "Syntax"
 msgstr ""
 
-#: src/tools/css_formatter/css_formatter.rs:43
+#: src/tools/css_formatter/css_formatter.rs:49
 msgid "The CSS syntax to use for formatting"
 msgstr ""
 
-#: src/tools/css_formatter/css_formatter.rs:83
 #: src/tools/css_formatter/css_formatter.rs:89
+#: src/tools/css_formatter/css_formatter.rs:95
 #: src/tools/js_formatter/js_formatter.rs:92
 #: src/tools/js_formatter/js_formatter.rs:98
 #: src/tools/json_formatter/json_formatter.rs:53
@@ -1845,22 +1847,22 @@ msgctxt "verb/action"
 msgid "Format"
 msgstr ""
 
-#: src/tools/css_formatter/css_formatter.rs:88
+#: src/tools/css_formatter/css_formatter.rs:94
 #: src/tools/js_formatter/js_formatter.rs:97
 msgctxt "verb/action"
 msgid "Minify"
 msgstr ""
 
-#: src/tools/css_formatter/css_formatter.rs:94
+#: src/tools/css_formatter/css_formatter.rs:101
 msgid "Type CSS Code Here"
 msgstr ""
 
-#: src/tools/css_formatter/css_formatter.rs:103
+#: src/tools/css_formatter/css_formatter.rs:110
 #, rust-format
 msgid "Type {syntax} Code Here"
 msgstr ""
 
-#: src/tools/css_formatter/css_formatter.rs:110
+#: src/tools/css_formatter/css_formatter.rs:117
 #: src/tools/markup_formatter/markup_formatter.rs:25
 #, rust-format
 msgctxt "error message"
@@ -1932,7 +1934,7 @@ msgstr ""
 msgid "The calculated hash matches the known hash"
 msgstr ""
 
-#: src/tools/hash/hash.blp:129
+#: src/tools/hash/hash.blp:129 src/validators/validator_view.rs:236
 msgid "Valid"
 msgstr ""
 
@@ -1940,7 +1942,7 @@ msgstr ""
 msgid "The calculated hash does not match the known hash"
 msgstr ""
 
-#: src/tools/hash/hash.blp:151
+#: src/tools/hash/hash.blp:151 src/validators/validator_view.rs:239
 msgid "Invalid"
 msgstr ""
 
@@ -2154,6 +2156,49 @@ msgctxt "Keyword"
 msgid "parse"
 msgstr ""
 
+#: src/tools/json_validator/json_validator.rs:31
+msgid "Invalid JSON Schema"
+msgstr ""
+
+#: src/tools/json_validator/json_validator.rs:46
+msgid "Invalid JSON Document"
+msgstr ""
+
+#: src/tools/json_validator/json_validator.rs:66
+msgid "The document is valid against the provided schema."
+msgstr ""
+
+#: src/tools/json_validator/json_validator.rs:71
+#, rust-format
+msgid "The document does not match the provided schema (1 violation)."
+msgid_plural ""
+"The document is not valid against the provided schema ({count} violations)."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/tools/json_validator/json_validator.rs:88
+msgid "JSON Document"
+msgstr ""
+
+#: src/tools/json_validator/json_validator.rs:92
+msgid "JSON Schema"
+msgstr ""
+
+#: src/tools/json_validator/mod.rs:20
+msgctxt "Tool Title"
+msgid "JSON Schema Validator"
+msgstr ""
+
+#: src/tools/json_validator/mod.rs:21
+msgctxt "Tool Description"
+msgid "Validate a JSON document against a JSON Schema"
+msgstr ""
+
+#: src/tools/json_validator/mod.rs:25
+msgctxt "Keyword"
+msgid "check"
+msgstr ""
+
 #: src/tools/linux_permissions/linux_permissions.blp:29
 msgid "Permissions"
 msgstr ""
@@ -2289,37 +2334,42 @@ msgctxt "Keyword"
 msgid "latin"
 msgstr ""
 
-#: src/tools/macros.rs:24
+#: src/tools/macros.rs:25
 msgctxt "ToolCategory"
 msgid "Converters"
 msgstr ""
 
-#: src/tools/macros.rs:25
+#: src/tools/macros.rs:26
 msgctxt "ToolCategory"
 msgid "Encoders & Decoders"
 msgstr ""
 
-#: src/tools/macros.rs:26
+#: src/tools/macros.rs:27
 msgctxt "ToolCategory"
 msgid "Formatters"
 msgstr ""
 
-#: src/tools/macros.rs:27
-msgctxt "ToolCategory"
-msgid "Generators"
-msgstr ""
-
 #: src/tools/macros.rs:28
 msgctxt "ToolCategory"
-msgid "Text"
+msgid "Validators"
 msgstr ""
 
 #: src/tools/macros.rs:29
 msgctxt "ToolCategory"
-msgid "Graphics"
+msgid "Generators"
 msgstr ""
 
 #: src/tools/macros.rs:30
+msgctxt "ToolCategory"
+msgid "Text"
+msgstr ""
+
+#: src/tools/macros.rs:31
+msgctxt "ToolCategory"
+msgid "Graphics"
+msgstr ""
+
+#: src/tools/macros.rs:32
 msgctxt "ToolCategory"
 msgid "Certificates"
 msgstr ""
@@ -3205,4 +3255,8 @@ msgstr ""
 
 #: src/tools/uuid/uuid.blp:61
 msgid "Generated UUIDs"
+msgstr ""
+
+#: src/validators/validator_view.rs:211
+msgid "Validation failed unexpectedly"
 msgstr ""

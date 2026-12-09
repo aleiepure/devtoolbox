@@ -3,7 +3,7 @@
  *
  * Copyright (C) 2025 Alessandro Iepure
  * SPDX-License-Identifier: GPL-3.0-or-later
-*/
+ */
 
 use csscolorparser::Color as CssColor;
 use palette::{convert::IntoColorUnclamped, Hsl, Hsv, Srgb};

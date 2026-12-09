@@ -53,6 +53,8 @@ src/tools/js_formatter/js_formatter.rs
 src/tools/js_formatter/mod.rs
 src/tools/json_formatter/json_formatter.rs
 src/tools/json_formatter/mod.rs
+src/tools/json_validator/json_validator.rs
+src/tools/json_validator/mod.rs
 src/tools/linux_permissions/linux_permissions.blp
 src/tools/linux_permissions/mod.rs
 src/tools/lipsum/lipsum.blp
@@ -82,3 +84,4 @@ src/tools/url_enc/mod.rs
 src/tools/url_enc/url_enc.blp
 src/tools/uuid/mod.rs
 src/tools/uuid/uuid.blp
+src/validators/validator_view.rs

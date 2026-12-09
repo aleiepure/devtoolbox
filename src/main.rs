@@ -8,6 +8,7 @@ mod config;
 mod core;
 mod formatters;
 mod tools;
+mod validators;
 
 use core::application::DevtoolboxApplication;
 use core::widgets::{ActionableEntryRow, ImageArea, TextArea};

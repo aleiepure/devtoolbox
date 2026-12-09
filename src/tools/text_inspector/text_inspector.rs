@@ -3,7 +3,7 @@
  *
  * Copyright (C) 2025 Alessandro Iepure
  * SPDX-License-Identifier: GPL-3.0-or-later
-*/
+ */
 
 use crate::{connect_imp_signal, connect_imp_signals};
 use crate::{core::widgets::TextArea, tools::text_inspector::string_cases::StringCase};

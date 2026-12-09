@@ -1,0 +1,122 @@
+/*
+ * validator_view.blp
+ *
+ * Copyright (C) 2025-2026 Alessandro Iepure
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+using Gtk 4.0;
+using Adw 1;
+
+template $ValidatorView: Adw.Bin {
+  Adw.ToastOverlay toast_overlay {
+    child: ScrolledWindow {
+      child: Adw.Clamp {
+        vexpand: true;
+        maximum-size: 1200;
+        tightening-threshold: 600;
+
+        child: Box {
+          orientation: vertical;
+          spacing: 12;
+          margin-bottom: 12;
+          margin-top: 12;
+
+          // MARK: - Inputs
+          Box {
+            orientation: horizontal;
+            spacing: 12;
+            homogeneous: true;
+            hexpand: true;
+            vexpand: true;
+
+            $TextArea document_area {
+              editable: true;
+              show-line-numbers: true;
+              highlight-current-line: true;
+              highlight-syntax: true;
+              monospace: true;
+              wrap-mode: "none";
+              filter-custom-files: true;
+              open-button-visible: true;
+              copy-button-visible: true;
+              paste-button-visible: true;
+              clear-button-visible: true;
+              action-button-visible: false;
+              height: 400;
+              valign: fill;
+              vexpand: true;
+
+              changed => $on_signal_changed_document_area() swapped;
+              cleared => $on_signal_cleared_document_area() swapped;
+              error => $on_signal_error_document_area() swapped;
+            }
+
+            $TextArea schema_area {
+              editable: true;
+              show-line-numbers: true;
+              highlight-current-line: true;
+              highlight-syntax: true;
+              monospace: true;
+              wrap-mode: "none";
+              filter-custom-files: true;
+              open-button-visible: true;
+              copy-button-visible: true;
+              paste-button-visible: true;
+              clear-button-visible: true;
+              action-button-visible: false;
+              height: 400;
+              valign: fill;
+              vexpand: true;
+
+              changed => $on_signal_changed_schema_area() swapped;
+              cleared => $on_signal_cleared_schema_area() swapped;
+              error => $on_signal_error_schema_area() swapped;
+            }
+          }
+
+          // MARK: - Result
+          Revealer result_revealer {
+            reveal-child: false;
+
+            child: Box {
+              orientation: horizontal;
+              halign: center;
+              spacing: 12;
+              margin-top: 6;
+              margin-bottom: 6;
+              margin-start: 12;
+              margin-end: 12;
+
+              styles ["card"]
+
+              Image result_icon {
+                icon-name: "check-round-outline2";
+                valign: center;
+                pixel-size: 32;
+                margin-start: 12;
+              }
+
+              Box {
+                orientation: vertical;
+                spacing: 6;
+                hexpand: true;
+                margin-top: 12;
+                margin-end: 12;
+                margin-bottom: 12;
+
+                Label result_title {
+                  styles ["heading"]
+                }
+
+                Label result_message {
+                  wrap: true;
+                  wrap-mode: word_char;
+                }
+              }
+            };
+          }
+        };
+      };
+    };
+  }
+}

@@ -59,6 +59,8 @@ blueprint_files = files(
 
   'formatters/formatter_view.blp',
 
+  'validators/validator_view.blp',
+
   'tools/cron_parser/specifier_row.blp',
 
   'tools/config_format/config_format.blp',

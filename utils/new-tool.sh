@@ -11,18 +11,21 @@
 set -e
 
 FORMATTER=false
+VALIDATOR=false
 TOOL_ID=""
 
 usage() {
-    echo "Usage: ./new-tool.sh [--formatter] <tool-id>"
+    echo "Usage: ./new-tool.sh [--formatter | --validator] <tool-id>"
     echo ""
     echo "Options:"
     echo "  --formatter    Scaffold a formatter tool (uses the shared FormatterView)"
+    echo "  --validator    Scaffold a validator tool (uses the shared ValidatorView)"
     echo "  -h, --help     Show this help message"
     echo ""
     echo "Examples:"
     echo "  ./new-tool.sh my_new_tool"
     echo "  ./new-tool.sh --formatter xml_formatter"
+    echo "  ./new-tool.sh --validator xml_validator"
 }
 
 # Parse arguments
@@ -30,6 +33,10 @@ while [ $# -gt 0 ]; do
     case "$1" in
         --formatter)
             FORMATTER=true
+            shift
+            ;;
+        --validator)
+            VALIDATOR=true
             shift
             ;;
         -h|--help)
@@ -48,6 +55,12 @@ while [ $# -gt 0 ]; do
     esac
 done
 
+if [ "$FORMATTER" = true ] && [ "$VALIDATOR" = true ]; then
+    echo "Error: --formatter and --validator are mutually exclusive. Use only one."
+    usage
+    exit 1
+fi
+
 if [ -z "$TOOL_ID" ]; then
     usage
     exit 1
@@ -65,14 +78,15 @@ if [ -d "$TOOL_DIR" ]; then
     exit 1
 fi
 
-# Formatter tools depend on the shared formatter framework
-if [ "$FORMATTER" = true ] && [ ! -f "src/formatters/formatter.rs" ]; then
-    echo "Error: src/formatters/formatter.rs not found. The formatter framework must exist before adding formatters."
-    exit 1
+SHARED_VIEW=false
+if [ "$FORMATTER" = true ] || [ "$VALIDATOR" = true ]; then
+    SHARED_VIEW=true
 fi
 
 if [ "$FORMATTER" = true ]; then
     echo "Creating formatter tool: $TOOL_ID"
+elif [ "$VALIDATOR" = true ]; then
+    echo "Creating validator tool: $TOOL_ID"
 else
     echo "Creating tool: $TOOL_ID"
 fi
@@ -107,6 +121,34 @@ define_tool!(
     description: pgettext("Tool Description", ""), // TODO: add description
     sidebar_title: None, // Some(pgettext("Tool Sidebar Title", "")),
     category: &ToolCategory::Formatters,
+    keywords: ["".to_string()], // TODO: add keywords
+);
+EOF
+elif [ "$VALIDATOR" = true ]; then
+cat > "$TOOL_DIR/mod.rs" << EOF
+/*
+ * mod.rs
+ *
+ * Copyright (C) 2025-2026 Alessandro Iepure
+ * SPDX-License-Identifier: GPL-3.0-or-later
+*/
+
+use crate::define_tool;
+use crate::tools::macros::ToolCategory;
+use crate::validators::ValidatorView;
+use gtk::prelude::*;
+
+mod $TOOL_ID;
+use $TOOL_ID::$TOOL_ID_PASCAL;
+use gettextrs::pgettext;
+
+define_tool!(
+    create: || ValidatorView::new(Box::new($TOOL_ID_PASCAL)).upcast(),
+    id: "$TOOL_ID",
+    title: pgettext("Tool Title", ""),  // TODO: add title
+    description: pgettext("Tool Description", ""), // TODO: add description
+    sidebar_title: None, // Some(pgettext("Tool Sidebar Title", "")),
+    category: &ToolCategory::Validators,
     keywords: ["".to_string()], // TODO: add keywords
 );
 EOF
@@ -188,6 +230,64 @@ impl Formatter for $TOOL_ID_PASCAL {
 
     fn text_area_title(&self) -> String {
         gettext("").to_string() // TODO: add text area title
+    }
+}
+EOF
+elif [ "$VALIDATOR" = true ]; then
+cat > "$TOOL_DIR/$TOOL_ID.rs" << EOF
+/*
+ * $TOOL_ID.rs
+ *
+ * Copyright (C) 2025-2026 Alessandro Iepure
+ * SPDX-License-Identifier: GPL-3.0-or-later
+*/
+
+use gettextrs::gettext;
+
+use crate::validators::{SchemaValidator, ValidationReport};
+
+pub struct $TOOL_ID_PASCAL;
+
+impl SchemaValidator for $TOOL_ID_PASCAL {
+    fn validate(&self, _document: &str, _schema: &str) -> ValidationReport {
+        // TODO: implement the validation logic
+        ValidationReport::hidden()
+    }
+
+    fn document_label(&self) -> String {
+        gettext("").to_string() // TODO: add document text area title
+    }
+
+    fn schema_label(&self) -> String {
+        gettext("").to_string() // TODO: add schema text area title
+    }
+
+    fn document_syntax_language(&self) -> Option<&'static str> {
+        // TODO: set the sourceview language id, or None to disable highlighting
+        None
+    }
+
+    fn schema_syntax_language(&self) -> Option<&'static str> {
+        // TODO: set the sourceview language id, or None to disable highlighting
+        None
+    }
+
+    fn document_show_line_numbers(&self) -> bool {
+        true // TODO: set to false to hide line numbers
+    }
+
+    fn schema_show_line_numbers(&self) -> bool {
+        true // TODO: set to false to hide line numbers
+    }
+
+    fn document_extensions(&self) -> Option<&'static str> {
+        // TODO: comma-separated list of extensions, or None to show all files
+        None
+    }
+
+    fn schema_extensions(&self) -> Option<&'static str> {
+        // TODO: comma-separated list of extensions, or None to show all files
+        None
     }
 }
 EOF
@@ -288,8 +388,8 @@ EOF
 fi
 echo "$TOOL_DIR/$TOOL_ID.rs: file created."
 
-# MARK: Create blueprint file (regular tools only; formatters reuse FormatterView)
-if [ "$FORMATTER" = false ]; then
+# MARK: Create blueprint file (regular tools only; formatters and validators reuse the shared view)
+if [ "$SHARED_VIEW" = false ]; then
 cat > "$TOOL_DIR/$TOOL_ID.blp" << EOF
 /*
  * $TOOL_ID.blp
@@ -346,7 +446,6 @@ if ! grep -q "^pub mod $TOOL_ID;" "$TOOLS_MOD"; then
 fi
 
 # Add to ALL_TOOLS array
-# Add to ALL_TOOLS array
 if ! grep -q "${TOOL_ID}::${TOOL_ID_UPPER}_TOOL_METADATA" "$TOOLS_MOD"; then
     # Insert before the closing `];` of the `vec!` inside ALL_TOOLS
     sed -i "/pub static ALL_TOOLS/,/^    ];$/ {
@@ -365,8 +464,8 @@ if ! grep -q "alias=\"${TOOL_ID}-symbolic.svg\"" "$GRESOURCE"; then
     }" "$GRESOURCE"
 fi
 
-# Add UI entry (regular tools only; formatters reuse the shared formatter_view.ui)
-if [ "$FORMATTER" = false ]; then
+# Add UI entry (regular tools only; formatters and validators reuse a shared view)
+if [ "$SHARED_VIEW" = false ]; then
     if ! grep -q "tools/${TOOL_ID}/${TOOL_ID}.ui" "$GRESOURCE"; then
         sed -i "/<!-- Tools -->/,/^  <\/gresource>/ {
             /^  <\/gresource>/i\    <file>tools\/${TOOL_ID}\/${TOOL_ID}.ui<\/file>
@@ -375,8 +474,8 @@ if [ "$FORMATTER" = false ]; then
 fi
 echo "$GRESOURCE: file updated."
 
-# MARK: Update src/meson.build (regular tools only; formatters have no per-tool .blp)
-if [ "$FORMATTER" = false ]; then
+# MARK: Update src/meson.build (regular tools only; formatters and validators have no per-tool .blp)
+if [ "$SHARED_VIEW" = false ]; then
 MESON_BUILD="src/meson.build"
 
 if ! grep -q "'tools/${TOOL_ID}/${TOOL_ID}.blp'" "$MESON_BUILD"; then
@@ -403,6 +502,12 @@ if [ "$FORMATTER" = true ]; then
     echo "1. Add icon: data/icons/symbolic/tools/${TOOL_ID}-symbolic.svg"
     echo "2. Fill in metadata in src/tools/${TOOL_ID}/mod.rs"
     echo "3. Implement the formatting logic in src/tools/${TOOL_ID}/${TOOL_ID}.rs"
+elif [ "$VALIDATOR" = true ]; then
+    echo "Boilerplate creation for validator '$TOOL_ID' completed."
+    echo "Manual steps:"
+    echo "1. Add icon: data/icons/symbolic/tools/${TOOL_ID}-symbolic.svg"
+    echo "2. Fill in metadata in src/tools/${TOOL_ID}/mod.rs"
+    echo "3. Implement the validation logic in src/tools/${TOOL_ID}/${TOOL_ID}.rs"
 else
     echo "Boilerplate creation for tool '$TOOL_ID' completed."
     echo "Manual steps:"

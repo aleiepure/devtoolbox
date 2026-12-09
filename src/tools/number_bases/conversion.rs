@@ -3,7 +3,7 @@
  *
  * Copyright (C) 2025 Alessandro Iepure
  * SPDX-License-Identifier: GPL-3.0-or-later
-*/
+ */
 
 #[derive(Debug, Clone, Copy)]
 pub enum Base {

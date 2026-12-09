@@ -3,7 +3,7 @@
  *
  * Copyright (C) 2025 Alessandro Iepure
  * SPDX-License-Identifier: GPL-3.0-or-later
-*/
+ */
 
 pub fn parse_from_boolean_arrays(permissions: &[bool; 9], special: &[bool; 3]) -> u16 {
     let mut mode: u16 = 0;

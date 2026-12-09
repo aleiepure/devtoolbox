@@ -3,7 +3,7 @@
  *
  * Copyright (C) 2025-2026 Alessandro Iepure
  * SPDX-License-Identifier: GPL-3.0-or-later
-*/
+ */
 
 use gettextrs::pgettext;
 
@@ -12,6 +12,7 @@ pub enum ToolCategory {
     Converters,
     Encoders,
     Formatters,
+    Validators,
     Generators,
     Text,
     Graphics,
@@ -24,6 +25,7 @@ impl ToolCategory {
             ToolCategory::Converters => pgettext("ToolCategory", "Converters").to_string(),
             ToolCategory::Encoders => pgettext("ToolCategory", "Encoders & Decoders").to_string(),
             ToolCategory::Formatters => pgettext("ToolCategory", "Formatters").to_string(),
+            ToolCategory::Validators => pgettext("ToolCategory", "Validators").to_string(),
             ToolCategory::Generators => pgettext("ToolCategory", "Generators").to_string(),
             ToolCategory::Text => pgettext("ToolCategory", "Text").to_string(),
             ToolCategory::Graphics => pgettext("ToolCategory", "Graphics").to_string(),

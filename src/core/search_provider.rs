@@ -3,7 +3,7 @@
  *
  * Copyright (C) 2026 Alessandro Iepure
  * SPDX-License-Identifier: GPL-3.0-or-later
-*/
+ */
 
 use gtk::{
     gio::{self, prelude::*, subclass::prelude::*, DBusError},
