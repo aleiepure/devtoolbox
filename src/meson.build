@@ -61,6 +61,8 @@ blueprint_files = files(
 
   'validators/validator_view.blp',
 
+  'encoders/encoder_view.blp',
+
   'tools/cron_parser/specifier_row.blp',
 
   'tools/config_format/config_format.blp',
@@ -69,9 +71,6 @@ blueprint_files = files(
   'tools/cron_parser/cron_parser.blp',
   'tools/cron_gen/cron_gen.blp',
   'tools/linux_permissions/linux_permissions.blp',
-  'tools/html_enc/html_enc.blp',
-  'tools/base64/base64.blp',
-  'tools/url_enc/url_enc.blp',
   'tools/lipsum/lipsum.blp',
   'tools/uuid/uuid.blp',
   'tools/random/random.blp',

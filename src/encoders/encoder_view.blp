@@ -1,13 +1,13 @@
 /*
- * url_enc.blp
+ * encoder_view.blp
  *
- * Copyright (C) 2025 Alessandro Iepure
+ * Copyright (C) 2025-2026 Alessandro Iepure
  * SPDX-License-Identifier: GPL-3.0-or-later
-*/
+ */
 using Gtk 4.0;
 using Adw 1;
 
-template $UrlEncWidget : Adw.Bin {
+template $EncoderView: Adw.Bin {
   Adw.ToastOverlay toast_overlay {
     child: ScrolledWindow {
       child: Adw.Clamp {
@@ -21,11 +21,12 @@ template $UrlEncWidget : Adw.Bin {
           margin-bottom: 12;
           margin-top: 12;
 
-          // MARK: - Tool Settings
-          Adw.PreferencesGroup {
+          // MARK: - Options
+          Adw.PreferencesGroup options_group {
             title: _("Options");
 
-            Adw.ActionRow {
+            // Predefined direction option, common to all encoders.
+            Adw.ActionRow direction_row {
               title: _("Direction");
               icon-name: "horizontal-arrows-long-none";
 
@@ -34,44 +35,38 @@ template $UrlEncWidget : Adw.Bin {
                 valign: center;
                 active: 0;
                 notify::active => $on_signal_notify_active_direction_toggle_group() swapped;
-
-                Adw.Toggle {
-                  label: "Encode";
-                }
-
-                Adw.Toggle decode_toggle {
-                  label: "Decode";
-                }
               }
             }
           }
 
-          // MARK: - Tool Main Content
+          // MARK: - Text areas
           Box {
             orientation: horizontal;
             homogeneous: true;
             spacing: 12;
             margin-bottom: 12;
 
-            // Input Text Area
             $TextArea input_area {
-              title: _("Input");
               open-button-visible: true;
               paste-button-visible: true;
               clear-button-visible: true;
               editable: true;
-              wrap-mode: "char";
+              allow-drag-and-drop: true;
+              filter-custom-files: true;
+              wrap-mode: "word_char";
+              monospace: true;
+
               changed => $on_signal_changed_input_area() swapped;
-              error => $on_signal_error_input_area() swapped;
               cleared => $on_signal_cleared_input_area() swapped;
+              error => $on_signal_error_input_area() swapped;
             }
 
-            // Output Text Area
             $TextArea output_area {
-              title: _("Output");
               copy-button-visible: true;
               editable: false;
               wrap-mode: "char";
+              monospace: true;
+
               error => $on_signal_error_output_area() swapped;
             }
           }

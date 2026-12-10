@@ -6,6 +6,7 @@
 
 mod config;
 mod core;
+mod encoders;
 mod formatters;
 mod tools;
 mod validators;

@@ -9,12 +9,13 @@ use gettextrs::{gettext, pgettext};
 use serde::Serialize;
 use serde_json::{ser::PrettyFormatter, Serializer, Value};
 
-use crate::formatters::{Formatter, FormatterOption, FormatterOptions};
+use crate::core::options::{ToolOption, ToolOptions};
+use crate::formatters::Formatter;
 
 pub struct JsonFormatter;
 
 impl Formatter for JsonFormatter {
-    fn format(&self, text: &str, options: &FormatterOptions) -> Result<String, String> {
+    fn format(&self, text: &str, options: &ToolOptions) -> Result<String, String> {
         let value: Value = serde_json::from_str(text).map_err(|e| {
             // Translator: {error} is the error message from the JSON parser.
             let tmpl = pgettext("error message", "Invalid JSON: {error}");
@@ -33,8 +34,8 @@ impl Formatter for JsonFormatter {
         String::from_utf8(buf).map_err(|e| e.to_string())
     }
 
-    fn options(&self) -> Vec<FormatterOption> {
-        vec![FormatterOption::indents(4)]
+    fn options(&self) -> Vec<ToolOption> {
+        vec![ToolOption::indents(4)]
     }
 
     fn syntax_language(&self) -> Option<&'static str> {

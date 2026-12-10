@@ -16,12 +16,13 @@ use oxc_minifier::{MangleOptions, Minifier, MinifierOptions};
 use oxc_parser::Parser;
 use oxc_span::SourceType;
 
-use crate::formatters::{Formatter, FormatterChoice, FormatterOption, FormatterOptions};
+use crate::core::options::{ToolOption, ToolOptionChoice, ToolOptions};
+use crate::formatters::Formatter;
 
 pub struct JsFormatter;
 
 impl Formatter for JsFormatter {
-    fn format(&self, text: &str, options: &FormatterOptions) -> Result<String, String> {
+    fn format(&self, text: &str, options: &ToolOptions) -> Result<String, String> {
         let language = options.choice("language").unwrap_or("js");
 
         match options.choice("mode").unwrap_or("format") {
@@ -30,33 +31,33 @@ impl Formatter for JsFormatter {
         }
     }
 
-    fn options(&self) -> Vec<FormatterOption> {
+    fn options(&self) -> Vec<ToolOption> {
         vec![
-            FormatterOption::group(
+            ToolOption::group(
                 "mode",
                 "horizontal-arrows-long-none",
                 gettext("Mode"),
                 gettext("Format the code or reduce it to its smallest form"),
                 "format",
                 vec![
-                    FormatterChoice::new("format", gettext("Format")),
-                    FormatterChoice::new("minify", gettext("Minify")),
+                    ToolOptionChoice::new("format", gettext("Format")),
+                    ToolOptionChoice::new("minify", gettext("Minify")),
                 ],
             ),
-            FormatterOption::dropdown(
+            ToolOption::dropdown(
                 "language",
                 "translate",
                 gettext("Language"),
                 gettext("The JavaScript dialect to use for formatting/minifying"),
                 "js",
                 vec![
-                    FormatterChoice::new("js", "JavaScript".to_string()),
-                    FormatterChoice::new("ts", "TypeScript".to_string()),
-                    FormatterChoice::new("jsx", "JSX".to_string()),
-                    FormatterChoice::new("tsx", "TSX".to_string()),
+                    ToolOptionChoice::new("js", "JavaScript".to_string()),
+                    ToolOptionChoice::new("ts", "TypeScript".to_string()),
+                    ToolOptionChoice::new("jsx", "JSX".to_string()),
+                    ToolOptionChoice::new("tsx", "TSX".to_string()),
                 ],
             ),
-            FormatterOption::switch(
+            ToolOption::switch(
                 "mangle",
                 "symbols",
                 gettext("Mangle names"),
@@ -64,7 +65,7 @@ impl Formatter for JsFormatter {
                 true,
             )
             .visible_when("mode", "minify"),
-            FormatterOption::indents(4).visible_when("mode", "format"),
+            ToolOption::indents(4).visible_when("mode", "format"),
         ]
     }
 
@@ -72,7 +73,7 @@ impl Formatter for JsFormatter {
         Some("js")
     }
 
-    fn syntax_language_for(&self, options: &FormatterOptions) -> Option<&'static str> {
+    fn syntax_language_for(&self, options: &ToolOptions) -> Option<&'static str> {
         match options.choice("language").unwrap_or("js") {
             "ts" | "tsx" => Some("typescript"),
             "jsx" => Some("jsx"),
@@ -92,7 +93,7 @@ impl Formatter for JsFormatter {
         pgettext("verb/action", "Format").to_string()
     }
 
-    fn action_button_label_for(&self, options: &FormatterOptions) -> String {
+    fn action_button_label_for(&self, options: &ToolOptions) -> String {
         match options.choice("mode").unwrap_or("format") {
             "minify" => pgettext("verb/action", "Minify"),
             _ => pgettext("verb/action", "Format"),
@@ -104,7 +105,7 @@ impl Formatter for JsFormatter {
         gettext("Type JavaScript Code Here").to_string()
     }
 
-    fn text_area_title_for(&self, options: &FormatterOptions) -> String {
+    fn text_area_title_for(&self, options: &ToolOptions) -> String {
         match options.choice("language").unwrap_or("js") {
             "ts" => gettext("Type TypeScript Code Here"),
             "jsx" => gettext("Type JSX Code Here"),

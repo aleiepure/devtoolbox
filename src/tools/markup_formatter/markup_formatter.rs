@@ -9,12 +9,13 @@ use gettextrs::{gettext, pgettext};
 use markup_fmt::config::FormatOptions;
 use markup_fmt::{format_text, Language};
 
-use crate::formatters::{Formatter, FormatterChoice, FormatterOption, FormatterOptions};
+use crate::core::options::{ToolOption, ToolOptionChoice, ToolOptions};
+use crate::formatters::Formatter;
 
 pub struct MarkupFormatter;
 
 impl Formatter for MarkupFormatter {
-    fn format(&self, text: &str, options: &FormatterOptions) -> Result<String, String> {
+    fn format(&self, text: &str, options: &ToolOptions) -> Result<String, String> {
         let language = language_from_choice(options.choice("language").unwrap_or("html"));
 
         let mut format_options = FormatOptions::default();
@@ -28,27 +29,27 @@ impl Formatter for MarkupFormatter {
         })
     }
 
-    fn options(&self) -> Vec<FormatterOption> {
+    fn options(&self) -> Vec<ToolOption> {
         vec![
-            FormatterOption::dropdown(
+            ToolOption::dropdown(
                 "language",
                 "translate",
                 gettext("Language"),
                 gettext("The markup language to use for formatting"),
                 "html",
                 vec![
-                    FormatterChoice::new("html", "HTML".to_string()),
-                    FormatterChoice::new("xml", "XML".to_string()),
-                    FormatterChoice::new("vue", "Vue".to_string()),
-                    FormatterChoice::new("svelte", "Svelte".to_string()),
-                    FormatterChoice::new("astro", "Astro".to_string()),
-                    FormatterChoice::new("angular", "Angular".to_string()),
-                    FormatterChoice::new("jinja", "Jinja".to_string()),
-                    FormatterChoice::new("vento", "Vento".to_string()),
-                    FormatterChoice::new("mustache", "Mustache".to_string()),
+                    ToolOptionChoice::new("html", "HTML".to_string()),
+                    ToolOptionChoice::new("xml", "XML".to_string()),
+                    ToolOptionChoice::new("vue", "Vue".to_string()),
+                    ToolOptionChoice::new("svelte", "Svelte".to_string()),
+                    ToolOptionChoice::new("astro", "Astro".to_string()),
+                    ToolOptionChoice::new("angular", "Angular".to_string()),
+                    ToolOptionChoice::new("jinja", "Jinja".to_string()),
+                    ToolOptionChoice::new("vento", "Vento".to_string()),
+                    ToolOptionChoice::new("mustache", "Mustache".to_string()),
                 ],
             ),
-            FormatterOption::indents(4),
+            ToolOption::indents(4),
         ]
     }
 
@@ -56,7 +57,7 @@ impl Formatter for MarkupFormatter {
         Some("html")
     }
 
-    fn syntax_language_for(&self, options: &FormatterOptions) -> Option<&'static str> {
+    fn syntax_language_for(&self, options: &ToolOptions) -> Option<&'static str> {
         match options.choice("language").unwrap_or("html") {
             "astro" => Some("astro"),
             "xml" => Some("xml"),
@@ -83,7 +84,7 @@ impl Formatter for MarkupFormatter {
         gettext("Type HTML Code Here").to_string()
     }
 
-    fn text_area_title_for(&self, options: &FormatterOptions) -> String {
+    fn text_area_title_for(&self, options: &ToolOptions) -> String {
         let language = language_from_choice(options.choice("language").unwrap_or("html"));
         gettext("Type {language} Code Here")
             .replace("{language}", &language_name(language))

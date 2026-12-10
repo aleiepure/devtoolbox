@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: devtoolbox\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-09 16:25+0100\n"
+"POT-Creation-Date: 2026-12-10 21:18+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -120,13 +120,20 @@ msgctxt "command line argument"
 msgid "Search in-app for tools"
 msgstr ""
 
+#: src/core/options.rs:164
+msgid "Indents"
+msgstr ""
+
+#: src/core/options.rs:165
+msgid "Number of spaces to use for indentation"
+msgstr ""
+
 #: src/core/ui/about-dialog.blp:13
 msgid ""
 "Copyright © 2022 - 2025 Alessandro Iepure\n"
 "Some icons are copyright of the GNOME Project"
 msgstr ""
 
-#. TODO: change to actual artists
 #. TRANSLATORS: replace with your name (with optional email or website)
 #: src/core/ui/about-dialog.blp:22
 msgid "translator-credits"
@@ -297,7 +304,6 @@ msgctxt "File filter"
 msgid "All Files"
 msgstr ""
 
-#. Translator: {message} is replaced with the error message
 #: src/core/widgets/image_area/image_area.rs:242
 #: src/core/widgets/image_area/image_area.rs:369
 #: src/core/widgets/text_area/text_area.rs:276
@@ -322,7 +328,6 @@ msgctxt "Error message"
 msgid "Saving to non-local locations is not supported."
 msgstr ""
 
-#. Translator: {message} is replaced with the error message
 #: src/core/widgets/image_area/image_area.rs:311
 #: src/core/widgets/image_area/image_area.rs:328
 #, rust-format
@@ -335,14 +340,12 @@ msgctxt "Error message"
 msgid "There is no image to show in another program."
 msgstr ""
 
-#. Translator: {message} is replaced with the error message
 #: src/core/widgets/image_area/image_area.rs:404
 #, rust-format
 msgctxt "Error message"
 msgid "Unable to load image: {message}"
 msgstr ""
 
-#. Translator: {message} is replaced with the error message
 #: src/core/widgets/image_area/image_area.rs:413
 #, rust-format
 msgctxt "Error message"
@@ -397,7 +400,6 @@ msgctxt "Error message"
 msgid "The file is empty."
 msgstr ""
 
-#. Translator: {message} is replaced with the error message
 #: src/core/widgets/text_area/text_area.rs:360
 #, rust-format
 msgctxt "Error message"
@@ -412,81 +414,87 @@ msgstr ""
 msgid "Remove from Favorites"
 msgstr ""
 
-#: src/formatters/formatter.rs:158
-msgid "Indents"
-msgstr ""
-
-#: src/formatters/formatter.rs:159
-msgid "Number of spaces to use for indentation"
-msgstr ""
-
-#: src/formatters/formatter_view.blp:27 src/tools/base64/base64.blp:26
-#: src/tools/color_blindness/color_blindness.blp:26
-#: src/tools/color_spaces/color_spaces.blp:26
-#: src/tools/config_format/config_format.blp:25
-#: src/tools/cron_parser/cron_parser.blp:25 src/tools/html_enc/html_enc.blp:26
-#: src/tools/linux_permissions/linux_permissions.blp:26
-#: src/tools/lipsum/lipsum.blp:26 src/tools/random/random.blp:266
-#: src/tools/text_inspector/text_inspector.blp:26
-#: src/tools/timestamp/timestamp.blp:25 src/tools/url_enc/url_enc.blp:26
-#: src/tools/uuid/uuid.blp:26
-msgid "Options"
-msgstr ""
-
-#: src/formatters/formatter_view.rs:401
-msgid "Formatting failed unexpectedly"
-msgstr ""
-
-#: src/tools/base64/base64.blp:29 src/tools/html_enc/html_enc.blp:28
-#: src/tools/url_enc/url_enc.blp:29
-msgid "Direction"
-msgstr ""
-
-#: src/tools/base64/base64.blp:49
-msgid "URL Safe"
-msgstr ""
-
-#: src/tools/base64/base64.blp:50
-msgid "Use URL and Filename safe alphabet"
-msgstr ""
-
-#: src/tools/base64/base64.blp:64 src/tools/config_format/config_format.blp:94
-#: src/tools/hash/hash.blp:26 src/tools/html_enc/html_enc.blp:57
-#: src/tools/url_enc/url_enc.blp:58
+#: src/encoders/encoder.rs:45 src/tools/config_format/config_format.blp:94
+#: src/tools/hash/hash.blp:26
 msgid "Input"
 msgstr ""
 
-#: src/tools/base64/base64.blp:81 src/tools/config_format/config_format.blp:114
-#: src/tools/html_enc/html_enc.blp:76 src/tools/url_enc/url_enc.blp:71
+#: src/encoders/encoder.rs:50 src/tools/config_format/config_format.blp:114
 msgid "Output"
 msgstr ""
 
-#: src/tools/base64/mod.rs:19
+#: src/encoders/encoder.rs:79
+msgctxt "verb/action"
+msgid "Encode"
+msgstr ""
+
+#: src/encoders/encoder.rs:84
+msgctxt "verb/action"
+msgid "Decode"
+msgstr ""
+
+#: src/encoders/encoder_view.blp:26 src/formatters/formatter_view.blp:27
+#: src/tools/color_blindness/color_blindness.blp:26
+#: src/tools/color_spaces/color_spaces.blp:26
+#: src/tools/config_format/config_format.blp:25
+#: src/tools/cron_parser/cron_parser.blp:25
+#: src/tools/linux_permissions/linux_permissions.blp:26
+#: src/tools/lipsum/lipsum.blp:26 src/tools/random/random.blp:266
+#: src/tools/text_inspector/text_inspector.blp:26
+#: src/tools/timestamp/timestamp.blp:25 src/tools/uuid/uuid.blp:26
+msgid "Options"
+msgstr ""
+
+#: src/encoders/encoder_view.blp:30
+msgid "Direction"
+msgstr ""
+
+#: src/encoders/encoder_view.rs:263
+msgid "Conversion failed unexpectedly"
+msgstr ""
+
+#: src/formatters/formatter_view.rs:214
+msgid "Formatting failed unexpectedly"
+msgstr ""
+
+#: src/tools/base64/base64.rs:36
+msgid "URL Safe"
+msgstr ""
+
+#: src/tools/base64/base64.rs:37
+msgid "Use URL and filename safe alphabet"
+msgstr ""
+
+#: src/tools/base64/base64.rs:60
+msgid "Invalid Base64 input"
+msgstr ""
+
+#: src/tools/base64/mod.rs:20
 msgctxt "Tool Title"
 msgid "Base64 Encoder & Decoder"
 msgstr ""
 
-#: src/tools/base64/mod.rs:20
+#: src/tools/base64/mod.rs:21
 msgctxt "Tool Description"
 msgid "Encode and decode text in Base64 format"
 msgstr ""
 
-#: src/tools/base64/mod.rs:21
+#: src/tools/base64/mod.rs:22
 msgctxt "Tool Sidebar Title"
 msgid "Base64"
 msgstr ""
 
-#: src/tools/base64/mod.rs:24
+#: src/tools/base64/mod.rs:25
 msgctxt "Keyword"
 msgid "string"
 msgstr ""
 
-#: src/tools/base64/mod.rs:25 src/tools/html_enc/mod.rs:26
+#: src/tools/base64/mod.rs:26 src/tools/html_enc/mod.rs:27
 msgctxt "Keyword"
 msgid "text"
 msgstr ""
 
-#: src/tools/base64/mod.rs:26 src/tools/json_formatter/mod.rs:29
+#: src/tools/base64/mod.rs:27 src/tools/json_formatter/mod.rs:29
 #: src/tools/json_validator/mod.rs:26 src/tools/xml_validator/mod.rs:26
 msgctxt "Keyword"
 msgid "data"
@@ -1043,29 +1051,24 @@ msgstr ""
 msgid "Select the format of the output."
 msgstr ""
 
-#. Translators: The {error} placeholder is replaced with the specific error message.
 #: src/tools/config_format/config_format.rs:153
 #, rust-format
 msgctxt "Error message"
 msgid "Invalid JSON: {error}"
 msgstr ""
 
-#. Translators: The {error} placeholder is replaced with the specific error message.
 #: src/tools/config_format/config_format.rs:165
 #, rust-format
 msgctxt "Error message"
 msgid "Invalid YAML: {error}"
 msgstr ""
 
-#. Translators: The {error} placeholder is replaced with the specific error message.
 #: src/tools/config_format/config_format.rs:177
 #, rust-format
 msgctxt "Error message"
 msgid "Invalid TOML: {error}"
 msgstr ""
 
-#. Translators: The {error} placeholder is replaced with the specific error message.
-#. Translator: {error} is replaced with the error message
 #: src/tools/config_format/config_format.rs:197
 #: src/tools/config_format/config_format.rs:210
 #: src/tools/config_format/config_format.rs:223
@@ -1181,8 +1184,8 @@ msgstr ""
 #: src/tools/cron_gen/cron_gen.blp:28 src/tools/cron_gen/cron_gen.blp:173
 #: src/tools/cron_gen/cron_gen.blp:318 src/tools/cron_gen/cron_gen.blp:463
 #: src/tools/cron_gen/cron_gen.blp:615
-#: src/tools/css_formatter/css_formatter.rs:37
-#: src/tools/js_formatter/js_formatter.rs:38
+#: src/tools/css_formatter/css_formatter.rs:38
+#: src/tools/js_formatter/js_formatter.rs:39
 msgid "Mode"
 msgstr ""
 
@@ -1813,57 +1816,57 @@ msgstr ""
 msgid "Example"
 msgstr ""
 
-#: src/tools/css_formatter/css_formatter.rs:38
-#: src/tools/js_formatter/js_formatter.rs:39
+#: src/tools/css_formatter/css_formatter.rs:39
+#: src/tools/js_formatter/js_formatter.rs:40
 msgid "Format the code or reduce it to its smallest form"
-msgstr ""
-
-#: src/tools/css_formatter/css_formatter.rs:41
-#: src/tools/js_formatter/js_formatter.rs:42
-msgid "Format"
 msgstr ""
 
 #: src/tools/css_formatter/css_formatter.rs:42
 #: src/tools/js_formatter/js_formatter.rs:43
+msgid "Format"
+msgstr ""
+
+#: src/tools/css_formatter/css_formatter.rs:43
+#: src/tools/js_formatter/js_formatter.rs:44
 msgid "Minify"
 msgstr ""
 
-#: src/tools/css_formatter/css_formatter.rs:48
+#: src/tools/css_formatter/css_formatter.rs:49
 msgid "Syntax"
 msgstr ""
 
-#: src/tools/css_formatter/css_formatter.rs:49
+#: src/tools/css_formatter/css_formatter.rs:50
 msgid "The CSS syntax to use for formatting"
 msgstr ""
 
-#: src/tools/css_formatter/css_formatter.rs:89
-#: src/tools/css_formatter/css_formatter.rs:95
-#: src/tools/js_formatter/js_formatter.rs:92
-#: src/tools/js_formatter/js_formatter.rs:98
-#: src/tools/json_formatter/json_formatter.rs:53
-#: src/tools/markup_formatter/markup_formatter.rs:79
-#: src/tools/sql_formatter/sql_formatter.rs:74
+#: src/tools/css_formatter/css_formatter.rs:90
+#: src/tools/css_formatter/css_formatter.rs:96
+#: src/tools/js_formatter/js_formatter.rs:93
+#: src/tools/js_formatter/js_formatter.rs:99
+#: src/tools/json_formatter/json_formatter.rs:54
+#: src/tools/markup_formatter/markup_formatter.rs:80
+#: src/tools/sql_formatter/sql_formatter.rs:75
 msgctxt "verb/action"
 msgid "Format"
 msgstr ""
 
-#: src/tools/css_formatter/css_formatter.rs:94
-#: src/tools/js_formatter/js_formatter.rs:97
+#: src/tools/css_formatter/css_formatter.rs:95
+#: src/tools/js_formatter/js_formatter.rs:98
 msgctxt "verb/action"
 msgid "Minify"
 msgstr ""
 
-#: src/tools/css_formatter/css_formatter.rs:101
+#: src/tools/css_formatter/css_formatter.rs:102
 msgid "Type CSS Code Here"
 msgstr ""
 
-#: src/tools/css_formatter/css_formatter.rs:110
+#: src/tools/css_formatter/css_formatter.rs:111
 #, rust-format
 msgid "Type {syntax} Code Here"
 msgstr ""
 
-#: src/tools/css_formatter/css_formatter.rs:117
-#: src/tools/markup_formatter/markup_formatter.rs:25
+#: src/tools/css_formatter/css_formatter.rs:118
+#: src/tools/markup_formatter/markup_formatter.rs:26
 #, rust-format
 msgctxt "error message"
 msgid "Invalid {language}: {error}"
@@ -2030,75 +2033,75 @@ msgctxt "keyword"
 msgid "blake3"
 msgstr ""
 
-#: src/tools/html_enc/html_enc.rs:108
-msgid "Invalid input. Check the syntax"
+#: src/tools/html_enc/html_enc.rs:25
+msgid "Invalid HTML input. Check the syntax"
 msgstr ""
 
-#: src/tools/html_enc/mod.rs:19
+#: src/tools/html_enc/mod.rs:20
 msgctxt "Tool Title"
 msgid "HTML Encoder & Decoder"
 msgstr ""
 
-#: src/tools/html_enc/mod.rs:20
+#: src/tools/html_enc/mod.rs:21
 msgctxt "Tool Description"
 msgid "Encode and decode special characters in HTML"
 msgstr ""
 
-#: src/tools/html_enc/mod.rs:21
+#: src/tools/html_enc/mod.rs:22
 msgctxt "Tool Sidebar Title"
 msgid "HTML"
 msgstr ""
 
-#: src/tools/html_enc/mod.rs:24
+#: src/tools/html_enc/mod.rs:25
 msgctxt "Keyword"
 msgid "escape"
 msgstr ""
 
-#: src/tools/html_enc/mod.rs:25 src/tools/xml_validator/mod.rs:25
+#: src/tools/html_enc/mod.rs:26 src/tools/xml_validator/mod.rs:25
 msgctxt "Keyword"
 msgid "markup"
 msgstr ""
 
-#: src/tools/html_enc/mod.rs:27
+#: src/tools/html_enc/mod.rs:28
 msgctxt "Keyword"
 msgid "website"
 msgstr ""
 
-#: src/tools/js_formatter/js_formatter.rs:49
-#: src/tools/markup_formatter/markup_formatter.rs:36
+#: src/tools/js_formatter/js_formatter.rs:50
+#: src/tools/markup_formatter/markup_formatter.rs:37
 msgid "Language"
 msgstr ""
 
-#: src/tools/js_formatter/js_formatter.rs:50
+#: src/tools/js_formatter/js_formatter.rs:51
 msgid "The JavaScript dialect to use for formatting/minifying"
 msgstr ""
 
-#: src/tools/js_formatter/js_formatter.rs:62
+#: src/tools/js_formatter/js_formatter.rs:63
 msgid "Mangle names"
 msgstr ""
 
-#: src/tools/js_formatter/js_formatter.rs:63
+#: src/tools/js_formatter/js_formatter.rs:64
 msgid "Rename variables and functions to shorter names"
 msgstr ""
 
-#: src/tools/js_formatter/js_formatter.rs:104
-#: src/tools/js_formatter/js_formatter.rs:112
+#: src/tools/js_formatter/js_formatter.rs:105
+#: src/tools/js_formatter/js_formatter.rs:113
 msgid "Type JavaScript Code Here"
 msgstr ""
 
-#: src/tools/js_formatter/js_formatter.rs:109
+#: src/tools/js_formatter/js_formatter.rs:110
 msgid "Type TypeScript Code Here"
 msgstr ""
 
-#: src/tools/js_formatter/js_formatter.rs:110
+#: src/tools/js_formatter/js_formatter.rs:111
 msgid "Type JSX Code Here"
 msgstr ""
 
-#: src/tools/js_formatter/js_formatter.rs:111
+#: src/tools/js_formatter/js_formatter.rs:112
 msgid "Type TSX Code Here"
 msgstr ""
 
-#: src/tools/js_formatter/js_formatter.rs:118
+#: src/tools/js_formatter/js_formatter.rs:119
 #, rust-format
 msgctxt "error message"
 msgid "Invalid JavaScript: {error}"
@@ -2124,14 +2127,13 @@ msgctxt "Keyword"
 msgid "code"
 msgstr ""
 
-#. Translator: {error} is the error message from the JSON parser.
-#: src/tools/json_formatter/json_formatter.rs:20
+#: src/tools/json_formatter/json_formatter.rs:21
 #, rust-format
 msgctxt "error message"
 msgid "Invalid JSON: {error}"
 msgstr ""
 
-#: src/tools/json_formatter/json_formatter.rs:57
+#: src/tools/json_formatter/json_formatter.rs:58
 msgid "Type JSON Code Here"
 msgstr ""
 
@@ -2156,19 +2158,19 @@ msgctxt "Keyword"
 msgid "parse"
 msgstr ""
 
-#: src/tools/json_validator/json_validator.rs:31
+#: src/tools/json_validator/json_validator.rs:30
 msgid "Invalid JSON Schema"
 msgstr ""
 
-#: src/tools/json_validator/json_validator.rs:46
+#: src/tools/json_validator/json_validator.rs:45
 msgid "Invalid JSON Document"
 msgstr ""
 
-#: src/tools/json_validator/json_validator.rs:66
+#: src/tools/json_validator/json_validator.rs:65
 msgid "The document is valid against the provided schema."
 msgstr ""
 
-#: src/tools/json_validator/json_validator.rs:71
+#: src/tools/json_validator/json_validator.rs:70
 #: src/tools/xml_validator/xml_validator.rs:56
 #, rust-format
 msgid "The document does not match the provided schema (1 violation)."
@@ -2177,11 +2179,11 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/tools/json_validator/json_validator.rs:88
+#: src/tools/json_validator/json_validator.rs:87
 msgid "JSON Document"
 msgstr ""
 
-#: src/tools/json_validator/json_validator.rs:92
+#: src/tools/json_validator/json_validator.rs:91
 msgid "JSON Schema"
 msgstr ""
 
@@ -2375,15 +2377,15 @@ msgctxt "ToolCategory"
 msgid "Certificates"
 msgstr ""
 
-#: src/tools/markup_formatter/markup_formatter.rs:37
+#: src/tools/markup_formatter/markup_formatter.rs:38
 msgid "The markup language to use for formatting"
 msgstr ""
 
-#: src/tools/markup_formatter/markup_formatter.rs:83
+#: src/tools/markup_formatter/markup_formatter.rs:84
 msgid "Type HTML Code Here"
 msgstr ""
 
-#: src/tools/markup_formatter/markup_formatter.rs:88
+#: src/tools/markup_formatter/markup_formatter.rs:89
 #, rust-format
 msgid "Type {language} Code Here"
 msgstr ""
@@ -2566,12 +2568,10 @@ msgstr ""
 msgid "Hidden Network"
 msgstr ""
 
-#. Translator: The asterisk (*) indicates that this field is required. LEave it at the end of the translated string.
 #: src/tools/qrcode/qrcode.blp:123
 msgid "First Name *"
 msgstr ""
 
-#. Translator: The asterisk (*) indicates that this field is required. LEave it at the end of the translated string.
 #: src/tools/qrcode/qrcode.blp:134
 msgid "Last Name *"
 msgstr ""
@@ -2826,27 +2826,27 @@ msgctxt "Keyword"
 msgid "statement"
 msgstr ""
 
-#: src/tools/sql_formatter/sql_formatter.rs:41
+#: src/tools/sql_formatter/sql_formatter.rs:42
 msgid "Dialect"
 msgstr ""
 
-#: src/tools/sql_formatter/sql_formatter.rs:42
+#: src/tools/sql_formatter/sql_formatter.rs:43
 msgid "The SQL dialect to use for formatting"
 msgstr ""
 
-#: src/tools/sql_formatter/sql_formatter.rs:45
+#: src/tools/sql_formatter/sql_formatter.rs:46
 msgid "Generic"
 msgstr ""
 
-#: src/tools/sql_formatter/sql_formatter.rs:53
+#: src/tools/sql_formatter/sql_formatter.rs:54
 msgid "Uppercase"
 msgstr ""
 
-#: src/tools/sql_formatter/sql_formatter.rs:54
+#: src/tools/sql_formatter/sql_formatter.rs:55
 msgid "Reserved keywords in uppercase"
 msgstr ""
 
-#: src/tools/sql_formatter/sql_formatter.rs:78
+#: src/tools/sql_formatter/sql_formatter.rs:79
 msgid "Type SQL Code Here"
 msgstr ""
 
@@ -3161,49 +3161,53 @@ msgstr ""
 msgid "Select the timezone for conversion"
 msgstr ""
 
-#: src/tools/url_enc/mod.rs:19
+#: src/tools/url_enc/mod.rs:20
 msgctxt "Tool Title"
 msgid "URL Encoder & Decoder"
 msgstr ""
 
-#: src/tools/url_enc/mod.rs:20
+#: src/tools/url_enc/mod.rs:21
 msgctxt "Tool Description"
 msgid "Encode and decode special characters in URLs"
 msgstr ""
 
-#: src/tools/url_enc/mod.rs:21
+#: src/tools/url_enc/mod.rs:22
 msgctxt "Tool Sidebar Title"
 msgid "URL"
 msgstr ""
 
-#: src/tools/url_enc/mod.rs:24
+#: src/tools/url_enc/mod.rs:25
 msgctxt "Keyword"
 msgid "unescape"
 msgstr ""
 
-#: src/tools/url_enc/mod.rs:25
+#: src/tools/url_enc/mod.rs:26
 msgctxt "Keyword"
 msgid "web"
 msgstr ""
 
-#: src/tools/url_enc/mod.rs:26
+#: src/tools/url_enc/mod.rs:27
 msgctxt "Keyword"
 msgid "link"
 msgstr ""
 
-#: src/tools/url_enc/mod.rs:27
+#: src/tools/url_enc/mod.rs:28
 msgctxt "Keyword"
 msgid "address"
 msgstr ""
 
-#: src/tools/url_enc/mod.rs:28
+#: src/tools/url_enc/mod.rs:29
 msgctxt "Keyword"
 msgid "uri"
 msgstr ""
 
-#: src/tools/url_enc/mod.rs:29
+#: src/tools/url_enc/mod.rs:30
 msgctxt "Keyword"
 msgid "query"
+msgstr ""
+
+#: src/tools/url_enc/url_enc.rs:30
+msgid "Invalid URL-encoded input. Check the percent escapes"
 msgstr ""
 
 #: src/tools/uuid/mod.rs:19

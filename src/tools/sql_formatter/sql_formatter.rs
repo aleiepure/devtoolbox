@@ -8,12 +8,13 @@
 use gettextrs::{gettext, pgettext};
 use sqlformat::{Dialect, FormatOptions, Indent, QueryParams};
 
-use crate::formatters::{Formatter, FormatterChoice, FormatterOption, FormatterOptions};
+use crate::core::options::{ToolOption, ToolOptionChoice, ToolOptions};
+use crate::formatters::Formatter;
 
 pub struct SqlFormatter;
 
 impl Formatter for SqlFormatter {
-    fn format(&self, text: &str, options: &FormatterOptions) -> Result<String, String> {
+    fn format(&self, text: &str, options: &ToolOptions) -> Result<String, String> {
         let indents = options.indents().clamp(1, u8::MAX as u32) as u8;
 
         let dialect = match options.choice("dialect") {
@@ -33,28 +34,28 @@ impl Formatter for SqlFormatter {
         Ok(sqlformat::format(text, &QueryParams::None, &format_options))
     }
 
-    fn options(&self) -> Vec<FormatterOption> {
+    fn options(&self) -> Vec<ToolOption> {
         vec![
-            FormatterOption::dropdown(
+            ToolOption::dropdown(
                 "dialect",
                 "translate",
                 gettext("Dialect"),
                 gettext("The SQL dialect to use for formatting"),
                 "generic",
                 vec![
-                    FormatterChoice::new("generic", gettext("Generic")),
-                    FormatterChoice::new("postgresql", "PostgreSQL".to_string()),
-                    FormatterChoice::new("sqlserver", "SQL Server".to_string()),
+                    ToolOptionChoice::new("generic", gettext("Generic")),
+                    ToolOptionChoice::new("postgresql", "PostgreSQL".to_string()),
+                    ToolOptionChoice::new("sqlserver", "SQL Server".to_string()),
                 ],
             ),
-            FormatterOption::switch(
+            ToolOption::switch(
                 "uppercase",
                 "uppercase",
                 gettext("Uppercase"),
                 gettext("Reserved keywords in uppercase"),
                 false,
             ),
-            FormatterOption::indents(4),
+            ToolOption::indents(4),
         ]
     }
 

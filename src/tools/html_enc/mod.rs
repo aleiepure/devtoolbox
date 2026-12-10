@@ -6,15 +6,16 @@
  */
 
 use crate::define_tool;
+use crate::encoders::EncoderView;
 use crate::tools::macros::ToolCategory;
-
-mod html_enc;
 use gettextrs::pgettext;
 use gtk::prelude::*;
-pub use html_enc::HtmlEncWidget;
+
+mod html_enc;
+use html_enc::HtmlEncoder;
 
 define_tool!(
-    create: || HtmlEncWidget::new().upcast(),
+    create: || EncoderView::new(Box::new(HtmlEncoder)).upcast(),
     id: "html_enc",
     title: pgettext("Tool Title", "HTML Encoder & Decoder"),
     description: pgettext("Tool Description", "Encode and decode special characters in HTML"),

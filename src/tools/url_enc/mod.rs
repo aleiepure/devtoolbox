@@ -1,20 +1,21 @@
 /*
  * mod.rs
  *
- * Copyright (C) 2025 Alessandro Iepure
+ * Copyright (C) 2025-2026 Alessandro Iepure
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
 use crate::define_tool;
+use crate::encoders::EncoderView;
 use crate::tools::macros::ToolCategory;
-
-mod url_enc;
 use gettextrs::pgettext;
 use gtk::prelude::*;
-pub use url_enc::UrlEncWidget;
+
+mod url_enc;
+use url_enc::UrlEncoder;
 
 define_tool!(
-    create: || UrlEncWidget::new().upcast(),
+    create: || EncoderView::new(Box::new(UrlEncoder)).upcast(),
     id: "url_enc",
     title: pgettext("Tool Title", "URL Encoder & Decoder"),
     description: pgettext("Tool Description", "Encode and decode special characters in URLs"),

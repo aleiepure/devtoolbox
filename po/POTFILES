@@ -5,6 +5,7 @@ data/me.iepure.devtoolbox.desktop.in.in
 data/me.iepure.devtoolbox.gschema.xml
 data/me.iepure.devtoolbox.metainfo.xml.in
 src/core/application.rs
+src/core/options.rs
 src/core/ui/about-dialog.blp
 src/core/ui/shortcuts-dialog.blp
 src/core/ui/window.blp
@@ -14,10 +15,12 @@ src/core/widgets/image_area/image_area.rs
 src/core/widgets/text_area/text_area.blp
 src/core/widgets/text_area/text_area.rs
 src/core/window.rs
-src/formatters/formatter.rs
+src/encoders/encoder.rs
+src/encoders/encoder_view.blp
+src/encoders/encoder_view.rs
 src/formatters/formatter_view.blp
 src/formatters/formatter_view.rs
-src/tools/base64/base64.blp
+src/tools/base64/base64.rs
 src/tools/base64/mod.rs
 src/tools/cert_parse/cert_parse.blp
 src/tools/cert_parse/cert_parse.rs
@@ -46,7 +49,6 @@ src/tools/css_formatter/mod.rs
 src/tools/hash/hash.blp
 src/tools/hash/hash.rs
 src/tools/hash/mod.rs
-src/tools/html_enc/html_enc.blp
 src/tools/html_enc/html_enc.rs
 src/tools/html_enc/mod.rs
 src/tools/js_formatter/js_formatter.rs
@@ -81,7 +83,7 @@ src/tools/timestamp/mod.rs
 src/tools/timestamp/timestamp.blp
 src/tools/timestamp/timestamp.rs
 src/tools/url_enc/mod.rs
-src/tools/url_enc/url_enc.blp
+src/tools/url_enc/url_enc.rs
 src/tools/uuid/mod.rs
 src/tools/uuid/uuid.blp
 src/tools/xml_validator/mod.rs

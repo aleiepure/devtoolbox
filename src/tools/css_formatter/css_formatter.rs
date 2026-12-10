@@ -15,12 +15,13 @@ use malva::{
     Syntax,
 };
 
-use crate::formatters::{Formatter, FormatterChoice, FormatterOption, FormatterOptions};
+use crate::core::options::{ToolOption, ToolOptionChoice, ToolOptions};
+use crate::formatters::Formatter;
 
 pub struct CssFormatter;
 
 impl Formatter for CssFormatter {
-    fn format(&self, text: &str, options: &FormatterOptions) -> Result<String, String> {
+    fn format(&self, text: &str, options: &ToolOptions) -> Result<String, String> {
         let syntax = options.choice("syntax").unwrap_or("css");
 
         match options.choice("mode").unwrap_or("format") {
@@ -29,34 +30,34 @@ impl Formatter for CssFormatter {
         }
     }
 
-    fn options(&self) -> Vec<FormatterOption> {
+    fn options(&self) -> Vec<ToolOption> {
         vec![
-            FormatterOption::group(
+            ToolOption::group(
                 "mode",
                 "horizontal-arrows-long-none",
                 gettext("Mode"),
                 gettext("Format the code or reduce it to its smallest form"),
                 "format",
                 vec![
-                    FormatterChoice::new("format", gettext("Format")),
-                    FormatterChoice::new("minify", gettext("Minify")),
+                    ToolOptionChoice::new("format", gettext("Format")),
+                    ToolOptionChoice::new("minify", gettext("Minify")),
                 ],
             ),
-            FormatterOption::dropdown(
+            ToolOption::dropdown(
                 "syntax",
                 "translate",
                 gettext("Syntax"),
                 gettext("The CSS syntax to use for formatting"),
                 "css",
                 vec![
-                    FormatterChoice::new("css", "CSS".to_string()),
-                    FormatterChoice::new("scss", "SCSS".to_string()),
-                    FormatterChoice::new("less", "Less".to_string()),
-                    FormatterChoice::new("sass", "Sass".to_string()),
+                    ToolOptionChoice::new("css", "CSS".to_string()),
+                    ToolOptionChoice::new("scss", "SCSS".to_string()),
+                    ToolOptionChoice::new("less", "Less".to_string()),
+                    ToolOptionChoice::new("sass", "Sass".to_string()),
                 ],
             )
             .visible_when("mode", "format"),
-            FormatterOption::indents(4).visible_when("mode", "format"),
+            ToolOption::indents(4).visible_when("mode", "format"),
         ]
     }
 
@@ -64,7 +65,7 @@ impl Formatter for CssFormatter {
         Some("css")
     }
 
-    fn syntax_language_for(&self, options: &FormatterOptions) -> Option<&'static str> {
+    fn syntax_language_for(&self, options: &ToolOptions) -> Option<&'static str> {
         let syntax = match options.choice("mode").unwrap_or("format") {
             "minify" => "css",
             _ => options.choice("syntax").unwrap_or("css"),
@@ -89,7 +90,7 @@ impl Formatter for CssFormatter {
         pgettext("verb/action", "Format").to_string()
     }
 
-    fn action_button_label_for(&self, options: &FormatterOptions) -> String {
+    fn action_button_label_for(&self, options: &ToolOptions) -> String {
         match options.choice("mode").unwrap_or("format") {
             "minify" => pgettext("verb/action", "Minify"),
             _ => pgettext("verb/action", "Format"),
@@ -101,7 +102,7 @@ impl Formatter for CssFormatter {
         gettext("Type CSS Code Here").to_string()
     }
 
-    fn text_area_title_for(&self, options: &FormatterOptions) -> String {
+    fn text_area_title_for(&self, options: &ToolOptions) -> String {
         let syntax = match options.choice("mode").unwrap_or("format") {
             "minify" => "css",
             _ => options.choice("syntax").unwrap_or("css"),

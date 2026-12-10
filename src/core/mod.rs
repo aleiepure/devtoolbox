@@ -6,6 +6,7 @@
  */
 
 pub mod application;
+pub mod options;
 pub mod search_provider;
 pub mod widgets;
 pub mod window;

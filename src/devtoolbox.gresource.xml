@@ -21,6 +21,9 @@
     <!-- Validators view -->
     <file>validators/validator_view.ui</file>
 
+    <!-- Encoders view -->
+    <file>encoders/encoder_view.ui</file>
+
     <!-- Tool specific widgets -->
     <file>tools/cron_parser/specifier_row.ui</file>
 
@@ -31,9 +34,6 @@
     <file>tools/cron_parser/cron_parser.ui</file>
     <file>tools/cron_gen/cron_gen.ui</file>
     <file>tools/linux_permissions/linux_permissions.ui</file>
-    <file>tools/html_enc/html_enc.ui</file>
-    <file>tools/base64/base64.ui</file>
-    <file>tools/url_enc/url_enc.ui</file>
     <file>tools/lipsum/lipsum.ui</file>
     <file>tools/uuid/uuid.ui</file>
     <file>tools/random/random.ui</file>

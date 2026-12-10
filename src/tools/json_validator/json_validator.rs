@@ -6,7 +6,6 @@
  */
 
 use gettextrs::{gettext, ngettext};
-use serde::de::IntoDeserializer;
 use serde_json::Value;
 
 use crate::validators::{SchemaValidator, ValidationReport};
