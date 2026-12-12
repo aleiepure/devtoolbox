@@ -70,6 +70,22 @@ mod imp {
 
     #[gtk::template_callbacks]
     impl ConfigFormatWidget {
+        /// Update the output save dialog filters for `format`.
+        fn set_output_filters(&self, format: ConfigFormat) {
+            let extensions: glib::StrV = match format {
+                ConfigFormat::Json => vec!["json", "jsonc", "jsonl", "ndjson"],
+                ConfigFormat::Yaml => vec!["yaml", "yml"],
+                ConfigFormat::Toml => vec!["toml"],
+            }
+            .iter()
+            .map(|extension| glib::GString::from(*extension))
+            .collect();
+
+            self.output_area.set_filter_custom_files(true);
+            self.output_area
+                .set_filter_custom_file_extensions(extensions);
+        }
+
         #[template_callback]
         fn on_signal_notify_active_input_format_toggle_group(&self) {
             if self.initialized.get() {
@@ -88,6 +104,7 @@ mod imp {
                 let output_format =
                     ConfigFormat::try_from(self.output_format_toggle_group.active()).unwrap();
                 self.output_area.set_language(output_format.to_str());
+                self.set_output_filters(output_format);
                 self.output_area.set_default_save_filename(
                     pgettext("file name", "converted.{ext}")
                         .replace("{ext}", output_format.to_str()),
@@ -288,6 +305,22 @@ mod imp {
             let output_group = self.output_format_toggle_group.clone();
             let input_area = self.input_area.clone();
             let output_area = self.output_area.clone();
+
+            let input_filter: glib::StrV =
+                ["json", "jsonc", "jsonl", "ndjson", "yaml", "yml", "toml"]
+                    .iter()
+                    .map(|extension| glib::GString::from(*extension))
+                    .collect();
+            input_area.set_filter_custom_files(true);
+            input_area.set_filter_custom_file_extensions(input_filter);
+
+            let output_filter: glib::StrV = ["yaml", "yml"]
+                .iter()
+                .map(|extension| glib::GString::from(*extension))
+                .collect();
+            output_area.set_filter_custom_files(true);
+            output_area.set_filter_custom_file_extensions(output_filter);
+
             glib::idle_add_local(move || {
                 input_group.set_active(0);
                 output_group.set_active(1);

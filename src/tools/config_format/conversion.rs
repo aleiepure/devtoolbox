@@ -5,6 +5,8 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
+use crate::core::json_utils;
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum ConfigFormat {
     Json = 0,
@@ -41,8 +43,8 @@ impl ConfigFormat {
     }
 }
 
-pub fn validate_json(input: &str) -> Result<serde_json::Value, serde_json::Error> {
-    serde_json::from_str(input)
+pub fn validate_json(input: &str) -> Result<serde_json::Value, String> {
+    json_utils::parse_value(input)
 }
 
 pub fn validate_yaml(input: &str) -> Result<serde_yaml_ng::Value, String> {
@@ -50,13 +52,8 @@ pub fn validate_yaml(input: &str) -> Result<serde_yaml_ng::Value, String> {
     let value = serde_yaml_ng::from_str(input).map_err(|e| e.to_string())?;
 
     // Double-check that it's not JSON
-    if let Ok(json_str) = serde_json::to_string(&value) {
-        if let Ok(_json_value) = serde_json::from_str::<serde_json::Value>(&json_str) {
-            // Check if original input is valid JSON
-            if serde_json::from_str::<serde_json::Value>(input.trim()).is_ok() {
-                return Err("Input is JSON".to_string());
-            }
-        }
+    if json_utils::parse_documents(input).is_ok() {
+        return Err("Input is JSON".to_string());
     }
 
     Ok(value)
@@ -67,7 +64,7 @@ pub fn validate_toml(input: &str) -> Result<toml::Value, toml::de::Error> {
 }
 
 pub fn json_to_yaml(input: &str) -> Result<String, String> {
-    let json_value: serde_json::Value = serde_json::from_str(input).map_err(|e| e.to_string())?;
+    let json_value: serde_json::Value = json_utils::parse_value(input)?;
     let yaml_string = serde_yaml_ng::to_string(&json_value).map_err(|e| e.to_string())?;
     Ok(yaml_string)
 }
@@ -86,7 +83,7 @@ pub fn toml_to_json(input: &str) -> Result<String, String> {
 }
 
 pub fn json_to_toml(input: &str) -> Result<String, String> {
-    let json_value: serde_json::Value = serde_json::from_str(input).map_err(|e| e.to_string())?;
+    let json_value: serde_json::Value = json_utils::parse_value(input)?;
     let toml_string = toml::to_string(&json_value).map_err(|e| e.to_string())?;
     Ok(toml_string)
 }

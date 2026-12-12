@@ -6,6 +6,7 @@
  */
 
 pub mod application;
+pub mod json_utils;
 pub mod options;
 pub mod save_toast;
 pub mod search_provider;

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: devtoolbox\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 14:13+0100\n"
+"POT-Creation-Date: 2026-12-12 15:48+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1077,37 +1077,37 @@ msgstr ""
 msgid "Select the format of the output."
 msgstr ""
 
-#: src/tools/config_format/config_format.rs:92
-#: src/tools/config_format/config_format.rs:298
+#: src/tools/config_format/config_format.rs:109
+#: src/tools/config_format/config_format.rs:331
 #, rust-format
 msgctxt "file name"
 msgid "converted.{ext}"
 msgstr ""
 
-#: src/tools/config_format/config_format.rs:158
+#: src/tools/config_format/config_format.rs:175
 #, rust-format
 msgctxt "Error message"
 msgid "Invalid JSON: {error}"
 msgstr ""
 
-#: src/tools/config_format/config_format.rs:170
+#: src/tools/config_format/config_format.rs:187
 #, rust-format
 msgctxt "Error message"
 msgid "Invalid YAML: {error}"
 msgstr ""
 
-#: src/tools/config_format/config_format.rs:182
+#: src/tools/config_format/config_format.rs:199
 #, rust-format
 msgctxt "Error message"
 msgid "Invalid TOML: {error}"
 msgstr ""
 
-#: src/tools/config_format/config_format.rs:206
-#: src/tools/config_format/config_format.rs:219
-#: src/tools/config_format/config_format.rs:232
-#: src/tools/config_format/config_format.rs:245
-#: src/tools/config_format/config_format.rs:258
-#: src/tools/config_format/config_format.rs:271
+#: src/tools/config_format/config_format.rs:223
+#: src/tools/config_format/config_format.rs:236
+#: src/tools/config_format/config_format.rs:249
+#: src/tools/config_format/config_format.rs:262
+#: src/tools/config_format/config_format.rs:275
+#: src/tools/config_format/config_format.rs:288
 #, rust-format
 msgctxt "Error message"
 msgid "Conversion Error: {error}"
@@ -1876,7 +1876,7 @@ msgstr ""
 #: src/tools/css_formatter/css_formatter.rs:96
 #: src/tools/js_formatter/js_formatter.rs:93
 #: src/tools/js_formatter/js_formatter.rs:99
-#: src/tools/json_formatter/json_formatter.rs:54
+#: src/tools/json_formatter/json_formatter.rs:42
 #: src/tools/markup_formatter/markup_formatter.rs:80
 #: src/tools/sql_formatter/sql_formatter.rs:75
 msgctxt "verb/action"
@@ -2160,13 +2160,13 @@ msgctxt "Keyword"
 msgid "code"
 msgstr ""
 
-#: src/tools/json_formatter/json_formatter.rs:21
+#: src/tools/json_formatter/json_formatter.rs:20
 #, rust-format
 msgctxt "error message"
 msgid "Invalid JSON: {error}"
 msgstr ""
 
-#: src/tools/json_formatter/json_formatter.rs:58
+#: src/tools/json_formatter/json_formatter.rs:46
 msgid "Type JSON Code Here"
 msgstr ""
 
@@ -2191,19 +2191,21 @@ msgctxt "Keyword"
 msgid "parse"
 msgstr ""
 
-#: src/tools/json_validator/json_validator.rs:30
+#: src/tools/json_validator/json_validator.rs:31
 msgid "Invalid JSON Schema"
 msgstr ""
 
-#: src/tools/json_validator/json_validator.rs:45
+#: src/tools/json_validator/json_validator.rs:46
 msgid "Invalid JSON Document"
 msgstr ""
 
-#: src/tools/json_validator/json_validator.rs:65
+#: src/tools/json_validator/json_validator.rs:73
 msgid "The document is valid against the provided schema."
-msgstr ""
+msgid_plural "The document is valid against the provided schema."
+msgstr[0] ""
+msgstr[1] ""
 
-#: src/tools/json_validator/json_validator.rs:70
+#: src/tools/json_validator/json_validator.rs:81
 #: src/tools/xml_validator/xml_validator.rs:56
 #, rust-format
 msgid "The document does not match the provided schema (1 violation)."
@@ -2212,11 +2214,11 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/tools/json_validator/json_validator.rs:87
+#: src/tools/json_validator/json_validator.rs:98
 msgid "JSON Document"
 msgstr ""
 
-#: src/tools/json_validator/json_validator.rs:91
+#: src/tools/json_validator/json_validator.rs:102
 msgid "JSON Schema"
 msgstr ""
 
