@@ -5,6 +5,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
+use crate::core::save_toast::show_saved_toast;
 use crate::{connect_imp_signal, connect_imp_signals};
 use crate::{core::widgets::TextArea, tools::text_inspector::string_cases::StringCase};
 use adw::prelude::ComboRowExt;
@@ -136,6 +137,12 @@ mod imp {
             self.line_label.set_label(&(iter.line() + 1).to_string());
             self.column_label
                 .set_label(&(iter.line_offset() + 1).to_string());
+        }
+
+        #[template_callback]
+        fn on_signal_saved_text_area(&self, saved_path: String) {
+            let window = self.obj().root().and_downcast::<gtk::Window>();
+            show_saved_toast(&self.toast_overlay, window, &saved_path);
         }
 
         // Other methods

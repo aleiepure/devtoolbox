@@ -138,16 +138,19 @@ template $TextInspectorWidget: Adw.Bin {
           // MARK: - Tool Main Content
           $TextArea text_area {
             title: _("Text");
+            save-button-visible: true;
             open-button-visible: true;
             copy-button-visible: true;
             paste-button-visible: true;
             clear-button-visible: true;
             wrap-mode: "word";
             editable: true;
+            default-save-filename: _("text.txt");
 
             // changed signal connected in code, need access to handler to block
             // it on case change
             cursor-moved => $on_signal_cursor_moved_text_area() swapped;
+            saved => $on_signal_saved_text_area() swapped;
           }
         };
       };

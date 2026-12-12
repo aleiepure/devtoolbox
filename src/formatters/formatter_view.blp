@@ -32,6 +32,7 @@ template $FormatterView: Adw.Bin {
                     $TextArea text_area {
                         action-button-visible: true;
                         open-button-visible: true;
+                        save-button-visible: true;
                         paste-button-visible: true;
                         clear-button-visible: true;
                         copy-button-visible: true;
@@ -46,6 +47,7 @@ template $FormatterView: Adw.Bin {
                         action-clicked => $on_signal_action_clicked_text_area() swapped;
                         cleared => $on_signal_cleared_text_area() swapped;
                         error => $on_signal_error_text_area() swapped;
+                        saved => $on_signal_saved_text_area() swapped;
                     }
                 };
             };

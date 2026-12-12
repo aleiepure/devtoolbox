@@ -65,11 +65,15 @@ template $LipsumWidget: Adw.Bin {
             $TextArea output_area {
               title: _("Generated Text");
               copy-button-visible: true;
+              save-button-visible: true;
               editable: false;
               wrap-mode: "word";
               allow-drag-and-drop: false;
-              error => $on_signal_error_output_area() swapped;
               monospace: true;
+              default-save-filename: _("lorem-lipsum.txt");
+
+              error => $on_signal_error_output_area() swapped;
+              saved => $on_signal_saved_output_area() swapped;
             }
           }
         };

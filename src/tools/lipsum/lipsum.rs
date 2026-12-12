@@ -7,8 +7,10 @@
 
 use adw::prelude::ComboRowExt;
 use adw::subclass::prelude::*;
+use gtk::prelude::*;
 use gtk::{glib, glib::Properties, CompositeTemplate};
 
+use crate::core::save_toast::show_saved_toast;
 use crate::{core::widgets::TextArea, tools::lipsum::lorem};
 
 mod imp {
@@ -73,6 +75,12 @@ mod imp {
         fn on_signal_error_output_area(&self, error: &str) {
             self.output_area.set_error(true);
             self.output_area.set_error_label(error);
+        }
+
+        #[template_callback]
+        fn on_signal_saved_output_area(&self, saved_path: String) {
+            let window = self.obj().root().and_downcast::<gtk::Window>();
+            show_saved_toast(&self.toast_overlay, window, &saved_path);
         }
 
         // Other methods

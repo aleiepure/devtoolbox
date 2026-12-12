@@ -7,11 +7,11 @@
 
 use adw::subclass::prelude::*;
 use gtk::prelude::*;
-use gtk::{gdk, glib, glib::Properties, CompositeTemplate};
+use gtk::{gdk, gio, glib, glib::Properties, CompositeTemplate};
 
 use std::cell::{Cell, RefCell};
 
-use gettextrs::pgettext;
+use gettextrs::{gettext, pgettext};
 
 use crate::core::widgets::text_area::TextArea;
 use crate::tools::config_format::conversion::{
@@ -20,6 +20,8 @@ use crate::tools::config_format::conversion::{
 };
 
 mod imp {
+    use crate::core::save_toast::show_saved_toast;
+
     use super::*;
 
     #[derive(Debug, Default, CompositeTemplate, Properties)]
@@ -83,10 +85,12 @@ mod imp {
         #[template_callback]
         fn on_signal_notify_active_output_format_toggle_group(&self) {
             if self.initialized.get() {
-                self.output_area.set_language(
-                    ConfigFormat::try_from(self.output_format_toggle_group.active())
-                        .unwrap()
-                        .to_str(),
+                let output_format =
+                    ConfigFormat::try_from(self.output_format_toggle_group.active()).unwrap();
+                self.output_area.set_language(output_format.to_str());
+                self.output_area.set_default_save_filename(
+                    pgettext("file name", "converted.{ext}")
+                        .replace("{ext}", output_format.to_str()),
                 );
                 self.do_conversion();
             }
@@ -117,6 +121,12 @@ mod imp {
         fn on_signal_output_area_error(&self, error_message: String) {
             let toast = adw::Toast::builder().title(error_message).build();
             self.toast_overlay.add_toast(toast);
+        }
+
+        #[template_callback]
+        fn on_signal_output_area_saved(&self, saved_path: String) {
+            let window = self.obj().root().and_downcast::<gtk::Window>();
+            show_saved_toast(&self.toast_overlay, window, &saved_path);
         }
 
         fn do_conversion(&self) {
@@ -284,6 +294,9 @@ mod imp {
 
                 input_area.set_language("json");
                 output_area.set_language("yaml");
+                output_area.set_default_save_filename(
+                    pgettext("file name", "converted.{ext}").replace("{ext}", "yaml"),
+                );
                 glib::ControlFlow::Break
             });
 

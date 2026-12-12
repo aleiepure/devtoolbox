@@ -7,6 +7,7 @@
 
 pub mod application;
 pub mod options;
+pub mod save_toast;
 pub mod search_provider;
 pub mod widgets;
 pub mod window;

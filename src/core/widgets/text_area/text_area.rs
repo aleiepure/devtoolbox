@@ -42,7 +42,13 @@ mod imp {
         open_button: TemplateChild<gtk::Button>,
 
         #[template_child]
+        save_button: TemplateChild<gtk::Button>,
+
+        #[template_child]
         open_file_dialog: TemplateChild<gtk::FileDialog>,
+
+        #[template_child]
+        save_file_dialog: TemplateChild<gtk::FileDialog>,
 
         // MARK: Properties
         /// The title of the text area
@@ -63,6 +69,11 @@ mod imp {
         /// to filter the files shown in the dialog.
         #[property(set, get, type = bool, default = false)]
         open_button_visible: RefCell<bool>,
+
+        /// Visibility of the save button. When false, the button is hidden. The save button opens a GtkFileDialog to save
+        /// the contents of the text area to a file. The file is saved as plain text.
+        #[property(set, get, type = bool, default = false)]
+        save_button_visible: RefCell<bool>,
 
         /// Visibility of the copy button. When false, the button is hidden. The copy button copies the contents of the text area
         /// to the clipboard.
@@ -156,6 +167,10 @@ mod imp {
         #[property(set, get, type = String, default = "none")]
         wrap_mode: RefCell<String>,
 
+        /// Default filename prefilled in the save file dialog.
+        #[property(set, get, type = String)]
+        default_save_filename: RefCell<String>,
+
         // MARK: Other fields
         text_changed_handler_id: RefCell<Option<glib::SignalHandlerId>>,
     }
@@ -223,36 +238,8 @@ mod imp {
         async fn on_signal_clicked_open_button(&self, _button: &gtk::Button) {
             self.open_button.set_sensitive(false);
 
-            let filter_store = gio::ListStore::new::<gtk::FileFilter>();
-
-            // Text files
-            if self.obj().filter_text_files() {
-                let text_filter = gtk::FileFilter::new();
-                text_filter.set_name(Some(&pgettext("File filter", "Text Files")));
-                text_filter.add_mime_type("text/*");
-                filter_store.append(&text_filter);
-            }
-
-            // Custom file extensions
-            if self.obj().filter_custom_files() {
-                let custom_filter = gtk::FileFilter::new();
-                custom_filter.set_name(Some(&pgettext("File filter", "Supported File Types")));
-
-                for ext_list in self.obj().filter_custom_file_extensions() {
-                    for ext in ext_list.split(',') {
-                        custom_filter.add_suffix(&ext.trim().trim_start_matches('.'));
-                    }
-                }
-                filter_store.append(&custom_filter);
-            }
-
-            // Default all files filter
-            let all_files_filter = gtk::FileFilter::new();
-            all_files_filter.set_name(Some(&pgettext("File filter", "All Files")));
-            all_files_filter.add_pattern("*");
-            filter_store.append(&all_files_filter);
-
-            self.open_file_dialog.set_filters(Some(&filter_store));
+            self.open_file_dialog
+                .set_filters(Some(&self.build_file_filters()));
 
             // Show dialog to user
             let result = self
@@ -282,6 +269,82 @@ mod imp {
             self.open_button.set_sensitive(true);
         }
 
+        // Save button clicked. Opens a file dialog to select a file to save the contents of the text area.
+        #[template_callback]
+        async fn on_signal_clicked_save_button(&self, _button: &gtk::Button) {
+            self.save_button.set_sensitive(false);
+
+            // Nothing to save
+            let text = self.text();
+            if text.is_empty() {
+                self.obj()
+                    .emit_by_name::<()>("error", &[&pgettext("Error message", "Nothing to save.")]);
+                self.save_button.set_sensitive(true);
+                return;
+            }
+
+            self.save_file_dialog
+                .set_filters(Some(&self.build_file_filters()));
+
+            let result = self
+                .save_file_dialog
+                .save_future(Some(
+                    &self.obj().root().and_downcast::<gtk::Window>().unwrap(),
+                ))
+                .await;
+
+            match result {
+                Ok(file) => {
+                    // Error if no path
+                    let Some(path) = file.path() else {
+                        self.obj().emit_by_name::<()>(
+                            "error",
+                            &[&pgettext("Error message", "Unable to save file: no path.")],
+                        );
+                        self.save_button.set_sensitive(true);
+                        return;
+                    };
+
+                    // Write to file
+                    let write_result = file
+                        .replace_contents_future(
+                            text.into_bytes(),
+                            None,
+                            false,
+                            gio::FileCreateFlags::NONE,
+                        )
+                        .await;
+
+                    match write_result {
+                        Ok(_) => {
+                            // Emit saved signal
+                            self.obj()
+                                .emit_by_name::<()>("saved", &[&path.display().to_string()]);
+                        }
+                        Err((_contents, err)) => {
+                            // TRANSLATORS: {message} is replaced with the error message
+                            let tmpl = pgettext("Error message", "Unable to save file: {message}");
+                            let msg = tmpl.replace("{message}", &err.to_string());
+                            self.obj().emit_by_name::<()>("error", &[&msg]);
+                        }
+                    }
+                }
+                Err(err) => {
+                    // User dismissed the dialog, ignore
+                    let dismissed =
+                        err.kind::<gtk::DialogError>() == Some(gtk::DialogError::Dismissed);
+                    if !dismissed {
+                        // TRANSLATORS: {message} is replaced with the error message
+                        let tmpl = pgettext("Error message", "Unable to save file: {message}");
+                        let msg = tmpl.replace("{message}", &err.message());
+                        self.obj().emit_by_name::<()>("error", &[&msg]);
+                    }
+                }
+            }
+
+            self.save_button.set_sensitive(true);
+        }
+
         // MARK: Helpers
         /// Set theme for the source view. If the application is in dark mode, the "Adwaita-dark" style scheme is used,
         /// otherwise the "Adwaita" style scheme is used. Called on construction and when the theme changes.
@@ -300,6 +363,40 @@ mod imp {
                     source_buffer.set_style_scheme(Some(&scheme));
                 }
             }
+        }
+
+        // Build file filters shared by open and save file dialogs
+        fn build_file_filters(&self) -> gio::ListStore {
+            let filter_store = gio::ListStore::new::<gtk::FileFilter>();
+
+            // Text files
+            if self.obj().filter_text_files() {
+                let text_filter = gtk::FileFilter::new();
+                text_filter.set_name(Some(&pgettext("File filter", "Text files")));
+                text_filter.add_mime_type("text/*");
+                filter_store.append(&text_filter);
+            }
+
+            // Custom file extensions
+            if self.obj().filter_custom_files() {
+                let custom_filter = gtk::FileFilter::new();
+                custom_filter.set_name(Some(&pgettext("File filter", "Supported File Types")));
+
+                for ext_list in self.obj().filter_custom_file_extensions() {
+                    for ext in ext_list.split(',') {
+                        custom_filter.add_suffix(&ext.trim().trim_start_matches('.'));
+                    }
+                }
+                filter_store.append(&custom_filter);
+            }
+
+            // Default all files filter
+            let all_files_filter = gtk::FileFilter::new();
+            all_files_filter.set_name(Some(&pgettext("File filter", "All Files")));
+            all_files_filter.add_pattern("*");
+            filter_store.append(&all_files_filter);
+
+            filter_store
         }
 
         /// Clear the text area. Called when the clear button is clicked.
@@ -548,6 +645,9 @@ mod imp {
                         .build(),
                     Signal::builder("cleared").build(),
                     Signal::builder("cursor-moved").build(),
+                    Signal::builder("saved")
+                        .param_types([String::static_type()])
+                        .build(),
                 ]
             })
         }

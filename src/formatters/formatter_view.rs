@@ -6,7 +6,7 @@
  */
 
 use adw::subclass::prelude::*;
-use gettextrs::gettext;
+use gettextrs::{gettext, pgettext};
 use gtk::prelude::*;
 use gtk::{gio, glib, CompositeTemplate};
 
@@ -14,8 +14,16 @@ use std::cell::RefCell;
 use std::sync::Arc;
 
 use crate::core::options::ToolOptions;
+use crate::core::save_toast::show_saved_toast;
 use crate::core::widgets::TextArea;
 use crate::formatters::Formatter;
+
+fn extension_for_language(language: &str) -> &str {
+    match language {
+        "typescript" => "ts",
+        other => other,
+    }
+}
 
 mod imp {
 
@@ -132,6 +140,12 @@ mod imp {
                     .set_title(formatter.text_area_title_for(&options));
 
                 let language = formatter.syntax_language_for(&options);
+                let extension = language.map(extension_for_language).unwrap_or("txt");
+
+                self.text_area.set_default_save_filename(
+                    pgettext("file name", "formatted.{ext}").replace("{ext}", extension),
+                );
+
                 match language {
                     Some(lang) => {
                         self.text_area.set_highlight_syntax(true);
@@ -161,6 +175,13 @@ mod imp {
         fn on_signal_error_text_area(&self, error_message: String) {
             let toast = adw::Toast::builder().title(error_message).build();
             self.toast_overlay.add_toast(toast);
+        }
+
+        // Text area emitted a saved signal
+        #[template_callback]
+        fn on_signal_saved_text_area(&self, saved_path: String) {
+            let window = self.obj().root().and_downcast::<gtk::Window>();
+            show_saved_toast(&self.toast_overlay, window, &saved_path);
         }
 
         fn format_text(&self) {

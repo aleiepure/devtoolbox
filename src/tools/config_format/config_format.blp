@@ -106,12 +106,14 @@ template $ConfigFormatWidget: Adw.Bin {
             // Output Text Area
             $TextArea output_area {
               title: _("Output");
+              save-button-visible: true;
               copy-button-visible: true;
               editable: false;
               allow-drag-and-drop: false;
               show-line-numbers: true;
               highlight-syntax: true;
               highlight-current-line: false;
+              saved => $on_signal_output_area_saved() swapped;
               error => $on_signal_output_area_error() swapped;
             }
           }

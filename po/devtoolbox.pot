@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: devtoolbox\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 11:15+0100\n"
+"POT-Creation-Date: 2026-12-12 14:01+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -126,6 +126,16 @@ msgstr ""
 
 #: src/core/options.rs:165
 msgid "Number of spaces to use for indentation"
+msgstr ""
+
+#: src/core/save_toast.rs:21
+msgid "Saved Successfully"
+msgstr ""
+
+#: src/core/save_toast.rs:22 src/core/widgets/image_area/image_area.blp:250
+#: src/core/widgets/text_area/text_area.blp:274
+#: src/tools/cert_parse/cert_parse.blp:169 src/tools/hash/hash.blp:216
+msgid "Open File"
 msgstr ""
 
 #: src/core/ui/about-dialog.blp:13
@@ -252,7 +262,7 @@ msgstr ""
 #: src/core/widgets/image_area/image_area.blp:119
 #: src/core/widgets/image_area/image_area.blp:251
 #: src/core/widgets/text_area/text_area.blp:116
-#: src/core/widgets/text_area/text_area.blp:257
+#: src/core/widgets/text_area/text_area.blp:275
 #: src/tools/cert_parse/cert_parse.blp:46
 #: src/tools/cert_parse/cert_parse.blp:170 src/tools/hash/hash.blp:43
 #: src/tools/hash/hash.blp:217
@@ -261,6 +271,8 @@ msgstr ""
 
 #: src/core/widgets/image_area/image_area.blp:137
 #: src/core/widgets/image_area/image_area.blp:257
+#: src/core/widgets/text_area/text_area.blp:134
+#: src/core/widgets/text_area/text_area.blp:281
 msgid "Save"
 msgstr ""
 
@@ -276,13 +288,8 @@ msgstr ""
 msgid "Drop an image file here"
 msgstr ""
 
-#: src/core/widgets/image_area/image_area.blp:250
-#: src/core/widgets/text_area/text_area.blp:256
-#: src/tools/cert_parse/cert_parse.blp:169 src/tools/hash/hash.blp:216
-msgid "Open File"
-msgstr ""
-
 #: src/core/widgets/image_area/image_area.blp:256
+#: src/core/widgets/text_area/text_area.blp:280
 msgid "Save File"
 msgstr ""
 
@@ -292,13 +299,13 @@ msgid "Image Files"
 msgstr ""
 
 #: src/core/widgets/image_area/image_area.rs:205
-#: src/core/widgets/text_area/text_area.rs:239
+#: src/core/widgets/text_area/text_area.rs:381
 msgctxt "File filter"
 msgid "Supported File Types"
 msgstr ""
 
 #: src/core/widgets/image_area/image_area.rs:217
-#: src/core/widgets/text_area/text_area.rs:251
+#: src/core/widgets/text_area/text_area.rs:393
 #: src/tools/cert_parse/cert_parse.rs:128 src/tools/hash/hash.rs:133
 msgctxt "File filter"
 msgid "All Files"
@@ -306,7 +313,7 @@ msgstr ""
 
 #: src/core/widgets/image_area/image_area.rs:242
 #: src/core/widgets/image_area/image_area.rs:369
-#: src/core/widgets/text_area/text_area.rs:276
+#: src/core/widgets/text_area/text_area.rs:262
 #: src/tools/cert_parse/cert_parse.rs:150 src/tools/hash/hash.rs:155
 #, rust-format
 msgctxt "Error message"
@@ -328,8 +335,11 @@ msgctxt "Error message"
 msgid "Saving to non-local locations is not supported."
 msgstr ""
 
+#. TRANSLATORS: {message} is replaced with the error message
 #: src/core/widgets/image_area/image_area.rs:311
 #: src/core/widgets/image_area/image_area.rs:328
+#: src/core/widgets/text_area/text_area.rs:325
+#: src/core/widgets/text_area/text_area.rs:336
 #, rust-format
 msgctxt "Error message"
 msgid "Unable to save file: {message}"
@@ -357,50 +367,60 @@ msgid "Untitled Image"
 msgstr ""
 
 #: src/core/widgets/image_area/image_area.rs:445
-#: src/core/widgets/text_area/text_area.rs:409
-#: src/core/widgets/text_area/text_area.rs:572
+#: src/core/widgets/text_area/text_area.rs:504
+#: src/core/widgets/text_area/text_area.rs:670
 msgid "Loading..."
 msgstr ""
 
 #: src/core/widgets/image_area/image_area.rs:495
-#: src/core/widgets/text_area/text_area.rs:518
+#: src/core/widgets/text_area/text_area.rs:613
 msgctxt "Error message"
 msgid "Only one file can be opened at a time."
 msgstr ""
 
-#: src/core/widgets/text_area/text_area.blp:132
+#: src/core/widgets/text_area/text_area.blp:150
 msgid "Copy to clipboard"
 msgstr ""
 
-#: src/core/widgets/text_area/text_area.blp:146
+#: src/core/widgets/text_area/text_area.blp:164
 #: src/tools/timestamp/timestamp.blp:61
 msgid "Paste from clipboard"
 msgstr ""
 
-#: src/core/widgets/text_area/text_area.blp:160
+#: src/core/widgets/text_area/text_area.blp:178
 msgid "Clear text"
 msgstr ""
 
-#: src/core/widgets/text_area/text_area.blp:199
+#: src/core/widgets/text_area/text_area.blp:217
 msgid "Drop a text file here"
 msgstr ""
 
-#: src/core/widgets/text_area/text_area.rs:231
-msgctxt "File filter"
-msgid "Text Files"
+#: src/core/widgets/text_area/text_area.rs:281
+msgctxt "Error message"
+msgid "Nothing to save."
 msgstr ""
 
-#: src/core/widgets/text_area/text_area.rs:345
+#: src/core/widgets/text_area/text_area.rs:302
+msgctxt "Error message"
+msgid "Unable to save file: no path."
+msgstr ""
+
+#: src/core/widgets/text_area/text_area.rs:373
+msgctxt "File filter"
+msgid "Text files"
+msgstr ""
+
+#: src/core/widgets/text_area/text_area.rs:440
 msgctxt "Error message"
 msgid "The file does not contain plain text"
 msgstr ""
 
-#: src/core/widgets/text_area/text_area.rs:354
+#: src/core/widgets/text_area/text_area.rs:449
 msgctxt "Error message"
 msgid "The file is empty."
 msgstr ""
 
-#: src/core/widgets/text_area/text_area.rs:360
+#: src/core/widgets/text_area/text_area.rs:455
 #, rust-format
 msgctxt "Error message"
 msgid "Unable to read file: {message}"
@@ -453,7 +473,13 @@ msgstr ""
 msgid "Conversion failed unexpectedly"
 msgstr ""
 
-#: src/formatters/formatter_view.rs:214
+#: src/formatters/formatter_view.rs:149
+#, rust-format
+msgctxt "file name"
+msgid "formatted.{ext}"
+msgstr ""
+
+#: src/formatters/formatter_view.rs:239
 msgid "Formatting failed unexpectedly"
 msgstr ""
 
@@ -1051,30 +1077,37 @@ msgstr ""
 msgid "Select the format of the output."
 msgstr ""
 
-#: src/tools/config_format/config_format.rs:148
+#: src/tools/config_format/config_format.rs:92
+#: src/tools/config_format/config_format.rs:298
+#, rust-format
+msgctxt "file name"
+msgid "converted.{ext}"
+msgstr ""
+
+#: src/tools/config_format/config_format.rs:158
 #, rust-format
 msgctxt "Error message"
 msgid "Invalid JSON: {error}"
 msgstr ""
 
-#: src/tools/config_format/config_format.rs:160
+#: src/tools/config_format/config_format.rs:170
 #, rust-format
 msgctxt "Error message"
 msgid "Invalid YAML: {error}"
 msgstr ""
 
-#: src/tools/config_format/config_format.rs:172
+#: src/tools/config_format/config_format.rs:182
 #, rust-format
 msgctxt "Error message"
 msgid "Invalid TOML: {error}"
 msgstr ""
 
-#: src/tools/config_format/config_format.rs:196
-#: src/tools/config_format/config_format.rs:209
-#: src/tools/config_format/config_format.rs:222
-#: src/tools/config_format/config_format.rs:235
-#: src/tools/config_format/config_format.rs:248
-#: src/tools/config_format/config_format.rs:261
+#: src/tools/config_format/config_format.rs:206
+#: src/tools/config_format/config_format.rs:219
+#: src/tools/config_format/config_format.rs:232
+#: src/tools/config_format/config_format.rs:245
+#: src/tools/config_format/config_format.rs:258
+#: src/tools/config_format/config_format.rs:271
 #, rust-format
 msgctxt "Error message"
 msgid "Conversion Error: {error}"
@@ -2307,6 +2340,10 @@ msgstr ""
 msgid "Generated Text"
 msgstr ""
 
+#: src/tools/lipsum/lipsum.blp:73
+msgid "lorem-lipsum.txt"
+msgstr ""
+
 #: src/tools/lipsum/mod.rs:20
 msgctxt "Tool Title"
 msgid "Lorem Ipsum"
@@ -3019,6 +3056,10 @@ msgstr ""
 
 #: src/tools/text_inspector/text_inspector.blp:124
 msgid "Lines: "
+msgstr ""
+
+#: src/tools/text_inspector/text_inspector.blp:148
+msgid "text.txt"
 msgstr ""
 
 #: src/tools/timestamp/mod.rs:19

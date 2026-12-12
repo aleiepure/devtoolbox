@@ -119,6 +119,24 @@ template $TextArea: Adw.Bin {
                         clicked => $on_signal_clicked_open_button() swapped;
                     }
 
+                    // Save
+                    Button save_button {
+                        valign: center;
+                        visible: bind template.save_button_visible;
+                        sensitive: bind template.working inverted;
+
+                        styles [
+                            "flat",
+                        ]
+
+                        child: Adw.ButtonContent {
+                            icon-name: "floppy";
+                            label: _("Save");
+                        };
+
+                        clicked => $on_signal_clicked_save_button() swapped;
+                    }
+
                     // Copy
                     Button copy_button {
                         valign: center;
@@ -255,4 +273,11 @@ FileDialog open_file_dialog {
     modal: true;
     title: _("Open File");
     accept-label: _("Open");
+}
+
+FileDialog save_file_dialog {
+    modal: true;
+    title: _("Save File");
+    accept-label: _("Save");
+    initial-name: bind template.default_save_filename;
 }
