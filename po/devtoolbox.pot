@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: devtoolbox\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 14:01+0100\n"
+"POT-Creation-Date: 2026-12-12 14:13+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -299,13 +299,13 @@ msgid "Image Files"
 msgstr ""
 
 #: src/core/widgets/image_area/image_area.rs:205
-#: src/core/widgets/text_area/text_area.rs:381
+#: src/core/widgets/text_area/text_area.rs:383
 msgctxt "File filter"
 msgid "Supported File Types"
 msgstr ""
 
 #: src/core/widgets/image_area/image_area.rs:217
-#: src/core/widgets/text_area/text_area.rs:393
+#: src/core/widgets/text_area/text_area.rs:395
 #: src/tools/cert_parse/cert_parse.rs:128 src/tools/hash/hash.rs:133
 msgctxt "File filter"
 msgid "All Files"
@@ -313,7 +313,7 @@ msgstr ""
 
 #: src/core/widgets/image_area/image_area.rs:242
 #: src/core/widgets/image_area/image_area.rs:369
-#: src/core/widgets/text_area/text_area.rs:262
+#: src/core/widgets/text_area/text_area.rs:263
 #: src/tools/cert_parse/cert_parse.rs:150 src/tools/hash/hash.rs:155
 #, rust-format
 msgctxt "Error message"
@@ -338,8 +338,8 @@ msgstr ""
 #. TRANSLATORS: {message} is replaced with the error message
 #: src/core/widgets/image_area/image_area.rs:311
 #: src/core/widgets/image_area/image_area.rs:328
-#: src/core/widgets/text_area/text_area.rs:325
-#: src/core/widgets/text_area/text_area.rs:336
+#: src/core/widgets/text_area/text_area.rs:326
+#: src/core/widgets/text_area/text_area.rs:338
 #, rust-format
 msgctxt "Error message"
 msgid "Unable to save file: {message}"
@@ -367,13 +367,13 @@ msgid "Untitled Image"
 msgstr ""
 
 #: src/core/widgets/image_area/image_area.rs:445
-#: src/core/widgets/text_area/text_area.rs:504
-#: src/core/widgets/text_area/text_area.rs:670
+#: src/core/widgets/text_area/text_area.rs:506
+#: src/core/widgets/text_area/text_area.rs:672
 msgid "Loading..."
 msgstr ""
 
 #: src/core/widgets/image_area/image_area.rs:495
-#: src/core/widgets/text_area/text_area.rs:613
+#: src/core/widgets/text_area/text_area.rs:615
 msgctxt "Error message"
 msgid "Only one file can be opened at a time."
 msgstr ""
@@ -405,22 +405,22 @@ msgctxt "Error message"
 msgid "Unable to save file: no path."
 msgstr ""
 
-#: src/core/widgets/text_area/text_area.rs:373
+#: src/core/widgets/text_area/text_area.rs:375
 msgctxt "File filter"
 msgid "Text files"
 msgstr ""
 
-#: src/core/widgets/text_area/text_area.rs:440
+#: src/core/widgets/text_area/text_area.rs:442
 msgctxt "Error message"
 msgid "The file does not contain plain text"
 msgstr ""
 
-#: src/core/widgets/text_area/text_area.rs:449
+#: src/core/widgets/text_area/text_area.rs:451
 msgctxt "Error message"
 msgid "The file is empty."
 msgstr ""
 
-#: src/core/widgets/text_area/text_area.rs:455
+#: src/core/widgets/text_area/text_area.rs:457
 #, rust-format
 msgctxt "Error message"
 msgid "Unable to read file: {message}"
@@ -473,13 +473,13 @@ msgstr ""
 msgid "Conversion failed unexpectedly"
 msgstr ""
 
-#: src/formatters/formatter_view.rs:149
+#: src/formatters/formatter_view.rs:146
 #, rust-format
 msgctxt "file name"
 msgid "formatted.{ext}"
 msgstr ""
 
-#: src/formatters/formatter_view.rs:239
+#: src/formatters/formatter_view.rs:235
 msgid "Formatting failed unexpectedly"
 msgstr ""
 

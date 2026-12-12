@@ -114,23 +114,33 @@ mod imp {
         }
 
         // Other methods
-        fn parse_filter(&self) -> color_blinder::FilterKind {
+        fn parse_filter(&self) -> Option<FilterKind> {
             let index = self.filter_comborow.selected();
             match index {
-                0 => FilterKind::ACHROMATOMALY,
-                1 => FilterKind::ACHROMATOPSIA,
-                2 => FilterKind::DEUTERANOPIABVM97,
-                3 => FilterKind::PROTANOPIABVM97,
-                4 => FilterKind::TRITANOPIABVM97,
-                _ => unreachable!("Invalid filter index {index}"),
+                0 => Some(FilterKind::ACHROMATOMALY),
+                1 => Some(FilterKind::ACHROMATOPSIA),
+                2 => Some(FilterKind::DEUTERANOPIABVM97),
+                3 => Some(FilterKind::PROTANOPIABVM97),
+                4 => Some(FilterKind::TRITANOPIABVM97),
+                _ => None,
             }
         }
 
         fn do_filter_image(&self) {
-            let filter = self.parse_filter();
+            let Some(filter) = self.parse_filter() else {
+                return;
+            };
 
-            let Some(original_image_file) = self.original_imagearea.file().path() else {
-                self.show_error_toast("Unable to access the selected image file.");
+            let Some(original_image) = self
+                .original_imagearea
+                .property::<Option<gio::File>>("file")
+            else {
+                // Image loaded, nothing to filter
+                return;
+            };
+
+            let Some(original_image_file) = original_image.path() else {
+                self.show_error_toast("Unable to access the seelected image file.");
                 return;
             };
 

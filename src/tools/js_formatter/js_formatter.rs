@@ -12,7 +12,7 @@ use dprint_plugin_typescript::{format_text, FormatTextOptions};
 use gettextrs::{gettext, pgettext};
 use oxc_allocator::Allocator;
 use oxc_codegen::{Codegen, CodegenOptions};
-use oxc_minifier::{MangleOptions, Minifier, MinifierOptions};
+use oxc_minifier::{CompressOptions, MangleOptions, Minifier, MinifierOptions};
 use oxc_parser::Parser;
 use oxc_span::SourceType;
 
@@ -169,6 +169,7 @@ fn minify(text: &str, language: &str, mangle: bool) -> Result<String, String> {
 
     let minifier_options = MinifierOptions {
         mangle: mangle.then(MangleOptions::default),
+        compress: Some(CompressOptions::safest()),
         ..MinifierOptions::default()
     };
     let minifier_return = Minifier::new(minifier_options).minify(&allocator, &mut program);
