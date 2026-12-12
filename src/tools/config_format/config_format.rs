@@ -69,11 +69,6 @@ mod imp {
     #[gtk::template_callbacks]
     impl ConfigFormatWidget {
         #[template_callback]
-        fn is_format_enabled_closure(&self, active: u32, index: i32) -> bool {
-            active != index as u32
-        }
-
-        #[template_callback]
         fn on_signal_notify_active_input_format_toggle_group(&self) {
             if self.initialized.get() {
                 self.input_area.set_language(
@@ -186,6 +181,10 @@ mod imp {
 
             // Perform conversion
             match (input_format, output_format) {
+                (input, output) if input == output => {
+                    self.output_area.set_text(input_text);
+                    self.output_area.set_error(false);
+                }
                 (ConfigFormat::Json, ConfigFormat::Yaml) => match json_to_yaml(&input_text) {
                     Ok(yaml_string) => {
                         self.output_area.set_text(yaml_string);

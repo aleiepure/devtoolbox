@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: devtoolbox\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-10 21:18+0100\n"
+"POT-Creation-Date: 2026-12-12 11:15+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -414,12 +414,12 @@ msgstr ""
 msgid "Remove from Favorites"
 msgstr ""
 
-#: src/encoders/encoder.rs:45 src/tools/config_format/config_format.blp:94
+#: src/encoders/encoder.rs:45 src/tools/config_format/config_format.blp:88
 #: src/tools/hash/hash.blp:26
 msgid "Input"
 msgstr ""
 
-#: src/encoders/encoder.rs:50 src/tools/config_format/config_format.blp:114
+#: src/encoders/encoder.rs:50 src/tools/config_format/config_format.blp:108
 msgid "Output"
 msgstr ""
 
@@ -921,7 +921,7 @@ msgid "tritanopia"
 msgstr ""
 
 #: src/tools/color_spaces/color_spaces.blp:29
-#: src/tools/config_format/config_format.blp:57
+#: src/tools/config_format/config_format.blp:54
 #: src/tools/cron_parser/cron_parser.blp:44
 msgid "Output Format"
 msgstr ""
@@ -1047,34 +1047,34 @@ msgstr ""
 msgid "Select the format of the input."
 msgstr ""
 
-#: src/tools/config_format/config_format.blp:58
+#: src/tools/config_format/config_format.blp:55
 msgid "Select the format of the output."
 msgstr ""
 
-#: src/tools/config_format/config_format.rs:153
+#: src/tools/config_format/config_format.rs:148
 #, rust-format
 msgctxt "Error message"
 msgid "Invalid JSON: {error}"
 msgstr ""
 
-#: src/tools/config_format/config_format.rs:165
+#: src/tools/config_format/config_format.rs:160
 #, rust-format
 msgctxt "Error message"
 msgid "Invalid YAML: {error}"
 msgstr ""
 
-#: src/tools/config_format/config_format.rs:177
+#: src/tools/config_format/config_format.rs:172
 #, rust-format
 msgctxt "Error message"
 msgid "Invalid TOML: {error}"
 msgstr ""
 
-#: src/tools/config_format/config_format.rs:197
-#: src/tools/config_format/config_format.rs:210
-#: src/tools/config_format/config_format.rs:223
-#: src/tools/config_format/config_format.rs:236
-#: src/tools/config_format/config_format.rs:249
-#: src/tools/config_format/config_format.rs:262
+#: src/tools/config_format/config_format.rs:196
+#: src/tools/config_format/config_format.rs:209
+#: src/tools/config_format/config_format.rs:222
+#: src/tools/config_format/config_format.rs:235
+#: src/tools/config_format/config_format.rs:248
+#: src/tools/config_format/config_format.rs:261
 #, rust-format
 msgctxt "Error message"
 msgid "Conversion Error: {error}"

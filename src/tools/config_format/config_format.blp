@@ -37,17 +37,14 @@ template $ConfigFormatWidget: Adw.Bin {
 
                 Adw.Toggle {
                   label: "JSON";
-                  enabled: bind $is_format_enabled_closure(output_format_toggle_group.active, 0) as <bool>;
                 }
 
                 Adw.Toggle {
                   label: "YAML";
-                  enabled: bind $is_format_enabled_closure(output_format_toggle_group.active, 1) as <bool>;
                 }
 
                 Adw.Toggle {
                   label: "TOML";
-                  enabled: bind $is_format_enabled_closure(output_format_toggle_group.active, 2) as <bool>;
                 }
               }
             }
@@ -66,17 +63,14 @@ template $ConfigFormatWidget: Adw.Bin {
 
                 Adw.Toggle {
                   label: "JSON";
-                  enabled: bind $is_format_enabled_closure(input_format_toggle_group.active, 0) as <bool>;
                 }
 
                 Adw.Toggle {
                   label: "YAML";
-                  enabled: bind $is_format_enabled_closure(input_format_toggle_group.active, 1) as <bool>;
                 }
 
                 Adw.Toggle {
                   label: "TOML";
-                  enabled: bind $is_format_enabled_closure(input_format_toggle_group.active, 2) as <bool>;
                 }
               }
             }
