@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: devtoolbox\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-14 16:34+0100\n"
+"POT-Creation-Date: 2026-12-14 17:54+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -916,6 +916,36 @@ msgstr ""
 msgid "Image saved"
 msgstr ""
 
+#: src/tools/color_blindness/color_blindness.rs:158
+#, rust-format
+msgid "Unable to decode image: {path} ({err})"
+msgstr ""
+
+#: src/tools/color_blindness/color_blindness.rs:170
+msgid "Unable to build RGBA buffer for filtering"
+msgstr ""
+
+#: src/tools/color_blindness/color_blindness.rs:182
+msgid "Color filtering failed"
+msgstr ""
+
+#: src/tools/color_blindness/color_blindness.rs:187
+msgid "Color filter returned no output image"
+msgstr ""
+
+#: src/tools/color_blindness/color_blindness.rs:193
+msgid "Unable to create a temporary output file"
+msgstr ""
+
+#: src/tools/color_blindness/color_blindness.rs:198
+msgid "Unable to access the temporary output file"
+msgstr ""
+
+#: src/tools/color_blindness/color_blindness.rs:204
+#, rust-format
+msgid "Unable to save filtered image: {err}"
+msgstr ""
+
 #: src/tools/color_blindness/mod.rs:19
 msgctxt "Tool Title"
 msgid "Color Blindness Simulation"
@@ -1097,37 +1127,37 @@ msgstr ""
 msgid "Select the format of the output."
 msgstr ""
 
-#: src/tools/config_format/config_format.rs:109
-#: src/tools/config_format/config_format.rs:331
+#: src/tools/config_format/config_format.rs:110
+#: src/tools/config_format/config_format.rs:332
 #, rust-format
 msgctxt "file name"
 msgid "converted.{ext}"
 msgstr ""
 
-#: src/tools/config_format/config_format.rs:175
+#: src/tools/config_format/config_format.rs:176
 #, rust-format
 msgctxt "Error message"
 msgid "Invalid JSON: {error}"
 msgstr ""
 
-#: src/tools/config_format/config_format.rs:187
+#: src/tools/config_format/config_format.rs:188
 #, rust-format
 msgctxt "Error message"
 msgid "Invalid YAML: {error}"
 msgstr ""
 
-#: src/tools/config_format/config_format.rs:199
+#: src/tools/config_format/config_format.rs:200
 #, rust-format
 msgctxt "Error message"
 msgid "Invalid TOML: {error}"
 msgstr ""
 
-#: src/tools/config_format/config_format.rs:223
-#: src/tools/config_format/config_format.rs:236
-#: src/tools/config_format/config_format.rs:249
-#: src/tools/config_format/config_format.rs:262
-#: src/tools/config_format/config_format.rs:275
-#: src/tools/config_format/config_format.rs:288
+#: src/tools/config_format/config_format.rs:224
+#: src/tools/config_format/config_format.rs:237
+#: src/tools/config_format/config_format.rs:250
+#: src/tools/config_format/config_format.rs:263
+#: src/tools/config_format/config_format.rs:276
+#: src/tools/config_format/config_format.rs:289
 #, rust-format
 msgctxt "Error message"
 msgid "Conversion Error: {error}"
@@ -1221,35 +1251,35 @@ msgstr ""
 msgid "Large"
 msgstr ""
 
-#: src/tools/contrast_check/contrast_check.rs:149
+#: src/tools/contrast_check/contrast_check.rs:151
 msgid "AA large text passes contrast requirements"
 msgstr ""
 
-#: src/tools/contrast_check/contrast_check.rs:157
+#: src/tools/contrast_check/contrast_check.rs:160
 msgid "AA large text fails contrast requirements"
 msgstr ""
 
-#: src/tools/contrast_check/contrast_check.rs:167
+#: src/tools/contrast_check/contrast_check.rs:171
 msgid "AA small text passes contrast requirements"
 msgstr ""
 
-#: src/tools/contrast_check/contrast_check.rs:175
+#: src/tools/contrast_check/contrast_check.rs:180
 msgid "AA small text fails contrast requirements"
 msgstr ""
 
-#: src/tools/contrast_check/contrast_check.rs:185
+#: src/tools/contrast_check/contrast_check.rs:191
 msgid "AAA large text passes contrast requirements"
 msgstr ""
 
-#: src/tools/contrast_check/contrast_check.rs:193
+#: src/tools/contrast_check/contrast_check.rs:200
 msgid "AAA large text fails contrast requirements"
 msgstr ""
 
-#: src/tools/contrast_check/contrast_check.rs:203
+#: src/tools/contrast_check/contrast_check.rs:211
 msgid "AAA small text passes contrast requirements"
 msgstr ""
 
-#: src/tools/contrast_check/contrast_check.rs:211
+#: src/tools/contrast_check/contrast_check.rs:220
 msgid "AAA small text fails contrast requirements"
 msgstr ""
 

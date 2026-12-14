@@ -8,7 +8,7 @@
 use std::path::Path;
 
 use dprint_plugin_typescript::configuration::ConfigurationBuilder;
-use dprint_plugin_typescript::{format_text, FormatTextOptions};
+use dprint_plugin_typescript::{format_text, FormatMemory, FormatTextOptions};
 use gettextrs::{gettext, pgettext};
 use oxc_allocator::Allocator;
 use oxc_codegen::{Codegen, CodegenOptions};
@@ -35,7 +35,7 @@ impl Formatter for JsFormatter {
         vec![
             ToolOption::group(
                 "mode",
-                "horizontal-arrows-long-none",
+                "horizontal-arrows",
                 gettext("Mode"),
                 gettext("Format the code or reduce it to its smallest form"),
                 "format",
@@ -133,13 +133,15 @@ fn pretty_print(text: &str, language: &str, indent_width: u32) -> Result<String,
         .line_width(120)
         .build();
 
+    let memory = FormatMemory::new();
+
     let result = format_text(FormatTextOptions {
         path: Path::new(filename),
         extension: None,
         text: text.into(),
         config: &config,
         external_formatter: None,
-        arena_pool: None,
+        memory: &memory,
     });
 
     match result {

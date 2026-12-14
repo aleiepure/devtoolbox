@@ -34,7 +34,7 @@ impl Formatter for CssFormatter {
         vec![
             ToolOption::group(
                 "mode",
-                "horizontal-arrows-long-none",
+                "horizontal-arrows",
                 gettext("Mode"),
                 gettext("Format the code or reduce it to its smallest form"),
                 "format",

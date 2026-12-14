@@ -139,11 +139,15 @@ pub fn parse_css_color(input: &str) -> Option<Color> {
 }
 
 pub fn color_to_css_hsl(color: &Color) -> String {
-    CssColor::new(color.red, color.green, color.blue, color.alpha).to_css_hsl()
+    CssColor::new(color.red, color.green, color.blue, color.alpha)
+        .to_css_hsl()
+        .to_string()
 }
 
 pub fn color_to_css_hwb(color: &Color) -> String {
-    CssColor::new(color.red, color.green, color.blue, color.alpha).to_css_hwb()
+    CssColor::new(color.red, color.green, color.blue, color.alpha)
+        .to_css_hwb()
+        .to_string()
 }
 
 pub fn color_to_css_web_rgb_percentage(color: &Color) -> String {

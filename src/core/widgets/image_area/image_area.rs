@@ -391,7 +391,7 @@ mod imp {
 
             let result = glycin::Loader::new(file.clone()).load().await;
             match result {
-                Ok(image) => {
+                Ok(mut image) => {
                     let texture = image.next_frame().await;
                     match texture {
                         Ok(frame) => {

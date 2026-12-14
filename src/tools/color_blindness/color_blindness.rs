@@ -144,58 +144,84 @@ mod imp {
                 return;
             };
 
-            let original_image_rgba = match image::open(&original_image_file) {
-                Ok(img) => img.to_rgba8(),
-                Err(err) => {
-                    self.show_error_toast(format!(
-                        "Unable to decode image: {} ({err})",
-                        original_image_file.display()
-                    ));
+            let obj = self.obj().downgrade();
+            glib::spawn_future_local(async move {
+                let Some(obj) = obj.upgrade() else {
+                    return;
+                };
+                let this = obj.imp();
+
+                let original_image_rgba = match Self::load_image_rgba(&original_image).await {
+                    Ok(img) => img,
+                    Err(err) => {
+                        this.show_error_toast(
+                            gettext("Unable to decode image: {path} ({err})")
+                                .replace("{path}", original_image_file.to_str().unwrap_or(""))
+                                .replace("{err}", &err),
+                        );
+                        return;
+                    }
+                };
+
+                let (w, h) = original_image_rgba.dimensions();
+                let Some(original_image_buf) =
+                    RgbaBuf::from_raw(w, h, original_image_rgba.into_raw())
+                else {
+                    this.show_error_toast(gettext("Unable to build RGBA buffer for filtering"));
+                    return;
+                };
+
+                let context = Config {
+                    combine_output: false,
+                    processing: ProcessingStyle::Inline,
+                    render_label: false,
+                }
+                .into_context();
+
+                let Ok(result) = context.process(original_image_buf, filter) else {
+                    this.show_error_toast(gettext("Color filtering failed"));
+                    return;
+                };
+
+                let Some((_label, out)) = result.into_iter().next() else {
+                    this.show_error_toast(gettext("Color filter returned no output image"));
+                    return;
+                };
+
+                let Ok((temp_file, _stream)) = gio::File::new_tmp(Some(&"devtoolbox_XXXXXX.png"))
+                else {
+                    this.show_error_toast(gettext("Unable to create a temporary output file"));
+                    return;
+                };
+
+                let Some(temp_path) = temp_file.path() else {
+                    this.show_error_toast(gettext("Unable to access the temporary output file"));
+                    return;
+                };
+
+                if let Err(err) = out.save(&temp_path) {
+                    this.show_error_toast(
+                        gettext("Unable to save filtered image: {err}")
+                            .replace("{err}", &err.to_string()),
+                    );
                     return;
                 }
-            };
 
-            let (w, h) = original_image_rgba.dimensions();
-            let Some(original_image_buf) = RgbaBuf::from_raw(w, h, original_image_rgba.into_raw())
-            else {
-                self.show_error_toast("Unable to build RGBA buffer for filtering.");
-                return;
-            };
+                this.filtered_imagearea.set_file(Some(temp_file));
+            });
+        }
 
-            let context = Config {
-                combine_output: false,
-                processing: ProcessingStyle::Inline,
-                render_label: false,
-            }
-            .into_context();
+        async fn load_image_rgba(file: &gio::File) -> Result<image::RgbaImage, String> {
+            let mut image = glycin::Loader::new(file.clone())
+                .load()
+                .await
+                .map_err(|err| err.to_string())?;
+            let frame = image.next_frame().await.map_err(|err| err.to_string())?;
 
-            let Ok(result) = context.process(original_image_buf, filter) else {
-                self.show_error_toast("Color filtering failed.");
-                return;
-            };
-
-            let Some((_label, out)) = result.into_iter().next() else {
-                self.show_error_toast("Color filter returned no output image.");
-                return;
-            };
-
-            let Ok((temp_file, _stream)) = gio::File::new_tmp(Some(&"devtoolbox_XXXXXX.png"))
-            else {
-                self.show_error_toast("Unable to create a temporary output file.");
-                return;
-            };
-
-            let Some(temp_path) = temp_file.path() else {
-                self.show_error_toast("Temporary output path is not a local filesystem path.");
-                return;
-            };
-
-            if let Err(err) = out.save(&temp_path) {
-                self.show_error_toast(format!("Unable to save filtered image: {err}"));
-                return;
-            }
-
-            self.filtered_imagearea.set_file(Some(temp_file));
+            let png = frame.texture().save_to_png_bytes();
+            image::load_from_memory(&png)
+                .map(|image| image.to_rgba8())
+                .map_err(|err| err.to_string())
         }
     }
 
