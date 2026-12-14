@@ -16,6 +16,13 @@ subdir('data')
 subdir('src')
 subdir('po')
 
+lint_blueprints = find_program('utils/lint-blueprint.sh')
+test('blueprint-lint',
+  lint_blueprints,
+  workdir: meson.project_source_root(),
+  suite: 'lint',
+)
+
 install_data('build-aux/devtoolbox-run-script', 
   install_dir: join_paths(get_option('prefix'), meson.project_name())
 )

@@ -1,31 +1,67 @@
+---
+name: CI
+
 on:
   push:
     branches: ["v2.0-rs"]
   pull_request:
 
-name: CI
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   rustfmt:
     name: Rustfmt
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v2
-      - uses: actions-rs/toolchain@v1
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
         with:
-          profile: minimal
-          toolchain: stable
-          override: true
           components: rustfmt
-      - name: Create blank versions of configured file
-        run: echo -e "" >> src/config.rs
-      - name: Run cargo fmt
+      - name: Generate src/config.rs
+        run: ./utils/gen-config-ci.sh
+      - name: Check formatting
         run: cargo fmt --all -- --check
+
+  clippy:
+    name: Clippy
+    runs-on: ubuntu-24.04
+    container: fedora:45
+    steps:
+      - name: Install dependencies
+        run: >-
+          dnf install -y --setopt=install_weak_deps=False
+          git tar gcc pkgconf-pkg-config gtk4-devel
+          libadwaita-devel gtksourceview5-devel gettext-devel
+          cargo clippy
+      - uses: actions/checkout@v7
+      - name: Generate src/config.rs
+        run: ./utils/gen-config-ci.sh
+      - name: Run Clippy
+        run: cargo clippy --all-targets
+
+  blueprint-lint:
+    name: Blueprint Lint
+    runs-on: ubuntu-24.04
+    container: fedora:45
+    steps:
+      - name: Install build dependencies
+        run: >-
+          dnf install -y --setopt=install_weak_deps=False
+          git tar blueprint-compiler gtk4-devel
+          libadwaita-devel gtksourceview5-devel
+      - uses: actions/checkout@v7
+      - name: Lint blueprint files
+        run: ./utils/lint-blueprint.sh
 
   flatpak:
     name: Flatpak
     container:
-      image: ghcr.io/flathub-infra/flatpak-github-actions:gnome-49
+      image: ghcr.io/flathub-infra/flatpak-github-actions:gnome-51
       options: --privileged
     strategy:
       matrix:
@@ -36,11 +72,10 @@ jobs:
             runner: ubuntu-24.04-arm
     runs-on: ${{ matrix.variant.runner }}
     steps:
-    - uses: actions/checkout@v2
+    - uses: actions/checkout@v7
     - uses: flatpak/flatpak-github-actions/flatpak-builder@v6
       with:
         bundle: devtoolbox.flatpak
         manifest-path: me.iepure.devtoolbox.yaml
-        cache-key: flatpak-builder-${{ github.sha }}
         arch: ${{ matrix.variant.arch }}
         verbose: true

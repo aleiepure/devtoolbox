@@ -15,10 +15,13 @@ template $SpecifierRow: Adw.ActionRow {
 
     [prefix]
     Button button {
+        accessibility {
+            labelled-by: label;
+        }
         valign: center;
         clicked => $on_signal_clicked_button() swapped;
 
-        Label {
+        Label label {
             label: bind template.specifier;
 
             styles [
