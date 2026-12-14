@@ -42,7 +42,7 @@ jobs:
       - name: Generate src/config.rs
         run: ./utils/gen-config-ci.sh
       - name: Run Clippy
-        run: cargo clippy --all-targets
+        run: cargo clippy --all-targets -- -D warnings
 
   blueprint-lint:
     name: Blueprint Lint
@@ -52,9 +52,16 @@ jobs:
       - name: Install build dependencies
         run: >-
           dnf install -y --setopt=install_weak_deps=False
-          git tar blueprint-compiler gtk4-devel
-          libadwaita-devel gtksourceview5-devel
+          git meson ninja-build python3 python3-gobject
+          gtk4-devel libadwaita-devel gtksourceview5-devel
+          gobject-introspection-devel
       - uses: actions/checkout@v7
+      - name: Build blueprint-compiler from git
+        run: |
+          git clone --depth 1 https://gitlab.gnome.org/GNOME/blueprint-compiler.git /tmp/blueprint-compiler
+          meson setup /tmp/blueprint-compiler/_build /tmp/blueprint-compiler -Dprefix=/usr
+          meson compile -C /tmp/blueprint-compiler/_build
+          meson install -C /tmp/blueprint-compiler/_build
       - name: Lint blueprint files
         run: ./utils/lint-blueprint.sh
 
