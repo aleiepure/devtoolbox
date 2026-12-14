@@ -110,7 +110,7 @@ pub fn search_tools(terms: &[&str]) -> Vec<&'static ToolMetadata> {
                     || tool
                         .sidebar_title
                         .as_ref()
-                        .map_or(false, |title| title.to_lowercase().contains(term))
+                        .is_some_and(|title| title.to_lowercase().contains(term))
                     || tool
                         .keywords
                         .iter()

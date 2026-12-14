@@ -1,7 +1,7 @@
 /*
- * color_convertion.rs
+ * color_conversion.rs
  *
- * Copyright (C) 2025 Alessandro Iepure
+ * Copyright (C) 2025-2026 Alessandro Iepure
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
@@ -69,31 +69,18 @@ pub fn hsl_to_rgb(hue: f32, saturation: f32, lightness: f32, alpha: f32) -> Colo
     Color::from_rgb_srgb(&srgb, alpha)
 }
 
-// Noramalization functions
+// Normalization functions
 pub fn normalized_to_uint8(value: f32) -> u8 {
     (value.clamp(0.0, 1.0) * 255.0).round() as u8
-}
-
-pub fn uint8_to_normalized(value: u8) -> f32 {
-    (value as f32) / 255.0
 }
 
 pub fn normalized_to_percentage(value: f32) -> f32 {
     value.clamp(0.0, 1.0) * 100.0
 }
 
-pub fn percentage_to_normalized(value: f32) -> f32 {
-    (value / 100.0).clamp(0.0, 1.0)
-}
-
 pub fn normalized_to_uintn(value: f32, bits: u32) -> u32 {
     let max = (1u32 << bits) - 1;
     ((value.clamp(0.0, 1.0) * (max as f32)).round()) as u32
-}
-
-pub fn uintn_to_normalized(value: u32, bits: u32) -> f32 {
-    let max = ((1u32 << bits) - 1) as f32;
-    ((value as f32) / max).clamp(0.0, 1.0)
 }
 
 // Angle conversions
@@ -102,7 +89,8 @@ pub fn normalized_to_deg(value: f32) -> f32 {
 }
 
 pub fn deg_to_normalized(value: f32) -> f32 {
-    (value % 360.0).clamp(0.0, 1.0)
+    // (value % 360.0).clamp(0.0, 1.0)
+    value.rem_euclid(360.0) / 360.0
 }
 
 pub fn normalized_to_rad(value: f32) -> f32 {
@@ -110,7 +98,8 @@ pub fn normalized_to_rad(value: f32) -> f32 {
 }
 
 pub fn rad_to_normalized(value: f32) -> f32 {
-    (value % std::f32::consts::TAU).clamp(0.0, 1.0)
+    // (value % std::f32::consts::TAU).clamp(0.0, 1.0)
+    value.abs().rem_euclid(std::f32::consts::TAU) / std::f32::consts::TAU
 }
 
 pub fn normalized_to_grad(value: f32) -> f32 {
@@ -118,52 +107,8 @@ pub fn normalized_to_grad(value: f32) -> f32 {
 }
 
 pub fn grad_to_normalized(value: f32) -> f32 {
-    (value % 400.0).clamp(0.0, 1.0)
-}
-
-pub fn deg_to_rad(deg: f32) -> f32 {
-    deg.to_radians()
-}
-
-pub fn rad_to_deg(rad: f32) -> f32 {
-    rad.to_degrees()
-}
-
-pub fn deg_to_grad(deg: f32) -> f32 {
-    deg * 400.0 / 360.0
-}
-
-pub fn grad_to_deg(grad: f32) -> f32 {
-    grad * 360.0 / 400.0
-}
-
-// Parse hex
-pub fn parse_hex(hex: &str) -> Option<Color> {
-    let hex = hex.trim_start_matches('#');
-
-    let (rgb, alpha) = match hex.len() {
-        6 => {
-            let r = u8::from_str_radix(&hex[0..2], 16).ok()?;
-            let g = u8::from_str_radix(&hex[2..4], 16).ok()?;
-            let b = u8::from_str_radix(&hex[4..6], 16).ok()?;
-            ((r, g, b), 255)
-        }
-        8 => {
-            let r = u8::from_str_radix(&hex[0..2], 16).ok()?;
-            let g = u8::from_str_radix(&hex[2..4], 16).ok()?;
-            let b = u8::from_str_radix(&hex[4..6], 16).ok()?;
-            let a = u8::from_str_radix(&hex[6..8], 16).ok()?;
-            ((r, g, b), a)
-        }
-        _ => return None,
-    };
-
-    Some(Color::new(
-        uint8_to_normalized(rgb.0),
-        uint8_to_normalized(rgb.1),
-        uint8_to_normalized(rgb.2),
-        uint8_to_normalized(alpha),
-    ))
+    // (value % 400.0).clamp(0.0, 1.0)
+    value.rem_euclid(400.0) / 400.0
 }
 
 pub fn color_to_hex(color: Color) -> String {
@@ -191,10 +136,6 @@ pub fn format_decimal(value: f32, precision: usize) -> String {
 pub fn parse_css_color(input: &str) -> Option<Color> {
     let parsed = CssColor::from_html(input).ok()?;
     Some(Color::new(parsed.r, parsed.g, parsed.b, parsed.a))
-}
-
-pub fn color_to_css_rgb(color: &Color) -> String {
-    CssColor::new(color.red, color.green, color.blue, color.alpha).to_css_rgb()
 }
 
 pub fn color_to_css_hsl(color: &Color) -> String {

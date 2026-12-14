@@ -102,9 +102,15 @@ mod imp {
             let length = self.length_spinrow.value() as usize;
 
             let uuids = match version {
-                UUIDVersion::V1 => (0..length)
-                    .map(|_| Uuid::now_v1(&get_mac_address().unwrap().unwrap().bytes()).to_string())
-                    .collect::<Vec<String>>(),
+                UUIDVersion::V1 => {
+                    let mac = get_mac_address().ok().flatten();
+                    (0..length)
+                        .map(|_| match &mac {
+                            Some(mac) => Uuid::now_v1(&mac.bytes()).to_string(),
+                            None => Uuid::new_v4().to_string(), // Fallback to v4 if MAC address is not available
+                        })
+                        .collect::<Vec<String>>()
+                }
                 UUIDVersion::V3 => (0..length)
                     .map(|_| {
                         Uuid::new_v3(&Uuid::NAMESPACE_DNS, self.random_string().as_bytes())

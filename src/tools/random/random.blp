@@ -55,6 +55,7 @@ template $RandomWidget: Adw.Bin {
                 ]
 
                 CheckButton string_uppercase_checkbutton {
+                  // @ignore avoid_all_caps
                   label: _("A-Z");
                   active: true;
 
@@ -77,6 +78,7 @@ template $RandomWidget: Adw.Bin {
                 }
 
                 CheckButton string_numbers_checkbutton {
+                  // @ignore use_unicode
                   label: _("0-9");
                   active: true;
 
@@ -154,6 +156,7 @@ template $RandomWidget: Adw.Bin {
             }
           }
 
+          // @ignore missing_user_facing_text
           Adw.PreferencesGroup {
             $ActionableEntryRow string_result_entryrow {
               title: _("Generated String");
@@ -225,6 +228,7 @@ template $RandomWidget: Adw.Bin {
             }
           }
 
+          // @ignore missing_user_facing_text
           Adw.PreferencesGroup {
             $ActionableEntryRow number_result_entryrow {
               title: _("Generated Number");
@@ -273,6 +277,7 @@ template $RandomWidget: Adw.Bin {
 
                 Adw.EntryRow passphrase_separator_entryrow {
                   title: _("Separator");
+                  // @ignore translate_display_string
                   text: "-";
                   changed => $on_signal_changed_passphrase_separator_entryrow() swapped;
                 }
@@ -300,6 +305,7 @@ template $RandomWidget: Adw.Bin {
             }
           }
 
+          // @ignore missing_user_facing_text
           Adw.PreferencesGroup {
             $ActionableEntryRow passphrase_result_entryrow {
               title: _("Generated Passphrase");

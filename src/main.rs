@@ -1,6 +1,6 @@
 /* main.rs
  *
- * Copyright (C) 2025 Alessandro Iepure
+ * Copyright (C) 2025-2026 Alessandro Iepure
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
@@ -55,6 +55,11 @@ fn main() -> glib::ExitCode {
 
 /// Run the search provider in headless mode
 fn run_search_provider() -> glib::ExitCode {
+    bindtextdomain(GETTEXT_PACKAGE, LOCALEDIR).expect("Unable to bind the text domain");
+    bind_textdomain_codeset(GETTEXT_PACKAGE, "UTF-8")
+        .expect("Unable to set the text domain encoding");
+    textdomain(GETTEXT_PACKAGE).expect("Unable to switch to the text domain");
+
     let resources = gio::Resource::load(PKGDATADIR.to_owned() + "/devtoolbox.gresource")
         .expect("Could not load resources");
     gio::resources_register(&resources);

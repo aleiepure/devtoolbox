@@ -1,17 +1,17 @@
 /*
  * config_format.rs
  *
- * Copyright (C) 2025 Alessandro Iepure
+ * Copyright (C) 2025-2026 Alessandro Iepure
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
 use adw::subclass::prelude::*;
 use gtk::prelude::*;
-use gtk::{gdk, gio, glib, glib::Properties, CompositeTemplate};
+use gtk::{gdk, glib, glib::Properties, CompositeTemplate};
 
 use std::cell::{Cell, RefCell};
 
-use gettextrs::{gettext, pgettext};
+use gettextrs::pgettext;
 
 use crate::core::widgets::text_area::TextArea;
 use crate::tools::config_format::conversion::{
@@ -91,7 +91,7 @@ mod imp {
             if self.initialized.get() {
                 self.input_area.set_language(
                     ConfigFormat::try_from(self.input_format_toggle_group.active())
-                        .unwrap()
+                        .unwrap_or(ConfigFormat::Json)
                         .to_str(),
                 );
                 self.do_conversion();
@@ -102,7 +102,8 @@ mod imp {
         fn on_signal_notify_active_output_format_toggle_group(&self) {
             if self.initialized.get() {
                 let output_format =
-                    ConfigFormat::try_from(self.output_format_toggle_group.active()).unwrap();
+                    ConfigFormat::try_from(self.output_format_toggle_group.active())
+                        .unwrap_or(ConfigFormat::Yaml);
                 self.output_area.set_language(output_format.to_str());
                 self.set_output_filters(output_format);
                 self.output_area.set_default_save_filename(

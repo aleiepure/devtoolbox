@@ -50,6 +50,7 @@ template $CronParserWidget: Adw.Bin {
               [prefix]
               Image {
                 icon-name: "uppercase-symbolic";
+                accessible-role: presentation;
               }
 
               [suffix]
@@ -70,7 +71,7 @@ template $CronParserWidget: Adw.Bin {
           // MARK: - Tool Main Content
           Box {
             orientation: vertical;
-
+            // @ignore missing_user_facing_text
             Adw.PreferencesGroup {
               $ActionableEntryRow expression_entryrow {
                 title: _("CRON Expression");
@@ -438,26 +439,21 @@ Popover syntax_popover {
             min-content-height: 400;
             max-content-height: 400;
 
-            child: Box {
-              orientation: vertical;
-              spacing: 12;
+            child: Adw.PreferencesGroup {
+              title: _("Date and Time Specifiers");
 
-              Adw.PreferencesGroup {
-                title: _("Date and Time Specifiers");
+              $SpecifierRow {
+                specifier: "%c";
+                specifier-description: _("Locale's date and time");
+                specifier-example: _("Sun Jul  8 00:34:26 2001");
+                copied => $on_signal_copied_specifier() swapped;
+              }
 
-                $SpecifierRow {
-                  specifier: "%c";
-                  specifier-description: _("Locale's date and time");
-                  specifier-example: _("Sun Jul  8 00:34:26 2001");
-                  copied => $on_signal_copied_specifier() swapped;
-                }
-
-                $SpecifierRow {
-                  specifier: "%+";
-                  specifier-description: _("ISO 8601 / RFC 3339 date and time format");
-                  specifier-example: _("2001-07-08T00:34:26+09:30");
-                  copied => $on_signal_copied_specifier() swapped;
-                }
+              $SpecifierRow {
+                specifier: "%+";
+                specifier-description: _("ISO 8601 / RFC 3339 date and time format");
+                specifier-example: _("2001-07-08T00:34:26+09:30");
+                copied => $on_signal_copied_specifier() swapped;
               }
             };
           };

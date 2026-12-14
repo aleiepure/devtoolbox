@@ -1,7 +1,7 @@
 /*
  * timestamp.blp
  *
- * Copyright (C) 2025 Alessandro Iepure
+ * Copyright (C) 2025-2026 Alessandro Iepure
  * SPDX-License-Identifier: GPL-3.0-or-later
 */
 using Gtk 4.0;
@@ -77,7 +77,7 @@ template $TimestampWidget: Adw.Bin {
 
               adjustment: Adjustment {
                 lower: 0;
-                upper: 9223372036854775807; // Max 64-bit signed int
+                upper: 9007199254740991; // 2^53 - 1
                 step-increment: 1;
                 page-increment: 60;
               };
@@ -88,23 +88,20 @@ template $TimestampWidget: Adw.Bin {
 
           // MARK: - Date & Time
           Adw.PreferencesGroup {
+            // Escaping is necessary because the string is parsed with Pango
+            // markup and I don't know how to disable it.
             title: _("Date &amp; Time");
 
             [header-suffix]
-            Box {
-              orientation: horizontal;
-              spacing: 6;
+            Button date_now_button {
+              label: _("Now");
+              tooltip-text: _("Set current date and time");
+              valign: center;
+              clicked => $on_signal_clicked_date_now_button() swapped;
 
-              Button date_now_button {
-                label: _("Now");
-                tooltip-text: _("Set current date and time");
-                valign: center;
-                clicked => $on_signal_clicked_date_now_button() swapped;
-
-                styles [
-                  "accent",
-                ]
-              }
+              styles [
+                "accent",
+              ]
             }
 
             Adw.ActionRow {

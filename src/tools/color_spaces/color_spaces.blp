@@ -139,6 +139,7 @@ template $ColorSpacesWidget: Adw.Bin {
             }
 
             Adw.ActionRow {
+              // @ignore translate_display_string @ignore avoid_all_caps
               title: "RGB";
               visible: bind $is_web_format_not_selected_closure(output_format_comborow.selected) as <bool>;
               styles ["property"]
@@ -178,6 +179,7 @@ template $ColorSpacesWidget: Adw.Bin {
             }
 
             Adw.ActionRow {
+              // @ignore translate_display_string @ignore avoid_all_caps
               title: "HSV";
               visible: bind $is_web_format_not_selected_closure(output_format_comborow.selected) as <bool>;
               styles ["property"]
@@ -217,6 +219,7 @@ template $ColorSpacesWidget: Adw.Bin {
             }
 
             Adw.ActionRow {
+              // @ignore translate_display_string @ignore avoid_all_caps
               title: "HSL";
               visible: bind $is_web_format_not_selected_closure(output_format_comborow.selected) as <bool>;
               styles ["property"]

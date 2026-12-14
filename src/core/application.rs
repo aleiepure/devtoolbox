@@ -145,28 +145,22 @@ impl DevtoolboxApplication {
         let show_tool_action = gio::ActionEntry::builder("show-tool")
             .parameter_type(Some(&str::static_variant_type()))
             .activate(move |app: &Self, _, parameter| {
-                if let Some(tool_id) = parameter {
-                    if let Some(window) = app.active_window() {
-                        window
-                            .downcast_ref::<DevtoolboxWindow>()
-                            .unwrap()
-                            .show_tool(&tool_id.get::<String>().unwrap_or_default());
-                    }
-                }
+                let Some(tool_id) = parameter else { return };
+                let Some(window) = app.active_window().and_downcast::<DevtoolboxWindow>() else {
+                    return;
+                };
+                window.show_tool(&tool_id.get::<String>().unwrap_or_default());
             })
             .build();
 
         let search_action = gio::ActionEntry::builder("search")
             .parameter_type(Some(&str::static_variant_type()))
             .activate(move |app: &Self, _, parameter| {
-                if let Some(query) = parameter {
-                    if let Some(window) = app.active_window() {
-                        window
-                            .downcast_ref::<DevtoolboxWindow>()
-                            .unwrap()
-                            .search_tools(&query.get::<String>().unwrap_or_default());
-                    }
-                }
+                let Some(query) = parameter else { return };
+                let Some(window) = app.active_window().and_downcast::<DevtoolboxWindow>() else {
+                    return;
+                };
+                window.search_tools(&query.get::<String>().unwrap_or_default());
             })
             .build();
 
@@ -174,7 +168,6 @@ impl DevtoolboxApplication {
     }
 
     fn show_about(&self) {
-        let window = self.active_window().unwrap();
         let about_dialog =
             gtk::Builder::from_resource("/me/iepure/devtoolbox/core/ui/about-dialog.ui")
                 .object::<adw::AboutDialog>("about_dialog")
@@ -183,6 +176,6 @@ impl DevtoolboxApplication {
         about_dialog.set_application_name(APP_NAME);
         about_dialog.set_application_icon("me.iepure.devtoolbox");
         about_dialog.set_version(VERSION);
-        about_dialog.present(Some(&window));
+        about_dialog.present(self.active_window().as_ref());
     }
 }

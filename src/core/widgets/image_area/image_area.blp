@@ -107,6 +107,7 @@ template $ImageArea: Adw.Bin {
                     // Open
                     Button open_button {
                         valign: center;
+                        tooltip-text: _("Open an image file");
                         visible: bind template.open_button_visible;
                         sensitive: bind template.working inverted;
 
@@ -125,6 +126,7 @@ template $ImageArea: Adw.Bin {
                     // Save
                     Button save_button {
                         valign: center;
+                        tooltip-text: _("Save the image to a file");
                         visible: bind template.save_button_visible;
                         sensitive: bind template.working inverted;
 
@@ -212,6 +214,10 @@ template $ImageArea: Adw.Bin {
                             can-shrink: true;
                             keep-aspect-ratio: true;
                             content-fit: scale_down;
+
+                            accessibility {
+                                label: _("Image Preview");
+                            }
 
                             styles ["rounded-corner"]
                         }

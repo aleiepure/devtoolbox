@@ -1,7 +1,7 @@
 /*
  * regex.blp
  *
- * Copyright (C) 2025 Alessandro Iepure
+ * Copyright (C) 2025-2026 Alessandro Iepure
  * SPDX-License-Identifier: GPL-3.0-or-later
 */
 using Gtk 4.0;
@@ -46,7 +46,7 @@ template $RegexWidget : Adw.Bin {
             allow-drag-and-drop: true;
             editable: true;
             wrap-mode: "word-char";
-            filter_text_files: true;
+            filter-text-files: true;
             dragging: bind template.dragging;
             working: bind template.working;
 

@@ -1,16 +1,19 @@
 /*
  * contrast_check.rs
  *
- * Copyright (C) 2025 Alessandro Iepure
+ * Copyright (C) 2025-2026 Alessandro Iepure
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
 use adw::subclass::prelude::*;
+use gettextrs::gettext;
 use gtk::{
     gdk, glib,
-    prelude::{StyleContextExt, WidgetExt},
+    prelude::{AccessibleExtManual, WidgetExt},
     CompositeTemplate, STYLE_PROVIDER_PRIORITY_APPLICATION,
 };
+
+use std::cell::RefCell;
 
 mod imp {
     use super::*;
@@ -21,36 +24,30 @@ mod imp {
         // Template widgets
         #[template_child]
         toast_overlay: TemplateChild<adw::ToastOverlay>,
-
         #[template_child]
         swap_button: TemplateChild<gtk::Button>,
-
         #[template_child]
         fg_color_button: TemplateChild<gtk::ColorDialogButton>,
-
         #[template_child]
         bg_color_button: TemplateChild<gtk::ColorDialogButton>,
-
         #[template_child]
         example_box: TemplateChild<gtk::Box>,
-
         #[template_child]
         example_title: TemplateChild<gtk::Label>,
-
         #[template_child]
         example_text: TemplateChild<gtk::Label>,
-
         #[template_child]
         aa_small_image: TemplateChild<gtk::Image>,
-
         #[template_child]
         aa_large_image: TemplateChild<gtk::Image>,
-
         #[template_child]
         aaa_small_image: TemplateChild<gtk::Image>,
-
         #[template_child]
         aaa_large_image: TemplateChild<gtk::Image>,
+
+        // Other fields
+        fg_css_provider: RefCell<Option<gtk::CssProvider>>,
+        bg_css_provider: RefCell<Option<gtk::CssProvider>>,
     }
 
     #[glib::object_subclass]
@@ -98,26 +95,35 @@ mod imp {
             let fg_color = self.fg_color_button.rgba();
             let bg_color = self.bg_color_button.rgba();
 
-            let fg_css_str = format!("* {{ color: {fg_color}; }}");
-            let bg_css_str = format!("* {{ background-color: {bg_color};}} ");
+            let display = self.obj().display();
 
-            let fg_css_provider = gtk::CssProvider::new();
-            let bg_css_provider = gtk::CssProvider::new();
+            // Delete old providers
+            if let Some(provider) = self.fg_css_provider.borrow_mut().take() {
+                gtk::style_context_remove_provider_for_display(&display, &provider);
+            }
+            if let Some(provider) = self.bg_css_provider.borrow_mut().take() {
+                gtk::style_context_remove_provider_for_display(&display, &provider);
+            }
 
-            fg_css_provider.load_from_string(&fg_css_str);
-            bg_css_provider.load_from_string(&bg_css_str);
+            let fg_provider = gtk::CssProvider::new();
+            fg_provider.load_from_string(&format!(".contrast-fg {{ color: {fg_color}; }}"));
+            gtk::style_context_add_provider_for_display(
+                &display,
+                &fg_provider,
+                STYLE_PROVIDER_PRIORITY_APPLICATION,
+            );
 
-            // Deprecation warning is relative to GTK 5, where style contexts will
-            // get removed.
-            self.example_title
-                .style_context()
-                .add_provider(&fg_css_provider, STYLE_PROVIDER_PRIORITY_APPLICATION);
-            self.example_text
-                .style_context()
-                .add_provider(&fg_css_provider, STYLE_PROVIDER_PRIORITY_APPLICATION);
-            self.example_box
-                .style_context()
-                .add_provider(&bg_css_provider, STYLE_PROVIDER_PRIORITY_APPLICATION);
+            let bg_provider = gtk::CssProvider::new();
+            bg_provider
+                .load_from_string(&format!(".contrast-bg {{ background-color: {bg_color}; }}"));
+            gtk::style_context_add_provider_for_display(
+                &display,
+                &bg_provider,
+                STYLE_PROVIDER_PRIORITY_APPLICATION,
+            );
+
+            *self.fg_css_provider.borrow_mut() = Some(fg_provider);
+            *self.bg_css_provider.borrow_mut() = Some(bg_provider);
         }
 
         fn check_wcag(&self) {
@@ -140,11 +146,19 @@ mod imp {
                     .set_icon_name(Some("check-round-outline2"));
                 self.aa_large_image.remove_css_class("error");
                 self.aa_large_image.add_css_class("success");
+                self.aa_large_image
+                    .update_property(&[gtk::accessible::Property::Label(
+                        &gettext("AA large text passes contrast requirements").to_string(),
+                    )]);
             } else {
                 self.aa_large_image
                     .set_icon_name(Some("minus-circle-outline"));
                 self.aa_large_image.remove_css_class("success");
                 self.aa_large_image.add_css_class("error");
+                self.aa_large_image
+                    .update_property(&[gtk::accessible::Property::Label(
+                        &gettext("AA large text fails contrast requirements").to_string(),
+                    )]);
             }
 
             if aa_small {
@@ -152,11 +166,19 @@ mod imp {
                     .set_icon_name(Some("check-round-outline2"));
                 self.aa_small_image.remove_css_class("error");
                 self.aa_small_image.add_css_class("success");
+                self.aa_small_image
+                    .update_property(&[gtk::accessible::Property::Label(
+                        &gettext("AA small text passes contrast requirements").to_string(),
+                    )]);
             } else {
                 self.aa_small_image
                     .set_icon_name(Some("minus-circle-outline"));
                 self.aa_small_image.remove_css_class("success");
                 self.aa_small_image.add_css_class("error");
+                self.aa_small_image
+                    .update_property(&[gtk::accessible::Property::Label(
+                        &gettext("AA small text fails contrast requirements").to_string(),
+                    )]);
             }
 
             if aaa_large {
@@ -164,11 +186,19 @@ mod imp {
                     .set_icon_name(Some("check-round-outline2"));
                 self.aaa_large_image.remove_css_class("error");
                 self.aaa_large_image.add_css_class("success");
+                self.aaa_large_image
+                    .update_property(&[gtk::accessible::Property::Label(
+                        &gettext("AAA large text passes contrast requirements").to_string(),
+                    )]);
             } else {
                 self.aaa_large_image
                     .set_icon_name(Some("minus-circle-outline"));
                 self.aaa_large_image.remove_css_class("success");
                 self.aaa_large_image.add_css_class("error");
+                self.aaa_large_image
+                    .update_property(&[gtk::accessible::Property::Label(
+                        &gettext("AAA large text fails contrast requirements").to_string(),
+                    )]);
             }
 
             if aaa_small {
@@ -176,11 +206,19 @@ mod imp {
                     .set_icon_name(Some("check-round-outline2"));
                 self.aaa_small_image.remove_css_class("error");
                 self.aaa_small_image.add_css_class("success");
+                self.aaa_small_image
+                    .update_property(&[gtk::accessible::Property::Label(
+                        &gettext("AAA small text passes contrast requirements").to_string(),
+                    )]);
             } else {
                 self.aaa_small_image
                     .set_icon_name(Some("minus-circle-outline"));
                 self.aaa_small_image.remove_css_class("success");
                 self.aaa_small_image.add_css_class("error");
+                self.aaa_small_image
+                    .update_property(&[gtk::accessible::Property::Label(
+                        &gettext("AAA small text fails contrast requirements").to_string(),
+                    )]);
             }
         }
 
@@ -207,6 +245,16 @@ mod imp {
 
             self.set_example_box();
             self.check_wcag();
+        }
+
+        fn dispose(&self) {
+            let display = self.obj().display();
+            if let Some(provider) = self.fg_css_provider.borrow_mut().take() {
+                gtk::style_context_remove_provider_for_display(&display, &provider);
+            }
+            if let Some(provider) = self.bg_css_provider.borrow_mut().take() {
+                gtk::style_context_remove_provider_for_display(&display, &provider);
+            }
         }
     }
 

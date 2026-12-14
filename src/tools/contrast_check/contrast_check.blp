@@ -1,7 +1,7 @@
 /*
  * contrast_check.blp
  *
- * Copyright (C) 2025 Alessandro Iepure
+ * Copyright (C) 2025-2026 Alessandro Iepure
  * SPDX-License-Identifier: GPL-3.0-or-later
 */
 using Gtk 4.0;
@@ -27,6 +27,8 @@ template $ContrastCheckWidget : Adw.Bin {
 
             [header-suffix]
             Button swap_button {
+              tooltip-text: _("Swap foreground and background colors");
+
               Adw.ButtonContent {
                 icon-name: "horizontal-arrows";
                 label: _("Swap");
@@ -83,15 +85,17 @@ template $ContrastCheckWidget : Adw.Bin {
             spacing: 6;
 
             Label example_title {
+              // @ignore translate_display_string @ignore avoid_all_caps
               label: "Lorem ipsum dolor sit amet";
-              styles ["title-1"]
+              styles ["title-1", "contrast-fg"]
             }
 
             Label example_text {
               label: _("velit laboris excepteur aliqua nostrud dolore anim ad qui esse");
+              styles ["contrast-fg"]
             }
 
-            styles ["rounded-corner", "padding-20", "card"]
+            styles ["rounded-corner", "padding-20", "card", "contrast-bg"]
           }
 
           // MARK: - WCAG Compliance
@@ -109,6 +113,7 @@ template $ContrastCheckWidget : Adw.Bin {
                 spacing: 6;
 
                 Label {
+                  // @ignore translate_display_string @ignore avoid_all_caps
                   label: "AA";
                   styles ["title-2"]
                 }
@@ -121,6 +126,11 @@ template $ContrastCheckWidget : Adw.Bin {
                 Image aa_small_image {
                   icon-name: "check-round-outline2";
                   pixel-size: 32;
+
+                  accessibility {
+                    label: _("Contrast requirement result");
+                  }
+
                   styles ["success"]
                 }
 
@@ -133,6 +143,7 @@ template $ContrastCheckWidget : Adw.Bin {
                 spacing: 6;
 
                 Label {
+                  // @ignore translate_display_string @ignore avoid_all_caps
                   label: "AA";
                   styles ["title-2"]
                 }
@@ -145,6 +156,11 @@ template $ContrastCheckWidget : Adw.Bin {
                 Image aa_large_image {
                   icon-name: "check-round-outline2";
                   pixel-size: 32;
+
+                  accessibility {
+                    label: _("Contrast requirement result");
+                  }
+
                   styles ["success"]
                 }
 
@@ -157,6 +173,7 @@ template $ContrastCheckWidget : Adw.Bin {
                 spacing: 6;
 
                 Label {
+                  // @ignore translate_display_string @ignore avoid_all_caps
                   label: "AAA";
                   styles ["title-2"]
                 }
@@ -169,6 +186,11 @@ template $ContrastCheckWidget : Adw.Bin {
                 Image aaa_small_image {
                   icon-name: "check-round-outline2";
                   pixel-size: 32;
+
+                  accessibility {
+                    label: _("Contrast requirement result");
+                  }
+                  
                   styles ["success"]
                 }
 
@@ -181,6 +203,7 @@ template $ContrastCheckWidget : Adw.Bin {
                 spacing: 6;
 
                 Label {
+                  // @ignore translate_display_string @ignore avoid_all_caps
                   label: "AAA";
                   styles ["title-2"]
                 }
@@ -193,6 +216,11 @@ template $ContrastCheckWidget : Adw.Bin {
                 Image aaa_large_image {
                   icon-name: "check-round-outline2";
                   pixel-size: 32;
+
+                  accessibility {
+                    label: _("Contrast requirement result");
+                  }
+                  
                   styles ["success"]
                 }
 

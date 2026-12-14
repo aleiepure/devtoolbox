@@ -1,7 +1,7 @@
 /*
  * qrcode.blp
  *
- * Copyright (C) 2025 Alessandro Iepure
+ * Copyright (C) 2025-2026 Alessandro Iepure
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 using Gtk 4.0;
@@ -119,7 +119,7 @@ template $QrcodeWidget : Adw.Bin {
 
             // Contact
             $ActionableEntryRow contact_first_name_entryrow {
-              // Translator: The asterisk (*) indicates that this field is required. LEave it at the end of the translated string.
+              // Translator: The asterisk (*) indicates that this field is required. Leave it at the end of the translated string.
               title: _("First Name *");
               visible: bind $is_contact_closure(type_comborow.selected) as <bool>;
               copy-button-visible: true;
@@ -130,7 +130,7 @@ template $QrcodeWidget : Adw.Bin {
             }
 
             $ActionableEntryRow contact_last_name_entryrow {
-              // Translator: The asterisk (*) indicates that this field is required. LEave it at the end of the translated string.
+              // Translator: The asterisk (*) indicates that this field is required. Leave it at the end of the translated string.
               title: _("Last Name *");
               visible: bind $is_contact_closure(type_comborow.selected) as <bool>;
               copy-button-visible: true;
@@ -272,7 +272,7 @@ template $QrcodeWidget : Adw.Bin {
               error => $on_signal_error_imagearea() swapped;
               image-saved => $on_signal_image_saved_imagearea() swapped;
 
-              default_save_filename: "qrcode.png";
+              default-save-filename: "qrcode.png";
               save-button-visible: true;
               view-button-visible: true;
           }

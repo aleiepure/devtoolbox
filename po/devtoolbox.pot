@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: devtoolbox\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 15:48+0100\n"
+"POT-Creation-Date: 2026-12-14 16:34+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -132,20 +132,20 @@ msgstr ""
 msgid "Saved Successfully"
 msgstr ""
 
-#: src/core/save_toast.rs:22 src/core/widgets/image_area/image_area.blp:250
-#: src/core/widgets/text_area/text_area.blp:274
-#: src/tools/cert_parse/cert_parse.blp:169 src/tools/hash/hash.blp:216
+#: src/core/save_toast.rs:22 src/core/widgets/image_area/image_area.blp:256
+#: src/core/widgets/text_area/text_area.blp:277
+#: src/tools/cert_parse/cert_parse.blp:170 src/tools/hash/hash.blp:216
 msgid "Open File"
 msgstr ""
 
 #: src/core/ui/about-dialog.blp:13
 msgid ""
-"Copyright © 2022 - 2025 Alessandro Iepure\n"
+"Copyright © 2022 - 2026 Alessandro Iepure\n"
 "Some icons are copyright of the GNOME Project"
 msgstr ""
 
 #. TRANSLATORS: replace with your name (with optional email or website)
-#: src/core/ui/about-dialog.blp:22
+#: src/core/ui/about-dialog.blp:20
 msgid "translator-credits"
 msgstr ""
 
@@ -189,45 +189,49 @@ msgctxt "shortcut window"
 msgid "Quit"
 msgstr ""
 
-#: src/core/ui/window.blp:56
+#: src/core/ui/window.blp:57
 msgid "Show/Hide Searchbar"
 msgstr ""
 
-#: src/core/ui/window.blp:65 src/core/ui/window.blp:90
+#: src/core/ui/window.blp:66 src/core/ui/window.blp:91
 msgid "Favorite Tools"
 msgstr ""
 
-#: src/core/ui/window.blp:75
+#: src/core/ui/window.blp:76
 msgid "No Favorite Tools"
 msgstr ""
 
-#: src/core/ui/window.blp:76
+#: src/core/ui/window.blp:77
 msgid ""
 "Add your favorite tools here by clicking the star button beside the title"
 msgstr ""
 
-#: src/core/ui/window.blp:117
+#: src/core/ui/window.blp:118
 msgid "Open Menu"
 msgstr ""
 
-#: src/core/ui/window.blp:128
+#: src/core/ui/window.blp:129
 msgid "Search Tools…"
 msgstr ""
 
-#: src/core/ui/window.blp:157
+#: src/core/ui/window.blp:158
 msgid "No Results Found"
 msgstr ""
 
-#: src/core/ui/window.blp:158
+#: src/core/ui/window.blp:159
 msgid "Try a different search term"
 msgstr ""
 
-#: src/core/ui/window.blp:172
+#: src/core/ui/window.blp:173
 msgid "Toggle Sidebar"
 msgstr ""
 
-#: src/core/ui/window.blp:179
+#: src/core/ui/window.blp:180
 msgid "Open Sidebar"
+msgstr ""
+
+#: src/core/ui/window.blp:186 src/core/window.rs:159 src/core/window.rs:215
+msgid "Add to Favorites"
 msgstr ""
 
 #: src/core/ui/window.blp:200
@@ -259,37 +263,49 @@ msgstr ""
 msgid "Errors present. Click for details."
 msgstr ""
 
-#: src/core/widgets/image_area/image_area.blp:119
-#: src/core/widgets/image_area/image_area.blp:251
-#: src/core/widgets/text_area/text_area.blp:116
-#: src/core/widgets/text_area/text_area.blp:275
-#: src/tools/cert_parse/cert_parse.blp:46
-#: src/tools/cert_parse/cert_parse.blp:170 src/tools/hash/hash.blp:43
+#: src/core/widgets/image_area/image_area.blp:110
+msgid "Open an image file"
+msgstr ""
+
+#: src/core/widgets/image_area/image_area.blp:120
+#: src/core/widgets/image_area/image_area.blp:257
+#: src/core/widgets/text_area/text_area.blp:117
+#: src/core/widgets/text_area/text_area.blp:278
+#: src/tools/cert_parse/cert_parse.blp:47
+#: src/tools/cert_parse/cert_parse.blp:171 src/tools/hash/hash.blp:43
 #: src/tools/hash/hash.blp:217
 msgid "Open"
 msgstr ""
 
-#: src/core/widgets/image_area/image_area.blp:137
-#: src/core/widgets/image_area/image_area.blp:257
-#: src/core/widgets/text_area/text_area.blp:134
-#: src/core/widgets/text_area/text_area.blp:281
+#: src/core/widgets/image_area/image_area.blp:129
+msgid "Save the image to a file"
+msgstr ""
+
+#: src/core/widgets/image_area/image_area.blp:139
+#: src/core/widgets/image_area/image_area.blp:263
+#: src/core/widgets/text_area/text_area.blp:136
+#: src/core/widgets/text_area/text_area.blp:284
 msgid "Save"
 msgstr ""
 
-#: src/core/widgets/image_area/image_area.blp:153
+#: src/core/widgets/image_area/image_area.blp:155
 msgid "View in another application"
 msgstr ""
 
-#: src/core/widgets/image_area/image_area.blp:167
+#: src/core/widgets/image_area/image_area.blp:169
 msgid "Clear image"
 msgstr ""
 
-#: src/core/widgets/image_area/image_area.blp:206
+#: src/core/widgets/image_area/image_area.blp:208
 msgid "Drop an image file here"
 msgstr ""
 
-#: src/core/widgets/image_area/image_area.blp:256
-#: src/core/widgets/text_area/text_area.blp:280
+#: src/core/widgets/image_area/image_area.blp:219
+msgid "Image Preview"
+msgstr ""
+
+#: src/core/widgets/image_area/image_area.blp:262
+#: src/core/widgets/text_area/text_area.blp:283
 msgid "Save File"
 msgstr ""
 
@@ -378,20 +394,28 @@ msgctxt "Error message"
 msgid "Only one file can be opened at a time."
 msgstr ""
 
-#: src/core/widgets/text_area/text_area.blp:150
+#: src/core/widgets/text_area/text_area.blp:107
+msgid "Open a file"
+msgstr ""
+
+#: src/core/widgets/text_area/text_area.blp:126
+msgid "Save to a file"
+msgstr ""
+
+#: src/core/widgets/text_area/text_area.blp:152
 msgid "Copy to clipboard"
 msgstr ""
 
-#: src/core/widgets/text_area/text_area.blp:164
+#: src/core/widgets/text_area/text_area.blp:166
 #: src/tools/timestamp/timestamp.blp:61
 msgid "Paste from clipboard"
 msgstr ""
 
-#: src/core/widgets/text_area/text_area.blp:178
+#: src/core/widgets/text_area/text_area.blp:180
 msgid "Clear text"
 msgstr ""
 
-#: src/core/widgets/text_area/text_area.blp:217
+#: src/core/widgets/text_area/text_area.blp:219
 msgid "Drop a text file here"
 msgstr ""
 
@@ -426,11 +450,7 @@ msgctxt "Error message"
 msgid "Unable to read file: {message}"
 msgstr ""
 
-#: src/core/window.rs:160 src/core/window.rs:216
-msgid "Add to Favorites"
-msgstr ""
-
-#: src/core/window.rs:169 src/core/window.rs:212
+#: src/core/window.rs:168 src/core/window.rs:211
 msgid "Remove from Favorites"
 msgstr ""
 
@@ -459,7 +479,7 @@ msgstr ""
 #: src/tools/config_format/config_format.blp:25
 #: src/tools/cron_parser/cron_parser.blp:25
 #: src/tools/linux_permissions/linux_permissions.blp:26
-#: src/tools/lipsum/lipsum.blp:26 src/tools/random/random.blp:266
+#: src/tools/lipsum/lipsum.blp:26 src/tools/random/random.blp:270
 #: src/tools/text_inspector/text_inspector.blp:26
 #: src/tools/timestamp/timestamp.blp:25 src/tools/uuid/uuid.blp:26
 msgid "Options"
@@ -526,24 +546,24 @@ msgctxt "Keyword"
 msgid "data"
 msgstr ""
 
-#: src/tools/cert_parse/cert_parse.blp:26
-msgid "Certificate File"
+#: src/tools/cert_parse/cert_parse.blp:25
+msgid "Certificate"
 msgstr ""
 
-#: src/tools/cert_parse/cert_parse.blp:27
-msgid "Open a certificate file to parse"
+#: src/tools/cert_parse/cert_parse.blp:28
+msgid "Open Certificate File"
 msgstr ""
 
-#: src/tools/cert_parse/cert_parse.blp:40
+#: src/tools/cert_parse/cert_parse.blp:41
 msgctxt "a11y"
 msgid "open button"
 msgstr ""
 
-#: src/tools/cert_parse/cert_parse.blp:76
+#: src/tools/cert_parse/cert_parse.blp:77
 msgid "Open a certificate file to see its details here."
 msgstr ""
 
-#: src/tools/cert_parse/cert_parse.blp:100
+#: src/tools/cert_parse/cert_parse.blp:101
 #: src/tools/cert_parse/cert_parse.rs:168
 msgid "Expand All"
 msgstr ""
@@ -756,7 +776,7 @@ msgid "Signature Value"
 msgstr ""
 
 #: src/tools/cert_parse/parser.rs:411
-#: src/tools/color_spaces/color_spaces.blp:209
+#: src/tools/color_spaces/color_spaces.blp:211
 msgid "Value"
 msgstr ""
 
@@ -1013,29 +1033,29 @@ msgstr ""
 msgid "Color Picker"
 msgstr ""
 
-#: src/tools/color_spaces/color_spaces.blp:152
+#: src/tools/color_spaces/color_spaces.blp:153
 msgid "Red"
 msgstr ""
 
-#: src/tools/color_spaces/color_spaces.blp:161
+#: src/tools/color_spaces/color_spaces.blp:162
 msgid "Green"
 msgstr ""
 
-#: src/tools/color_spaces/color_spaces.blp:170
+#: src/tools/color_spaces/color_spaces.blp:171
 msgid "Blue"
 msgstr ""
 
-#: src/tools/color_spaces/color_spaces.blp:191
-#: src/tools/color_spaces/color_spaces.blp:230
+#: src/tools/color_spaces/color_spaces.blp:193
+#: src/tools/color_spaces/color_spaces.blp:233
 msgid "Hue"
 msgstr ""
 
-#: src/tools/color_spaces/color_spaces.blp:200
-#: src/tools/color_spaces/color_spaces.blp:239
+#: src/tools/color_spaces/color_spaces.blp:202
+#: src/tools/color_spaces/color_spaces.blp:242
 msgid "Saturation"
 msgstr ""
 
-#: src/tools/color_spaces/color_spaces.blp:248
+#: src/tools/color_spaces/color_spaces.blp:251
 msgid "Lightness"
 msgstr ""
 
@@ -1148,46 +1168,89 @@ msgstr ""
 msgid "Colors"
 msgstr ""
 
-#: src/tools/contrast_check/contrast_check.blp:32
+#: src/tools/contrast_check/contrast_check.blp:30
+msgid "Swap foreground and background colors"
+msgstr ""
+
+#: src/tools/contrast_check/contrast_check.blp:34
 msgid "Swap"
 msgstr ""
 
-#: src/tools/contrast_check/contrast_check.blp:39
+#: src/tools/contrast_check/contrast_check.blp:41
 msgid "Foreground"
 msgstr ""
 
-#: src/tools/contrast_check/contrast_check.blp:40
+#: src/tools/contrast_check/contrast_check.blp:42
 msgid "Text and other foreground elements"
 msgstr ""
 
-#: src/tools/contrast_check/contrast_check.blp:52
+#: src/tools/contrast_check/contrast_check.blp:54
 msgid "Foreground Color"
 msgstr ""
 
-#: src/tools/contrast_check/contrast_check.blp:60
+#: src/tools/contrast_check/contrast_check.blp:62
 msgid "Background"
 msgstr ""
 
-#: src/tools/contrast_check/contrast_check.blp:72
+#: src/tools/contrast_check/contrast_check.blp:74
 msgid "Background Color"
 msgstr ""
 
-#: src/tools/contrast_check/contrast_check.blp:91
+#: src/tools/contrast_check/contrast_check.blp:94
 msgid "velit laboris excepteur aliqua nostrud dolore anim ad qui esse"
 msgstr ""
 
-#: src/tools/contrast_check/contrast_check.blp:99
+#: src/tools/contrast_check/contrast_check.blp:103
 msgid "WCAG Compliance"
 msgstr ""
 
-#: src/tools/contrast_check/contrast_check.blp:117
-#: src/tools/contrast_check/contrast_check.blp:165
+#: src/tools/contrast_check/contrast_check.blp:122
+#: src/tools/contrast_check/contrast_check.blp:182
 msgid "Small"
 msgstr ""
 
-#: src/tools/contrast_check/contrast_check.blp:141
-#: src/tools/contrast_check/contrast_check.blp:189
+#: src/tools/contrast_check/contrast_check.blp:131
+#: src/tools/contrast_check/contrast_check.blp:161
+#: src/tools/contrast_check/contrast_check.blp:191
+#: src/tools/contrast_check/contrast_check.blp:221
+msgid "Contrast requirement result"
+msgstr ""
+
+#: src/tools/contrast_check/contrast_check.blp:152
+#: src/tools/contrast_check/contrast_check.blp:212
 msgid "Large"
+msgstr ""
+
+#: src/tools/contrast_check/contrast_check.rs:149
+msgid "AA large text passes contrast requirements"
+msgstr ""
+
+#: src/tools/contrast_check/contrast_check.rs:157
+msgid "AA large text fails contrast requirements"
+msgstr ""
+
+#: src/tools/contrast_check/contrast_check.rs:167
+msgid "AA small text passes contrast requirements"
+msgstr ""
+
+#: src/tools/contrast_check/contrast_check.rs:175
+msgid "AA small text fails contrast requirements"
+msgstr ""
+
+#: src/tools/contrast_check/contrast_check.rs:185
+msgid "AAA large text passes contrast requirements"
+msgstr ""
+
+#: src/tools/contrast_check/contrast_check.rs:193
+msgid "AAA large text fails contrast requirements"
+msgstr ""
+
+#: src/tools/contrast_check/contrast_check.rs:203
+msgid "AAA small text passes contrast requirements"
+msgstr ""
+
+#: src/tools/contrast_check/contrast_check.rs:211
+msgid "AAA small text fails contrast requirements"
 msgstr ""
 
 #: src/tools/contrast_check/mod.rs:19
@@ -1243,7 +1306,7 @@ msgstr ""
 #: src/tools/cron_gen/cron_gen.blp:326 src/tools/cron_gen/cron_gen.blp:405
 #: src/tools/cron_gen/cron_gen.blp:471 src/tools/cron_gen/cron_gen.blp:550
 #: src/tools/cron_gen/cron_gen.blp:623 src/tools/cron_gen/cron_gen.blp:702
-#: src/tools/random/random.blp:180
+#: src/tools/random/random.blp:183
 msgid "Range"
 msgstr ""
 
@@ -1309,7 +1372,7 @@ msgstr ""
 msgid "End hour"
 msgstr ""
 
-#: src/tools/cron_gen/cron_gen.blp:315 src/tools/timestamp/timestamp.blp:119
+#: src/tools/cron_gen/cron_gen.blp:315 src/tools/timestamp/timestamp.blp:116
 msgid "Day"
 msgstr ""
 
@@ -1341,7 +1404,7 @@ msgstr ""
 msgid "End day"
 msgstr ""
 
-#: src/tools/cron_gen/cron_gen.blp:460 src/tools/timestamp/timestamp.blp:134
+#: src/tools/cron_gen/cron_gen.blp:460 src/tools/timestamp/timestamp.blp:131
 msgid "Month"
 msgstr ""
 
@@ -1437,7 +1500,7 @@ msgstr ""
 msgid "June"
 msgstr ""
 
-#: src/tools/cron_gen/cron_gen.rs:589 src/tools/cron_parser/cron_parser.blp:181
+#: src/tools/cron_gen/cron_gen.rs:589 src/tools/cron_parser/cron_parser.blp:182
 msgid "July"
 msgstr ""
 
@@ -1461,7 +1524,7 @@ msgstr ""
 msgid "December"
 msgstr ""
 
-#: src/tools/cron_gen/cron_gen.rs:600 src/tools/cron_parser/cron_parser.blp:217
+#: src/tools/cron_gen/cron_gen.rs:600 src/tools/cron_parser/cron_parser.blp:218
 msgid "Sunday"
 msgstr ""
 
@@ -1554,280 +1617,280 @@ msgstr ""
 msgid "How many lines generated in the output"
 msgstr ""
 
-#: src/tools/cron_parser/cron_parser.blp:58
+#: src/tools/cron_parser/cron_parser.blp:59
 msgid "Syntax help"
 msgstr ""
 
-#: src/tools/cron_parser/cron_parser.blp:76
+#: src/tools/cron_parser/cron_parser.blp:77
 msgid "CRON Expression"
 msgstr ""
 
-#: src/tools/cron_parser/cron_parser.blp:86
+#: src/tools/cron_parser/cron_parser.blp:87
 msgid "Next Executions"
 msgstr ""
 
-#: src/tools/cron_parser/cron_parser.blp:117
-#: src/tools/timestamp/timestamp.blp:111 src/tools/timestamp/timestamp.blp:253
-#: src/tools/timestamp/timestamp.blp:289
+#: src/tools/cron_parser/cron_parser.blp:118
+#: src/tools/timestamp/timestamp.blp:108 src/tools/timestamp/timestamp.blp:250
+#: src/tools/timestamp/timestamp.blp:286
 msgid "Date"
 msgstr ""
 
-#: src/tools/cron_parser/cron_parser.blp:130
+#: src/tools/cron_parser/cron_parser.blp:131
 msgid "Year Specifiers"
 msgstr ""
 
-#: src/tools/cron_parser/cron_parser.blp:134
+#: src/tools/cron_parser/cron_parser.blp:135
 msgid "Year with century, padded to 4 digits"
 msgstr ""
 
-#: src/tools/cron_parser/cron_parser.blp:141
+#: src/tools/cron_parser/cron_parser.blp:142
 msgid "Year divided by 100, padded to 2 digits"
 msgstr ""
 
-#: src/tools/cron_parser/cron_parser.blp:148
+#: src/tools/cron_parser/cron_parser.blp:149
 msgid "Year without century, padded to 2 digits"
 msgstr ""
 
-#: src/tools/cron_parser/cron_parser.blp:155
+#: src/tools/cron_parser/cron_parser.blp:156
 msgid "Month Specifiers"
 msgstr ""
 
-#: src/tools/cron_parser/cron_parser.blp:159
+#: src/tools/cron_parser/cron_parser.blp:160
 msgid "Quarter of the year (1-4)"
 msgstr ""
 
-#: src/tools/cron_parser/cron_parser.blp:166
+#: src/tools/cron_parser/cron_parser.blp:167
 msgid "Month number (01-12), padded to 2 digits"
 msgstr ""
 
-#: src/tools/cron_parser/cron_parser.blp:173
+#: src/tools/cron_parser/cron_parser.blp:174
 msgid "Abbreviated month name, always 3 letters"
 msgstr ""
 
-#: src/tools/cron_parser/cron_parser.blp:174
+#: src/tools/cron_parser/cron_parser.blp:175
 msgid "Jul"
 msgstr ""
 
-#: src/tools/cron_parser/cron_parser.blp:180
+#: src/tools/cron_parser/cron_parser.blp:181
 msgid "Full month name"
 msgstr ""
 
-#: src/tools/cron_parser/cron_parser.blp:187
+#: src/tools/cron_parser/cron_parser.blp:188
 msgid "Day Specifiers"
 msgstr ""
 
-#: src/tools/cron_parser/cron_parser.blp:191
+#: src/tools/cron_parser/cron_parser.blp:192
 msgid "Day of the month (01-31), padded to 2 digits"
 msgstr ""
 
-#: src/tools/cron_parser/cron_parser.blp:198
+#: src/tools/cron_parser/cron_parser.blp:199
 #, c-format
 msgid "same as %d but padded with spaces"
 msgstr ""
 
-#: src/tools/cron_parser/cron_parser.blp:205
+#: src/tools/cron_parser/cron_parser.blp:206
 msgid "Weekday Specifiers"
 msgstr ""
 
-#: src/tools/cron_parser/cron_parser.blp:209
+#: src/tools/cron_parser/cron_parser.blp:210
 msgid "Abbreviated weekday name, always 3 letters"
 msgstr ""
 
-#: src/tools/cron_parser/cron_parser.blp:210
+#: src/tools/cron_parser/cron_parser.blp:211
 msgid "Sun"
 msgstr ""
 
-#: src/tools/cron_parser/cron_parser.blp:216
+#: src/tools/cron_parser/cron_parser.blp:217
 msgid "Full weekday name"
 msgstr ""
 
-#: src/tools/cron_parser/cron_parser.blp:223
+#: src/tools/cron_parser/cron_parser.blp:224
 msgid "Weekday as a decimal number (0-6), Sunday is 0"
 msgstr ""
 
-#: src/tools/cron_parser/cron_parser.blp:230
+#: src/tools/cron_parser/cron_parser.blp:231
 msgid "Weekday as a decimal number (1-7), Monday is 1"
 msgstr ""
 
-#: src/tools/cron_parser/cron_parser.blp:237
+#: src/tools/cron_parser/cron_parser.blp:238
 msgid "Week Number Specifiers"
 msgstr ""
 
-#: src/tools/cron_parser/cron_parser.blp:241
+#: src/tools/cron_parser/cron_parser.blp:242
 msgid "Week number starting with Sunday (00-53), zero-padded"
 msgstr ""
 
-#: src/tools/cron_parser/cron_parser.blp:248
+#: src/tools/cron_parser/cron_parser.blp:249
 msgid "Week number starting with Monday (00-53), zero-padded"
 msgstr ""
 
-#: src/tools/cron_parser/cron_parser.blp:255
+#: src/tools/cron_parser/cron_parser.blp:256
 msgid "Day of Year Specifiers"
 msgstr ""
 
-#: src/tools/cron_parser/cron_parser.blp:259
+#: src/tools/cron_parser/cron_parser.blp:260
 msgid "Day of the year (001-366), zero-padded"
 msgstr ""
 
-#: src/tools/cron_parser/cron_parser.blp:266
+#: src/tools/cron_parser/cron_parser.blp:267
 msgid "Full Date Specifiers"
 msgstr ""
 
-#: src/tools/cron_parser/cron_parser.blp:270
+#: src/tools/cron_parser/cron_parser.blp:271
 msgid "Date in MM/DD/YY format"
 msgstr ""
 
-#: src/tools/cron_parser/cron_parser.blp:277
+#: src/tools/cron_parser/cron_parser.blp:278
 msgid "Locale's appropriate date representation"
 msgstr ""
 
-#: src/tools/cron_parser/cron_parser.blp:284
+#: src/tools/cron_parser/cron_parser.blp:285
 msgid "ISO 8601 date format (YYYY-MM-DD)"
 msgstr ""
 
-#: src/tools/cron_parser/cron_parser.blp:291
+#: src/tools/cron_parser/cron_parser.blp:292
 msgid "Date in DD-Mon-YYYY format"
 msgstr ""
 
-#: src/tools/cron_parser/cron_parser.blp:292
+#: src/tools/cron_parser/cron_parser.blp:293
 msgid " 8-Jul-2001"
 msgstr ""
 
-#: src/tools/cron_parser/cron_parser.blp:302
-#: src/tools/timestamp/timestamp.blp:167 src/tools/timestamp/timestamp.blp:263
-#: src/tools/timestamp/timestamp.blp:299
+#: src/tools/cron_parser/cron_parser.blp:303
+#: src/tools/timestamp/timestamp.blp:164 src/tools/timestamp/timestamp.blp:260
+#: src/tools/timestamp/timestamp.blp:296
 msgid "Time"
 msgstr ""
 
-#: src/tools/cron_parser/cron_parser.blp:315
+#: src/tools/cron_parser/cron_parser.blp:316
 msgid "Hour Specifiers"
 msgstr ""
 
-#: src/tools/cron_parser/cron_parser.blp:319
+#: src/tools/cron_parser/cron_parser.blp:320
 msgid "Hour (00-23), zero-padded"
 msgstr ""
 
-#: src/tools/cron_parser/cron_parser.blp:326
+#: src/tools/cron_parser/cron_parser.blp:327
 msgid "Hour (0-23), space-padded"
 msgstr ""
 
-#: src/tools/cron_parser/cron_parser.blp:333
+#: src/tools/cron_parser/cron_parser.blp:334
 msgid "Hour (01-12), zero-padded"
 msgstr ""
 
-#: src/tools/cron_parser/cron_parser.blp:340
+#: src/tools/cron_parser/cron_parser.blp:341
 msgid "Hour (1-12), space-padded"
 msgstr ""
 
-#: src/tools/cron_parser/cron_parser.blp:347
+#: src/tools/cron_parser/cron_parser.blp:348
 msgid "AM/PM indicator in lowercase"
 msgstr ""
 
-#: src/tools/cron_parser/cron_parser.blp:354
+#: src/tools/cron_parser/cron_parser.blp:355
 msgid "AM/PM indicator in uppercase"
 msgstr ""
 
-#: src/tools/cron_parser/cron_parser.blp:361
+#: src/tools/cron_parser/cron_parser.blp:362
 msgid "Minute Specifiers"
 msgstr ""
 
-#: src/tools/cron_parser/cron_parser.blp:365
+#: src/tools/cron_parser/cron_parser.blp:366
 msgid "Minute (00-59), zero-padded"
 msgstr ""
 
-#: src/tools/cron_parser/cron_parser.blp:372
+#: src/tools/cron_parser/cron_parser.blp:373
 msgid "Second Specifiers"
 msgstr ""
 
-#: src/tools/cron_parser/cron_parser.blp:376
+#: src/tools/cron_parser/cron_parser.blp:377
 msgid "Second (00-59), zero-padded"
 msgstr ""
 
-#: src/tools/cron_parser/cron_parser.blp:383
+#: src/tools/cron_parser/cron_parser.blp:384
 msgid "Fractional seconds"
 msgstr ""
 
-#: src/tools/cron_parser/cron_parser.blp:390
+#: src/tools/cron_parser/cron_parser.blp:391
 msgid "Fractional seconds, with leading dot"
 msgstr ""
 
-#: src/tools/cron_parser/cron_parser.blp:397
+#: src/tools/cron_parser/cron_parser.blp:398
 msgid "Full Hour Specifiers"
 msgstr ""
 
-#: src/tools/cron_parser/cron_parser.blp:401
+#: src/tools/cron_parser/cron_parser.blp:402
 msgid "Hour:Minute in 24-hour format"
 msgstr ""
 
-#: src/tools/cron_parser/cron_parser.blp:408
+#: src/tools/cron_parser/cron_parser.blp:409
 msgid "Hour:Minute:Second in 24-hour format"
 msgstr ""
 
-#: src/tools/cron_parser/cron_parser.blp:415
+#: src/tools/cron_parser/cron_parser.blp:416
 msgid "Locale's appropriate time representation"
 msgstr ""
 
-#: src/tools/cron_parser/cron_parser.blp:422
+#: src/tools/cron_parser/cron_parser.blp:423
 msgid "Locale's appropriate 12-hour representation"
 msgstr ""
 
-#: src/tools/cron_parser/cron_parser.blp:433
+#: src/tools/cron_parser/cron_parser.blp:434
 msgid "Date & Time"
 msgstr ""
 
-#: src/tools/cron_parser/cron_parser.blp:446
+#: src/tools/cron_parser/cron_parser.blp:443
 msgid "Date and Time Specifiers"
 msgstr ""
 
-#: src/tools/cron_parser/cron_parser.blp:450
+#: src/tools/cron_parser/cron_parser.blp:447
 msgid "Locale's date and time"
 msgstr ""
 
-#: src/tools/cron_parser/cron_parser.blp:451
+#: src/tools/cron_parser/cron_parser.blp:448
 msgid "Sun Jul  8 00:34:26 2001"
 msgstr ""
 
-#: src/tools/cron_parser/cron_parser.blp:457
+#: src/tools/cron_parser/cron_parser.blp:454
 msgid "ISO 8601 / RFC 3339 date and time format"
 msgstr ""
 
-#: src/tools/cron_parser/cron_parser.blp:458
+#: src/tools/cron_parser/cron_parser.blp:455
 msgid "2001-07-08T00:34:26+09:30"
 msgstr ""
 
-#: src/tools/cron_parser/cron_parser.blp:468
+#: src/tools/cron_parser/cron_parser.blp:464
 msgid "Other"
 msgstr ""
 
-#: src/tools/cron_parser/cron_parser.blp:481
+#: src/tools/cron_parser/cron_parser.blp:477
 msgid "Timezone Specifiers"
 msgstr ""
 
-#: src/tools/cron_parser/cron_parser.blp:485
+#: src/tools/cron_parser/cron_parser.blp:481
 msgid "Timezone name or abbreviation"
 msgstr ""
 
-#: src/tools/cron_parser/cron_parser.blp:492
+#: src/tools/cron_parser/cron_parser.blp:488
 msgid "Offset from UTC"
 msgstr ""
 
-#: src/tools/cron_parser/cron_parser.blp:499
+#: src/tools/cron_parser/cron_parser.blp:495
 msgid "Offset from UTC, with colon"
 msgstr ""
 
-#: src/tools/cron_parser/cron_parser.blp:506
+#: src/tools/cron_parser/cron_parser.blp:502
 msgid "Special Character Specifiers"
 msgstr ""
 
-#: src/tools/cron_parser/cron_parser.blp:510
+#: src/tools/cron_parser/cron_parser.blp:506
 msgid "Tab character (\\t)"
 msgstr ""
 
-#: src/tools/cron_parser/cron_parser.blp:517
+#: src/tools/cron_parser/cron_parser.blp:513
 msgid "Newline character (\\n)"
 msgstr ""
 
-#: src/tools/cron_parser/cron_parser.blp:524
+#: src/tools/cron_parser/cron_parser.blp:520
 msgid "Percent sign (%)"
 msgstr ""
 
@@ -2282,6 +2345,7 @@ msgid "Sticky"
 msgstr ""
 
 #: src/tools/linux_permissions/linux_permissions.blp:267
+#: src/tools/number_bases/number_bases.blp:19
 msgid "Values"
 msgstr ""
 
@@ -2319,7 +2383,7 @@ msgid "access"
 msgstr ""
 
 #: src/tools/lipsum/lipsum.blp:29
-msgid "Begin with 'Lorem ipsum dolor sit amet...'"
+msgid "Begin with “Lorem ipsum dolor sit amet…”"
 msgstr ""
 
 #: src/tools/lipsum/lipsum.blp:36 src/tools/random/random.blp:30
@@ -2338,11 +2402,11 @@ msgstr ""
 msgid "Paragraphs"
 msgstr ""
 
-#: src/tools/lipsum/lipsum.blp:66
+#: src/tools/lipsum/lipsum.blp:65
 msgid "Generated Text"
 msgstr ""
 
-#: src/tools/lipsum/lipsum.blp:73
+#: src/tools/lipsum/lipsum.blp:72
 msgid "lorem-lipsum.txt"
 msgstr ""
 
@@ -2514,19 +2578,19 @@ msgctxt "Keyword"
 msgid "integer"
 msgstr ""
 
-#: src/tools/number_bases/number_bases.blp:27
+#: src/tools/number_bases/number_bases.blp:24
 msgid "Decimal"
 msgstr ""
 
-#: src/tools/number_bases/number_bases.blp:35
+#: src/tools/number_bases/number_bases.blp:32
 msgid "Binary"
 msgstr ""
 
-#: src/tools/number_bases/number_bases.blp:43
+#: src/tools/number_bases/number_bases.blp:40
 msgid "Octal"
 msgstr ""
 
-#: src/tools/number_bases/number_bases.blp:51
+#: src/tools/number_bases/number_bases.blp:48
 msgid "Hexadecimal"
 msgstr ""
 
@@ -2722,83 +2786,83 @@ msgstr ""
 msgid "Character Sets"
 msgstr ""
 
-#: src/tools/random/random.blp:58
+#: src/tools/random/random.blp:59
 msgid "A-Z"
 msgstr ""
 
-#: src/tools/random/random.blp:69
+#: src/tools/random/random.blp:70
 msgid "a-z"
 msgstr ""
 
-#: src/tools/random/random.blp:80
+#: src/tools/random/random.blp:82
 msgid "0-9"
 msgstr ""
 
-#: src/tools/random/random.blp:91
+#: src/tools/random/random.blp:93
 msgid "!@#$%^&*"
 msgstr ""
 
-#: src/tools/random/random.blp:103
+#: src/tools/random/random.blp:105
 msgid "Minimums"
 msgstr ""
 
-#: src/tools/random/random.blp:112 src/tools/random/random.blp:176
+#: src/tools/random/random.blp:114 src/tools/random/random.blp:179
 msgid "Numbers"
 msgstr ""
 
-#: src/tools/random/random.blp:130
+#: src/tools/random/random.blp:132
 msgid "Symbols"
 msgstr ""
 
-#: src/tools/random/random.blp:151
+#: src/tools/random/random.blp:153
 msgid "Avoid Ambiguous Characters"
 msgstr ""
 
-#: src/tools/random/random.blp:159
+#: src/tools/random/random.blp:162
 msgid "Generated String"
 msgstr ""
 
-#: src/tools/random/random.blp:177
+#: src/tools/random/random.blp:180
 msgid "Generate a random number in the given range"
 msgstr ""
 
-#: src/tools/random/random.blp:189
+#: src/tools/random/random.blp:192
 msgid "Minimum"
 msgstr ""
 
-#: src/tools/random/random.blp:207
+#: src/tools/random/random.blp:210
 msgid "Maximum"
 msgstr ""
 
-#: src/tools/random/random.blp:230
+#: src/tools/random/random.blp:234
 msgid "Generated Number"
 msgstr ""
 
-#: src/tools/random/random.blp:247
+#: src/tools/random/random.blp:251
 msgid "Passphrases"
 msgstr ""
 
-#: src/tools/random/random.blp:248
+#: src/tools/random/random.blp:252
 msgid "Generate a random passphrase"
 msgstr ""
 
-#: src/tools/random/random.blp:251
+#: src/tools/random/random.blp:255
 msgid "Number of Words"
 msgstr ""
 
-#: src/tools/random/random.blp:275
+#: src/tools/random/random.blp:279
 msgid "Separator"
 msgstr ""
 
-#: src/tools/random/random.blp:281
+#: src/tools/random/random.blp:286
 msgid "Capitalize Words"
 msgstr ""
 
-#: src/tools/random/random.blp:291
+#: src/tools/random/random.blp:296
 msgid "Include Number"
 msgstr ""
 
-#: src/tools/random/random.blp:305
+#: src/tools/random/random.blp:311
 msgid "Generated Passphrase"
 msgstr ""
 
@@ -2841,7 +2905,7 @@ msgstr ""
 msgid "Regular Expression"
 msgstr ""
 
-#: src/tools/regex/regex.blp:41 src/tools/text_inspector/text_inspector.blp:140
+#: src/tools/regex/regex.blp:41 src/tools/text_inspector/text_inspector.blp:146
 msgid "Text"
 msgstr ""
 
@@ -3036,31 +3100,31 @@ msgstr ""
 msgid "ReVeRsE aLtErNaTiNg CaSe"
 msgstr ""
 
-#: src/tools/text_inspector/text_inspector.blp:60
+#: src/tools/text_inspector/text_inspector.blp:61
 msgid "Statistics"
 msgstr ""
 
-#: src/tools/text_inspector/text_inspector.blp:71
+#: src/tools/text_inspector/text_inspector.blp:72
 msgid "Line: "
 msgstr ""
 
-#: src/tools/text_inspector/text_inspector.blp:85
+#: src/tools/text_inspector/text_inspector.blp:87
 msgid "Column: "
 msgstr ""
 
-#: src/tools/text_inspector/text_inspector.blp:98
+#: src/tools/text_inspector/text_inspector.blp:101
 msgid "Characters: "
 msgstr ""
 
-#: src/tools/text_inspector/text_inspector.blp:111
+#: src/tools/text_inspector/text_inspector.blp:115
 msgid "Words: "
 msgstr ""
 
-#: src/tools/text_inspector/text_inspector.blp:124
+#: src/tools/text_inspector/text_inspector.blp:129
 msgid "Lines: "
 msgstr ""
 
-#: src/tools/text_inspector/text_inspector.blp:148
+#: src/tools/text_inspector/text_inspector.blp:154
 msgid "text.txt"
 msgstr ""
 
@@ -3148,7 +3212,7 @@ msgstr ""
 msgid "Timestamp"
 msgstr ""
 
-#: src/tools/timestamp/timestamp.blp:38 src/tools/timestamp/timestamp.blp:99
+#: src/tools/timestamp/timestamp.blp:38 src/tools/timestamp/timestamp.blp:97
 msgid "Now"
 msgstr ""
 
@@ -3160,39 +3224,39 @@ msgstr ""
 msgid "Copy current timestamp"
 msgstr ""
 
-#: src/tools/timestamp/timestamp.blp:91
+#: src/tools/timestamp/timestamp.blp:93
 msgid "Date &amp; Time"
 msgstr ""
 
-#: src/tools/timestamp/timestamp.blp:100
+#: src/tools/timestamp/timestamp.blp:98
 msgid "Set current date and time"
 msgstr ""
 
-#: src/tools/timestamp/timestamp.blp:149
+#: src/tools/timestamp/timestamp.blp:146
 msgid "Year"
 msgstr ""
 
-#: src/tools/timestamp/timestamp.blp:175
+#: src/tools/timestamp/timestamp.blp:172
 msgid "Hour"
 msgstr ""
 
-#: src/tools/timestamp/timestamp.blp:190
+#: src/tools/timestamp/timestamp.blp:187
 msgid "Minute"
 msgstr ""
 
-#: src/tools/timestamp/timestamp.blp:205
+#: src/tools/timestamp/timestamp.blp:202
 msgid "Second"
 msgstr ""
 
-#: src/tools/timestamp/timestamp.blp:225
+#: src/tools/timestamp/timestamp.blp:222
 msgid "Standard Formats"
 msgstr ""
 
-#: src/tools/timestamp/timestamp.blp:240
+#: src/tools/timestamp/timestamp.blp:237
 msgid "Short Format"
 msgstr ""
 
-#: src/tools/timestamp/timestamp.blp:276
+#: src/tools/timestamp/timestamp.blp:273
 msgid "Long Format"
 msgstr ""
 
@@ -3301,7 +3365,7 @@ msgstr ""
 msgid "Version 7 (Unix Epoch)"
 msgstr ""
 
-#: src/tools/uuid/uuid.blp:61
+#: src/tools/uuid/uuid.blp:60
 msgid "Generated UUIDs"
 msgstr ""
 

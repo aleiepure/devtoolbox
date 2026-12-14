@@ -93,10 +93,9 @@ mod imp {
         #[template_callback]
         fn on_signal_map(&self) {
             self.sidebar_listbox.grab_focus();
-            self.content_view_stack
-                .visible_child()
-                .unwrap()
-                .grab_focus();
+            if let Some(child) = self.content_view_stack.visible_child() {
+                child.grab_focus();
+            }
         }
 
         /// Callback for when a tool is activated from the favorites menu.
@@ -417,7 +416,7 @@ mod imp {
                         || tool
                             .sidebar_title
                             .as_ref()
-                            .map_or(false, |title| title.to_lowercase().contains(&search_text))
+                            .is_some_and(|title| title.to_lowercase().contains(&search_text))
                         || tool
                             .keywords
                             .iter()
@@ -486,7 +485,14 @@ mod imp {
             // Show last used tool
             let settings = Settings::new(APP_ID);
             let last_tool_id = settings.string("last-tool");
-            self.load_and_show_tool(&last_tool_id);
+            let initial_tool_id = all_tools()
+                .find(|t| t.id == last_tool_id.as_str())
+                .map(|t| t.id)
+                .unwrap_or_else(|| all_tools().next().map(|t| t.id).unwrap_or(""));
+
+            if !initial_tool_id.is_empty() {
+                self.load_and_show_tool(initial_tool_id);
+            }
 
             // Search
             self.search_bar

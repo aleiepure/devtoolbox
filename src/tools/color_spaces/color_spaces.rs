@@ -1,7 +1,7 @@
 /*
  * color_spaces.rs
  *
- * Copyright (C) 2025 Alessandro Iepure
+ * Copyright (C) 2025-2026 Alessandro Iepure
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
@@ -101,15 +101,6 @@ mod imp {
         hsl_lightness_entryrow_signal_handler_id: RefCell<Option<glib::SignalHandlerId>>,
         alpha_entryrow_signal_handler_id: RefCell<Option<glib::SignalHandlerId>>,
     }
-
-    // impl Default for ColorSpacesWidget {
-    //     fn default() -> Self {
-    //         Self {
-    //             current_color: RefCell::new(Color::new(0.0706, 0.3294, 0.6510, 1.0)),
-    //             ..Default::default()
-    //         }
-    //     }
-    // }
 
     #[glib::object_subclass]
     impl ObjectSubclass for ColorSpacesWidget {

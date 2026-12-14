@@ -15,7 +15,7 @@ template $DevtoolboxWindow: Adw.ApplicationWindow {
 
   map => $on_signal_map();
   default-height: 1200;
-  default-width: 800;
+  default-width: 930;
   width-request: 930;
   height-request: 700;
 
@@ -43,6 +43,7 @@ Adw.ToolbarView sidebar_content {
   [top]
   Adw.HeaderBar {
     title-widget: Label {
+      // @ignore translate_display_string
       label: "Dev Toolbox";
 
       styles [
@@ -182,13 +183,12 @@ Adw.ToolbarView tool_content {
 
     [end]
     Button mark_favorite_button {
+      tooltip-text: _("Add to Favorites");
       clicked => $on_signal_clicked_mark_favorite_button() swapped;
     }
   }
 
-  content: Box {
-    orientation: vertical;
-
+  content: Adw.Bin {
     Adw.ViewStack content_view_stack {}
   };
 }

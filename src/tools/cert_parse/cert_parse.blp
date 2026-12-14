@@ -22,9 +22,10 @@ template $CertParseWidget: Adw.Bin {
           margin-top: 12;
           // MARK: - Tool Settings
           Adw.PreferencesGroup {
+            title: _("Certificate");
+
             Adw.ActionRow open_row {
-              title: _("Certificate File");
-              subtitle: _("Open a certificate file to parse");
+              title: _("Open Certificate File");
               icon-name: "application-certificate-symbolic";
               activatable-widget: open_button;
 

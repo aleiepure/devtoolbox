@@ -56,18 +56,16 @@ template $UuidWidget : Adw.Bin {
           }
 
           // MARK: - Tool Main Content
-          Box {
-            $TextArea output_area {
-              title: _("Generated UUIDs");
-              copy-button-visible: true;
-              editable: false;
-              wrap-mode: "word";
-              monospace: true;
-              show-line-numbers: true;
-              highlight-current-line: true;
-              allow-drag-and-drop: false;
-              error => $on_signal_error_output_area() swapped;
-            }
+          $TextArea output_area {
+            title: _("Generated UUIDs");
+            copy-button-visible: true;
+            editable: false;
+            wrap-mode: "word";
+            monospace: true;
+            show-line-numbers: true;
+            highlight-current-line: true;
+            allow-drag-and-drop: false;
+            error => $on_signal_error_output_area() swapped;
           }
         };
       };

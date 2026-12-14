@@ -104,6 +104,7 @@ template $TextArea: Adw.Bin {
                     // Open
                     Button open_button {
                         valign: center;
+                        tooltip-text: _("Open a file");
                         visible: bind template.open_button_visible;
                         sensitive: bind template.working inverted;
 
@@ -122,6 +123,7 @@ template $TextArea: Adw.Bin {
                     // Save
                     Button save_button {
                         valign: center;
+                        tooltip-text: _("Save to a file");
                         visible: bind template.save_button_visible;
                         sensitive: bind template.working inverted;
 
@@ -219,6 +221,7 @@ template $TextArea: Adw.Bin {
                             };
                         }
 
+                        // @ignore scrollable_parent
                         GtkSource.View source_view {
                             auto-indent: true;
                             tab-width: 4;

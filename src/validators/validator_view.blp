@@ -94,6 +94,10 @@ template $ValidatorView: Adw.Bin {
                 valign: center;
                 pixel-size: 32;
                 margin-start: 12;
+
+                accessibility {
+                  labelled-by: result_title;
+                }
               }
 
               Box {
@@ -104,6 +108,7 @@ template $ValidatorView: Adw.Bin {
                 margin-end: 12;
                 margin-bottom: 12;
 
+                // @ignore missing_user_facing_text
                 Label result_title {
                   styles ["heading"]
                 }
