@@ -25,12 +25,15 @@ row.last-in-row {
   margin-right: -12px;
 }
 
+row.last-in-row:dir(rtl) {
+  margin-left: -12px;
+}
+
 menubutton > button.text-button.toggle {
   font-weight: 400;
 }
 menubutton > button.text-button {
   min-width: 140px;
-  max-width: 140px;
 }
 
 .padding-20 {
