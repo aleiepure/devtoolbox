@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: devtoolbox\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 15:36+0100\n"
+"POT-Creation-Date: 2026-12-15 18:48+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -118,6 +118,10 @@ msgstr ""
 #: src/core/application.rs:58
 msgctxt "command line argument"
 msgid "Search in-app for tools"
+msgstr ""
+
+#: src/core/json_utils.rs:44 src/core/json_utils.rs:54
+msgid "Input is empty"
 msgstr ""
 
 #: src/core/options.rs:165
@@ -775,8 +779,8 @@ msgstr ""
 msgid "Signature Value"
 msgstr ""
 
-#: src/tools/cert_parse/parser.rs:411
-#: src/tools/color_spaces/color_spaces.blp:211
+#: src/tools/cert_parse/parser.rs:411 src/tools/cert_parse/parser.rs:652
+#: src/tools/color_spaces/color_spaces.blp:212
 msgid "Value"
 msgstr ""
 
@@ -808,6 +812,10 @@ msgstr ""
 msgid "Usages"
 msgstr ""
 
+#: src/tools/cert_parse/parser.rs:494
+msgid "Subject Key Identifier"
+msgstr ""
+
 #: src/tools/cert_parse/parser.rs:496 src/tools/cert_parse/parser.rs:521
 msgid "Key Identifier"
 msgstr ""
@@ -816,7 +824,7 @@ msgstr ""
 msgid "Subject Alternative Names"
 msgstr ""
 
-#: src/tools/cert_parse/parser.rs:509 src/tools/cert_parse/parser.rs:611
+#: src/tools/cert_parse/parser.rs:509 src/tools/cert_parse/parser.rs:616
 msgid "Names"
 msgstr ""
 
@@ -851,23 +859,28 @@ msgstr ""
 msgid "Reasons: {reasons}"
 msgstr ""
 
-#: src/tools/cert_parse/parser.rs:598
+#: src/tools/cert_parse/parser.rs:589
+#, rust-format
+msgid "CRL Issuer: {names}"
+msgstr ""
+
+#: src/tools/cert_parse/parser.rs:603
 msgid "CRL Distribution Points"
 msgstr ""
 
-#: src/tools/cert_parse/parser.rs:609
+#: src/tools/cert_parse/parser.rs:614
 msgid "Issuer Alternative Name"
 msgstr ""
 
-#: src/tools/cert_parse/parser.rs:625
+#: src/tools/cert_parse/parser.rs:630
 msgid "Certificate Policies"
 msgstr ""
 
-#: src/tools/cert_parse/parser.rs:627
+#: src/tools/cert_parse/parser.rs:632
 msgid "Policies"
 msgstr ""
 
-#: src/tools/cert_parse/parser.rs:640
+#: src/tools/cert_parse/parser.rs:645
 msgid "Extension"
 msgstr ""
 
@@ -911,37 +924,47 @@ msgstr ""
 msgid "simulated_image.png"
 msgstr ""
 
-#: src/tools/color_blindness/color_blindness.rs:97
+#: src/tools/color_blindness/color_blindness.rs:96
 #: src/tools/qrcode/qrcode.rs:219
 msgid "Image saved"
 msgstr ""
 
-#: src/tools/color_blindness/color_blindness.rs:158
+#: src/tools/color_blindness/color_blindness.rs:97
+#: src/tools/qrcode/qrcode.rs:220
+msgctxt "Verb/action"
+msgid "Open"
+msgstr ""
+
+#: src/tools/color_blindness/color_blindness.rs:142
+msgid "Unable to access the selected image file."
+msgstr ""
+
+#: src/tools/color_blindness/color_blindness.rs:157
 #, rust-format
 msgid "Unable to decode image: {path} ({err})"
 msgstr ""
 
-#: src/tools/color_blindness/color_blindness.rs:170
+#: src/tools/color_blindness/color_blindness.rs:169
 msgid "Unable to build RGBA buffer for filtering"
 msgstr ""
 
-#: src/tools/color_blindness/color_blindness.rs:182
+#: src/tools/color_blindness/color_blindness.rs:181
 msgid "Color filtering failed"
 msgstr ""
 
-#: src/tools/color_blindness/color_blindness.rs:187
+#: src/tools/color_blindness/color_blindness.rs:186
 msgid "Color filter returned no output image"
 msgstr ""
 
-#: src/tools/color_blindness/color_blindness.rs:193
+#: src/tools/color_blindness/color_blindness.rs:192
 msgid "Unable to create a temporary output file"
 msgstr ""
 
-#: src/tools/color_blindness/color_blindness.rs:198
+#: src/tools/color_blindness/color_blindness.rs:197
 msgid "Unable to access the temporary output file"
 msgstr ""
 
-#: src/tools/color_blindness/color_blindness.rs:204
+#: src/tools/color_blindness/color_blindness.rs:203
 #, rust-format
 msgid "Unable to save filtered image: {err}"
 msgstr ""
@@ -1063,30 +1086,40 @@ msgstr ""
 msgid "Color Picker"
 msgstr ""
 
-#: src/tools/color_spaces/color_spaces.blp:153
+#. TRANSLATORS: Hex as in hexadecimal representation, change if the translation has an equivalent term in the target language
+#: src/tools/color_spaces/color_spaces.blp:104
+msgid "Hex"
+msgstr ""
+
+#: src/tools/color_spaces/color_spaces.blp:154
 msgid "Red"
 msgstr ""
 
-#: src/tools/color_spaces/color_spaces.blp:162
+#: src/tools/color_spaces/color_spaces.blp:163
 msgid "Green"
 msgstr ""
 
-#: src/tools/color_spaces/color_spaces.blp:171
+#: src/tools/color_spaces/color_spaces.blp:172
 msgid "Blue"
 msgstr ""
 
-#: src/tools/color_spaces/color_spaces.blp:193
-#: src/tools/color_spaces/color_spaces.blp:233
+#: src/tools/color_spaces/color_spaces.blp:194
+#: src/tools/color_spaces/color_spaces.blp:234
 msgid "Hue"
 msgstr ""
 
-#: src/tools/color_spaces/color_spaces.blp:202
-#: src/tools/color_spaces/color_spaces.blp:242
+#: src/tools/color_spaces/color_spaces.blp:203
+#: src/tools/color_spaces/color_spaces.blp:243
 msgid "Saturation"
 msgstr ""
 
-#: src/tools/color_spaces/color_spaces.blp:251
+#: src/tools/color_spaces/color_spaces.blp:252
 msgid "Lightness"
+msgstr ""
+
+#. TRANSLATORS: Alpha as in alpha channel/transparency, change if the translation has an equivalent term
+#: src/tools/color_spaces/color_spaces.blp:264
+msgid "Alpha"
 msgstr ""
 
 #: src/tools/color_spaces/mod.rs:20
@@ -1161,6 +1194,10 @@ msgstr ""
 #, rust-format
 msgctxt "Error message"
 msgid "Conversion Error: {error}"
+msgstr ""
+
+#: src/tools/config_format/conversion.rs:57
+msgid "Input is JSON"
 msgstr ""
 
 #: src/tools/config_format/mod.rs:21
@@ -1660,8 +1697,8 @@ msgid "Next Executions"
 msgstr ""
 
 #: src/tools/cron_parser/cron_parser.blp:118
-#: src/tools/timestamp/timestamp.blp:108 src/tools/timestamp/timestamp.blp:250
-#: src/tools/timestamp/timestamp.blp:286
+#: src/tools/timestamp/timestamp.blp:108 src/tools/timestamp/timestamp.blp:251
+#: src/tools/timestamp/timestamp.blp:288
 msgid "Date"
 msgstr ""
 
@@ -1787,8 +1824,8 @@ msgid " 8-Jul-2001"
 msgstr ""
 
 #: src/tools/cron_parser/cron_parser.blp:303
-#: src/tools/timestamp/timestamp.blp:164 src/tools/timestamp/timestamp.blp:260
-#: src/tools/timestamp/timestamp.blp:296
+#: src/tools/timestamp/timestamp.blp:164 src/tools/timestamp/timestamp.blp:261
+#: src/tools/timestamp/timestamp.blp:298
 msgid "Time"
 msgstr ""
 
@@ -2292,13 +2329,19 @@ msgstr ""
 msgid "Invalid JSON Document"
 msgstr ""
 
-#: src/tools/json_validator/json_validator.rs:73
+#. TRANSLATORS: line as in line of a document
+#: src/tools/json_validator/json_validator.rs:63
+#, rust-format
+msgid "line {num}: "
+msgstr ""
+
+#: src/tools/json_validator/json_validator.rs:76
 msgid "The document is valid against the provided schema."
 msgid_plural "The document is valid against the provided schema."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/tools/json_validator/json_validator.rs:81
+#: src/tools/json_validator/json_validator.rs:84
 #: src/tools/xml_validator/xml_validator.rs:56
 #, rust-format
 msgid "The document does not match the provided schema (1 violation)."
@@ -2307,11 +2350,11 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/tools/json_validator/json_validator.rs:98
+#: src/tools/json_validator/json_validator.rs:101
 msgid "JSON Document"
 msgstr ""
 
-#: src/tools/json_validator/json_validator.rs:102
+#: src/tools/json_validator/json_validator.rs:105
 msgid "JSON Schema"
 msgstr ""
 
@@ -2622,6 +2665,25 @@ msgstr ""
 
 #: src/tools/number_bases/number_bases.blp:48
 msgid "Hexadecimal"
+msgstr ""
+
+#: src/tools/qrcode/generator.rs:71
+#, rust-format
+msgid "QR error: {msg}"
+msgstr ""
+
+#: src/tools/qrcode/generator.rs:80
+msgid "Failed to get temporary file path"
+msgstr ""
+
+#: src/tools/qrcode/generator.rs:83
+#, rust-format
+msgid "Image save error: {msg}"
+msgstr ""
+
+#: src/tools/qrcode/generator.rs:86
+#, rust-format
+msgid "Temporary file error: {msg}"
 msgstr ""
 
 #: src/tools/qrcode/mod.rs:20
@@ -2939,6 +3001,10 @@ msgstr ""
 msgid "Text"
 msgstr ""
 
+#: src/tools/regex/regex.rs:157
+msgid "Regex matching task failed unexpectedly"
+msgstr ""
+
 #: src/tools/sql_formatter/mod.rs:20
 msgctxt "Tool Title"
 msgid "SQL Formatter"
@@ -3013,6 +3079,10 @@ msgstr ""
 
 #: src/tools/text_diff/text_diff.blp:61
 msgid "Differences"
+msgstr ""
+
+#: src/tools/text_diff/text_diff.rs:169
+msgid "An unexpected error occurred while computing the diff."
 msgstr ""
 
 #: src/tools/text_inspector/mod.rs:20
@@ -3286,8 +3356,12 @@ msgstr ""
 msgid "Short Format"
 msgstr ""
 
-#: src/tools/timestamp/timestamp.blp:273
+#: src/tools/timestamp/timestamp.blp:274
 msgid "Long Format"
+msgstr ""
+
+#: src/tools/timestamp/timestamp.blp:311
+msgid "Full Long Format"
 msgstr ""
 
 #: src/tools/timestamp/timestamp.rs:218

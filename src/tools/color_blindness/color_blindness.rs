@@ -7,16 +7,15 @@
 
 use adw::subclass::prelude::*;
 use gtk::prelude::*;
-use gtk::{glib, CompositeTemplate};
+use gtk::{gio, glib, CompositeTemplate};
+
+use adw::prelude::ComboRowExt;
+use color_blinder::{Config, FilterKind, ProcessingStyle, RgbaBuf};
+use gettextrs::{gettext, pgettext};
+
+use crate::core::widgets::ImageArea;
 
 mod imp {
-    use adw::prelude::ComboRowExt;
-    use color_blinder::{Config, FilterKind, ProcessingStyle, RgbaBuf};
-    use gettextrs::gettext;
-    use gtk::gio;
-
-    use crate::core::widgets::ImageArea;
-
     use super::*;
 
     #[derive(Debug, Default, CompositeTemplate)]
@@ -95,7 +94,7 @@ mod imp {
             let obj = self.obj().clone();
             let toast = adw::Toast::builder()
                 .title(gettext("Image saved"))
-                .button_label("Open")
+                .button_label(pgettext("Verb/action", "Open"))
                 .build();
             toast.connect_button_clicked(move |_| {
                 let parent = obj.root().and_downcast::<gtk::Window>();
@@ -140,7 +139,7 @@ mod imp {
             };
 
             let Some(original_image_file) = original_image.path() else {
-                self.show_error_toast("Unable to access the seelected image file.");
+                self.show_error_toast(gettext("Unable to access the selected image file."));
                 return;
             };
 

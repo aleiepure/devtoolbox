@@ -58,7 +58,10 @@ impl SchemaValidator for JsonValidator {
                 let mut message = String::new();
 
                 if !is_single {
-                    message.push_str(&format!("line {}: ", json_document.line));
+                    message.push_str(
+                        // TRANSLATORS: line as in line of a document
+                        &gettext("line {num}: ").replace("{num}", &json_document.line.to_string()),
+                    );
                 }
                 if !path.is_empty() {
                     message.push_str(&format!("{path}: "));

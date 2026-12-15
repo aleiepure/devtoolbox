@@ -14,6 +14,7 @@ use std::path::Path;
 use dprint_plugin_json::{
     configuration::ConfigurationBuilder, format_text as dprint_format_text, FormatMemory,
 };
+use gettextrs::gettext;
 use jsonc_parser::parse_to_serde_value;
 use serde_json::Value;
 
@@ -40,7 +41,7 @@ pub const FILE_EXTENSIONS: &str = "json,jsonc,jsonl,ndjson";
 pub fn parse_single_value(text: &str) -> Result<Value, String> {
     let text = text.trim();
     if text.is_empty() {
-        return Err("Empty input".to_string());
+        return Err(gettext("Input is empty"));
     }
 
     parse_to_serde_value::<Value>(text, &Default::default()).map_err(|e| e.to_string())
@@ -50,7 +51,7 @@ pub fn parse_single_value(text: &str) -> Result<Value, String> {
 pub fn parse_documents(text: &str) -> Result<(JsonDialect, Vec<JsonDocument>), String> {
     let trimmed = text.trim();
     if trimmed.is_empty() {
-        return Err("Input is empty".to_string());
+        return Err(gettext("Input is empty"));
     }
 
     match parse_to_serde_value::<Value>(trimmed, &Default::default()) {

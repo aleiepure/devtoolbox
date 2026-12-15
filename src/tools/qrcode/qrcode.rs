@@ -14,7 +14,7 @@ use std::cell::RefCell;
 use std::error::Error;
 
 use adw::prelude::ComboRowExt;
-use gettextrs::gettext;
+use gettextrs::{gettext, pgettext};
 
 use crate::{
     core::widgets::{ActionableEntryRow, ImageArea},
@@ -217,7 +217,7 @@ mod imp {
             let obj = self.obj().clone();
             let toast = adw::Toast::builder()
                 .title(gettext("Image saved"))
-                .button_label("Open")
+                .button_label(pgettext("Verb/action", "Open"))
                 .build();
             toast.connect_button_clicked(move |_| {
                 let parent = obj.root().and_downcast::<gtk::Window>();

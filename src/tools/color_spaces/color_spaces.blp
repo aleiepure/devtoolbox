@@ -100,7 +100,8 @@ template $ColorSpacesWidget: Adw.Bin {
             }
 
             $ActionableEntryRow hex_entryrow {
-              title: "Hex";
+              // TRANSLATORS: Hex as in hexadecimal representation, change if the translation has an equivalent term in the target language
+              title: _("Hex");
               copy-button-visible: true;
               clear-button-visible: true;
               // changed connected in Rust to access signal handler
@@ -259,7 +260,8 @@ template $ColorSpacesWidget: Adw.Bin {
             }
 
             $ActionableEntryRow alpha_entryrow {
-              title: "Alpha";
+              // TRANSLATORS: Alpha as in alpha channel/transparency, change if the translation has an equivalent term
+              title: _("Alpha");
               copy-button-visible: true;
               clear-button-visible: true;
               visible: bind $is_web_format_not_selected_closure(output_format_comborow.selected) as <bool>;

@@ -11,12 +11,14 @@ use gtk::{gio, glib, CompositeTemplate};
 
 use std::cell::RefCell;
 
-mod imp {
-    use crate::{
-        core::widgets::TextArea,
-        tools::text_diff::diff::{self, HighlightType},
-    };
+use gettextrs::gettext;
 
+use crate::{
+    core::widgets::TextArea,
+    tools::text_diff::diff::{self, HighlightType},
+};
+
+mod imp {
     use super::*;
 
     #[derive(Debug, Default, CompositeTemplate)]
@@ -163,7 +165,9 @@ mod imp {
                     Err(_) => {
                         imp.toast_overlay.add_toast(
                             adw::Toast::builder()
-                                .title("An unexpected error occurred while computing the diff.")
+                                .title(gettext(
+                                    "An unexpected error occurred while computing the diff.",
+                                ))
                                 .build(),
                         );
                     }

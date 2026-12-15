@@ -5,6 +5,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
+use gettextrs::gettext;
 use gtk::gio;
 use image::Luma;
 use qrcode::QrCode;
@@ -66,20 +67,25 @@ impl WifiSecurityImpl for WifiSecurity {
 
 pub fn generate_from_text(text: &str) -> Result<gio::File, Box<dyn std::error::Error>> {
     // QR code generation
-    let code = QrCode::new(text.as_bytes()).map_err(|e| format!("QR error: {e}"))?;
+    let code = QrCode::new(text.as_bytes())
+        .map_err(|e| gettext("QR error: {msg}").replace("{msg}", &e.to_string()))?;
     let image = code.render::<Luma<u8>>().build();
 
     let file = gio::File::new_tmp(Some(&"devtoolbox_XXXXXX.png"));
     match file {
         Ok(file_and_stream) => {
             let file = file_and_stream.0;
-            let path = file.path().ok_or("Failed to get temporary file path")?;
+            let path = file
+                .path()
+                .ok_or(gettext("Failed to get temporary file path"))?;
             image
                 .save(&path)
-                .map_err(|e| format!("Image save error: {e}"))?;
+                .map_err(|e| gettext("Image save error: {msg}").replace("{msg}", &e.to_string()))?;
             Ok(file)
         }
-        Err(e) => Err(format!("Temporary file error: {e}").into()),
+        Err(e) => Err(gettext("Temporary file error: {msg}")
+            .replace("{msg}", &e.to_string())
+            .into()),
     }
 }
 pub fn generate_from_lat_lon(

@@ -6,6 +6,7 @@
  */
 
 use crate::core::json_utils;
+use gettextrs::gettext;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum ConfigFormat {
@@ -53,7 +54,7 @@ pub fn validate_yaml(input: &str) -> Result<serde_yaml_ng::Value, String> {
 
     // Double-check that it's not JSON
     if json_utils::parse_documents(input).is_ok() {
-        return Err("Input is JSON".to_string());
+        return Err(gettext("Input is JSON"));
     }
 
     Ok(value)

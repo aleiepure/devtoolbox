@@ -491,7 +491,7 @@ fn build_extension_sections(
             ParsedExtension::SubjectKeyIdentifier(ski) => Some((
                 ExtCategory::Named,
                 CertSection {
-                    title: "Subject Key Identifier".to_string(),
+                    title: gettext("Subject Key Identifier"),
                     fields: vec![CertField {
                         label: gettext("Key Identifier"),
                         value: CertFieldValue::HexData(ski.0.to_vec()),
@@ -583,7 +583,12 @@ fn build_extension_sections(
                         }
                         let names: Vec<String> =
                             crl_issuer.iter().map(format_general_name).collect();
-                        write!(&mut desc, "CRL Issuer: {}", names.join(", ")).unwrap();
+                        write!(
+                            &mut desc,
+                            "{}",
+                            gettext("CRL Issuer: {names}").replace("{names}", &names.join(", "))
+                        )
+                        .unwrap();
                     }
 
                     fields.push(CertField {
@@ -644,7 +649,7 @@ fn build_extension_sections(
                                 value: CertFieldValue::Text(oid_str),
                             },
                             CertField {
-                                label: "Value".to_string(),
+                                label: gettext("Value"),
                                 value: CertFieldValue::HexData(ext.value.to_vec()),
                             },
                         ],

@@ -7,15 +7,14 @@
 
 use adw::subclass::prelude::*;
 use gtk::prelude::*;
-use gtk::{gio, glib, glib::Properties, CompositeTemplate};
+use gtk::{gdk, gio, glib, glib::Properties, CompositeTemplate};
 
 use std::cell::RefCell;
+use gettextrs::gettext;
+
+use crate::core::widgets::TextArea;
 
 mod imp {
-    use gtk::gdk;
-
-    use crate::core::widgets::TextArea;
-
     use super::*;
 
     #[derive(Debug, Default, CompositeTemplate, Properties)]
@@ -155,7 +154,7 @@ mod imp {
                     Err(_) => {
                         imp.regex_textarea.set_error(true);
                         imp.regex_textarea
-                            .set_error_label("Regex matching task failed unexpectedly");
+                            .set_error_label(gettext("Regex matching task failed unexpectedly"));
                     }
                 }
 
