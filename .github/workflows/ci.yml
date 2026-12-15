@@ -66,11 +66,14 @@ jobs:
         run: ./utils/lint-blueprint.sh
 
   flatpak:
-    name: Flatpak
+    name: Flatpak Build
     container:
       image: ghcr.io/flathub-infra/flatpak-github-actions:gnome-51
       options: --privileged
+      volumes:
+        - /var/lib/flatpak # workaround until flatpak/flatpak#7055 is merged
     strategy:
+      fail-fast: false
       matrix:
         variant:
           - arch: x86_64
