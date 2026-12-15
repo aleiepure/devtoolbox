@@ -4,6 +4,9 @@ version = "2.0.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
 
+[lints.clippy]
+module_inception = "allow"
+
 [dependencies]
 gettext-rs = { version = "0.9.0", features = ["gettext-system"] }
 gtk = { version = "0.11.1", package = "gtk4", features = ["gnome_50"] }

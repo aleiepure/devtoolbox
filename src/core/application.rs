@@ -96,13 +96,13 @@ mod imp {
 
             if let Some(value) = options.lookup_value("tool", Some(glib::VariantTy::STRING)) {
                 self.activate();
-                let _ = app.activate_action("show-tool", Some(&value));
+                app.activate_action("show-tool", Some(&value));
                 return 0.into();
             }
 
             if let Some(value) = options.lookup_value("search", Some(glib::VariantTy::STRING)) {
                 self.activate();
-                let _ = app.activate_action("search", Some(&value));
+                app.activate_action("search", Some(&value));
                 return 0.into();
             }
 

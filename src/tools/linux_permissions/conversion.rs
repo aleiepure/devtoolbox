@@ -58,7 +58,7 @@ pub fn parse_from_symbolic(symbolic: &str) -> Option<u16> {
     let mut special = [false; 3];
 
     // Owner permissions
-    permissions[0] = symbolic.chars().nth(0)? == 'r';
+    permissions[0] = symbolic.chars().next()? == 'r';
     permissions[1] = symbolic.chars().nth(1)? == 'w';
     match symbolic.chars().nth(2)? {
         'x' => permissions[2] = true,

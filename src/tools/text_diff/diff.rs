@@ -15,13 +15,13 @@ pub enum HighlightType {
     Added,
 }
 
-pub fn compute_diff(
-    old_text: &str,
-    new_text: &str,
-) -> Result<(String, Vec<(HighlightType, usize, usize)>), String> {
+pub type HighlighRange = (HighlightType, usize, usize);
+pub type Highlights = Vec<HighlighRange>;
+
+pub fn compute_diff(old_text: &str, new_text: &str) -> Result<(String, Highlights), String> {
     let diff = TextDiff::from_lines(old_text, new_text);
     let mut output = String::new();
-    let mut highlights: Vec<(HighlightType, usize, usize)> = Vec::new();
+    let mut highlights: Highlights = Vec::new();
     let mut line_meta: Vec<(usize, String, ChangeTag)> = Vec::new();
 
     for change in diff.iter_all_changes() {
@@ -86,7 +86,7 @@ fn add_char_level_diff_highlights(
     added_line: &str,
     removed_start: usize,
     added_start: usize,
-    highlights: &mut Vec<(HighlightType, usize, usize)>,
+    highlights: &mut Highlights,
 ) {
     let inline = TextDiff::from_chars(removed_line, added_line);
     let mut removed_offset = 0usize;

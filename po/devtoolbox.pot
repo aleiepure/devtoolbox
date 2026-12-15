@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: devtoolbox\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-14 17:54+0100\n"
+"POT-Creation-Date: 2026-12-15 15:36+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -120,11 +120,11 @@ msgctxt "command line argument"
 msgid "Search in-app for tools"
 msgstr ""
 
-#: src/core/options.rs:164
+#: src/core/options.rs:165
 msgid "Indents"
 msgstr ""
 
-#: src/core/options.rs:165
+#: src/core/options.rs:166
 msgid "Number of spaces to use for indentation"
 msgstr ""
 
@@ -912,7 +912,7 @@ msgid "simulated_image.png"
 msgstr ""
 
 #: src/tools/color_blindness/color_blindness.rs:97
-#: src/tools/qrcode/qrcode.rs:240
+#: src/tools/qrcode/qrcode.rs:219
 msgid "Image saved"
 msgstr ""
 
@@ -1358,7 +1358,7 @@ msgstr ""
 msgid "Specific minutes"
 msgstr ""
 
-#: src/tools/cron_gen/cron_gen.blp:104 src/tools/cron_gen/cron.rs:113
+#: src/tools/cron_gen/cron_gen.blp:104 src/tools/cron_gen/cron.rs:101
 msgid "Any minute"
 msgstr ""
 
@@ -1390,7 +1390,7 @@ msgstr ""
 msgid "Specific hours"
 msgstr ""
 
-#: src/tools/cron_gen/cron_gen.blp:249 src/tools/cron_gen/cron.rs:114
+#: src/tools/cron_gen/cron_gen.blp:249 src/tools/cron_gen/cron.rs:102
 msgid "Any hour"
 msgstr ""
 
@@ -1422,7 +1422,7 @@ msgstr ""
 msgid "Specific Days"
 msgstr ""
 
-#: src/tools/cron_gen/cron_gen.blp:394 src/tools/cron_gen/cron.rs:115
+#: src/tools/cron_gen/cron_gen.blp:394 src/tools/cron_gen/cron.rs:103
 msgid "Any day"
 msgstr ""
 
@@ -1454,7 +1454,7 @@ msgstr ""
 msgid "Specific Months"
 msgstr ""
 
-#: src/tools/cron_gen/cron_gen.blp:539 src/tools/cron_gen/cron.rs:116
+#: src/tools/cron_gen/cron_gen.blp:539 src/tools/cron_gen/cron.rs:104
 msgid "Any month"
 msgstr ""
 
@@ -1482,7 +1482,7 @@ msgstr ""
 msgid "Specific Days of Week"
 msgstr ""
 
-#: src/tools/cron_gen/cron_gen.blp:691 src/tools/cron_gen/cron.rs:117
+#: src/tools/cron_gen/cron_gen.blp:691 src/tools/cron_gen/cron.rs:105
 msgid "Any day of week"
 msgstr ""
 
@@ -1502,103 +1502,103 @@ msgstr ""
 msgid "CRON expression"
 msgstr ""
 
-#: src/tools/cron_gen/cron_gen.rs:570
+#: src/tools/cron_gen/cron_gen.rs:550
 msgid "Multiple selected"
 msgstr ""
 
-#: src/tools/cron_gen/cron_gen.rs:583
+#: src/tools/cron_gen/cron_gen.rs:563
 msgid "January"
 msgstr ""
 
-#: src/tools/cron_gen/cron_gen.rs:584
+#: src/tools/cron_gen/cron_gen.rs:564
 msgid "February"
 msgstr ""
 
-#: src/tools/cron_gen/cron_gen.rs:585
+#: src/tools/cron_gen/cron_gen.rs:565
 msgid "March"
 msgstr ""
 
-#: src/tools/cron_gen/cron_gen.rs:586
+#: src/tools/cron_gen/cron_gen.rs:566
 msgid "April"
 msgstr ""
 
-#: src/tools/cron_gen/cron_gen.rs:587
+#: src/tools/cron_gen/cron_gen.rs:567
 msgid "May"
 msgstr ""
 
-#: src/tools/cron_gen/cron_gen.rs:588
+#: src/tools/cron_gen/cron_gen.rs:568
 msgid "June"
 msgstr ""
 
-#: src/tools/cron_gen/cron_gen.rs:589 src/tools/cron_parser/cron_parser.blp:182
+#: src/tools/cron_gen/cron_gen.rs:569 src/tools/cron_parser/cron_parser.blp:182
 msgid "July"
 msgstr ""
 
-#: src/tools/cron_gen/cron_gen.rs:590
+#: src/tools/cron_gen/cron_gen.rs:570
 msgid "August"
 msgstr ""
 
-#: src/tools/cron_gen/cron_gen.rs:591
+#: src/tools/cron_gen/cron_gen.rs:571
 msgid "September"
 msgstr ""
 
-#: src/tools/cron_gen/cron_gen.rs:592
+#: src/tools/cron_gen/cron_gen.rs:572
 msgid "October"
 msgstr ""
 
-#: src/tools/cron_gen/cron_gen.rs:593
+#: src/tools/cron_gen/cron_gen.rs:573
 msgid "November"
 msgstr ""
 
-#: src/tools/cron_gen/cron_gen.rs:594
+#: src/tools/cron_gen/cron_gen.rs:574
 msgid "December"
 msgstr ""
 
-#: src/tools/cron_gen/cron_gen.rs:600 src/tools/cron_parser/cron_parser.blp:218
+#: src/tools/cron_gen/cron_gen.rs:580 src/tools/cron_parser/cron_parser.blp:218
 msgid "Sunday"
 msgstr ""
 
-#: src/tools/cron_gen/cron_gen.rs:601
+#: src/tools/cron_gen/cron_gen.rs:581
 msgid "Monday"
 msgstr ""
 
-#: src/tools/cron_gen/cron_gen.rs:602
+#: src/tools/cron_gen/cron_gen.rs:582
 msgid "Tuesday"
 msgstr ""
 
-#: src/tools/cron_gen/cron_gen.rs:603
+#: src/tools/cron_gen/cron_gen.rs:583
 msgid "Wednesday"
 msgstr ""
 
-#: src/tools/cron_gen/cron_gen.rs:604
+#: src/tools/cron_gen/cron_gen.rs:584
 msgid "Thursday"
 msgstr ""
 
-#: src/tools/cron_gen/cron_gen.rs:605
+#: src/tools/cron_gen/cron_gen.rs:585
 msgid "Friday"
 msgstr ""
 
-#: src/tools/cron_gen/cron_gen.rs:606
+#: src/tools/cron_gen/cron_gen.rs:586
 msgid "Saturday"
 msgstr ""
 
-#: src/tools/cron_gen/cron.rs:123
+#: src/tools/cron_gen/cron.rs:111
 msgid "Select minutes"
 msgstr ""
 
-#: src/tools/cron_gen/cron.rs:124
+#: src/tools/cron_gen/cron.rs:112
 msgid "Select hours"
 msgstr ""
 
-#: src/tools/cron_gen/cron.rs:125
+#: src/tools/cron_gen/cron.rs:113
 msgid "Select days"
 msgstr ""
 
-#: src/tools/cron_gen/cron.rs:126
+#: src/tools/cron_gen/cron.rs:114
 msgid "Select months"
 msgstr ""
 
-#: src/tools/cron_gen/cron.rs:127
+#: src/tools/cron_gen/cron.rs:115
 msgid "Select days of week"
 msgstr ""
 
@@ -2725,7 +2725,7 @@ msgstr ""
 msgid "Not set"
 msgstr ""
 
-#: src/tools/qrcode/qrcode.blp:180 src/tools/qrcode/qrcode.rs:208
+#: src/tools/qrcode/qrcode.blp:180 src/tools/qrcode/qrcode.rs:187
 msgid "Not Set"
 msgstr ""
 
@@ -2765,7 +2765,7 @@ msgstr ""
 msgid "QR Code Preview"
 msgstr ""
 
-#: src/tools/qrcode/qrcode.rs:347 src/tools/qrcode/qrcode.rs:369
+#: src/tools/qrcode/qrcode.rs:326 src/tools/qrcode/qrcode.rs:348
 msgid "Showing QR code with previous valid data"
 msgstr ""
 
@@ -3290,11 +3290,11 @@ msgstr ""
 msgid "Long Format"
 msgstr ""
 
-#: src/tools/timestamp/timestamp.rs:221
+#: src/tools/timestamp/timestamp.rs:218
 msgid "Timezone"
 msgstr ""
 
-#: src/tools/timestamp/timestamp.rs:222
+#: src/tools/timestamp/timestamp.rs:219
 msgid "Select the timezone for conversion"
 msgstr ""
 

@@ -34,7 +34,7 @@ impl TryFrom<u32> for ConfigFormat {
 }
 
 impl ConfigFormat {
-    pub fn to_str(&self) -> &'static str {
+    pub fn to_str(self) -> &'static str {
         match self {
             ConfigFormat::Json => "json",
             ConfigFormat::Yaml => "yaml",

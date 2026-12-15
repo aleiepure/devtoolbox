@@ -179,5 +179,5 @@ fn jsonl_lines(text: &str) -> Option<Vec<(usize, &str)>> {
 }
 
 fn trim_trailing_newlines(text: &str) -> &str {
-    text.trim_end_matches(|c| c == '\n' || c == '\r')
+    text.trim_end_matches(['\n', '\r'])
 }

@@ -206,7 +206,7 @@ mod imp {
 
                 for ext_list in self.obj().filter_custom_file_extensions() {
                     for ext in ext_list.split(',') {
-                        custom_filter.add_suffix(&ext.trim().trim_start_matches('.'));
+                        custom_filter.add_suffix(ext.trim().trim_start_matches('.'));
                     }
                 }
                 filter_store.append(&custom_filter);
@@ -240,7 +240,7 @@ mod imp {
                     if !dismissed {
                         // Translator: {message} is replaced with the error message
                         let tmpl = pgettext("Error message", "Unable to open file: {message}");
-                        let msg = tmpl.replace("{message}", &err.message());
+                        let msg = tmpl.replace("{message}", err.message());
                         self.obj().emit_by_name::<()>("error", &[&msg]);
                     }
                 }
@@ -326,7 +326,7 @@ mod imp {
                     if !dismissed {
                         // Translator: {message} is replaced with the error message
                         let tmpl = pgettext("Error message", "Unable to save file: {message}");
-                        let msg = tmpl.replace("{message}", &err.message());
+                        let msg = tmpl.replace("{message}", err.message());
                         self.obj().emit_by_name::<()>("error", &[&msg]);
                     }
                 }
@@ -367,7 +367,7 @@ mod imp {
                     if let Some(image_area) = image_area.upgrade() {
                         // Translator: {message} is replaced with the error message
                         let tmpl = pgettext("Error message", "Unable to open file: {message}");
-                        let msg = tmpl.replace("{message}", &err.message());
+                        let msg = tmpl.replace("{message}", err.message());
                         image_area.emit_by_name::<()>("error", &[&msg]);
                     }
                 }

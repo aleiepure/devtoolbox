@@ -33,7 +33,7 @@ impl CronMode {
     }
 
     /// Generate CRON string representation
-    pub fn to_cron_string(&self, params: &CronModeParams) -> String {
+    pub fn to_cron_string(self, params: &CronModeParams) -> String {
         match self {
             CronMode::Every => "*".to_string(),
             CronMode::Repeated => format!(
@@ -59,25 +59,13 @@ impl CronMode {
 }
 
 /// Parameters associated with each CronMode
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Default)]
 pub struct CronModeParams {
     pub repeated_interval: Option<u32>, // For Repeated mode
     pub repeated_start: Option<u32>,    // For Repeated mode
     pub range_start: Option<u32>,       // For Range mode
     pub range_end: Option<u32>,         // For Range mode
     pub values: Option<Vec<u32>>,       // For List mode
-}
-
-impl Default for CronModeParams {
-    fn default() -> Self {
-        CronModeParams {
-            repeated_interval: None,
-            repeated_start: None,
-            range_start: None,
-            range_end: None,
-            values: None,
-        }
-    }
 }
 
 #[derive(Debug, Clone, Copy)]

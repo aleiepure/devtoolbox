@@ -135,49 +135,28 @@ mod imp {
         // Closures
         #[template_callback]
         fn is_text_url_closure(&self, type_index: u32) -> bool {
-            if QrcodeType::from_index(type_index) == Some(QrcodeType::TextUrl) {
-                true
-            } else {
-                false
-            }
+            QrcodeType::from_index(type_index) == Some(QrcodeType::TextUrl)
         }
 
         #[template_callback]
         fn is_geo_location_closure(&self, type_index: u32) -> bool {
-            if QrcodeType::from_index(type_index) == Some(QrcodeType::GeoLocation) {
-                true
-            } else {
-                false
-            }
+            QrcodeType::from_index(type_index) == Some(QrcodeType::GeoLocation)
         }
 
         #[template_callback]
         fn is_wifi_closure(&self, type_index: u32) -> bool {
-            if QrcodeType::from_index(type_index) == Some(QrcodeType::Wifi) {
-                true
-            } else {
-                false
-            }
+            QrcodeType::from_index(type_index) == Some(QrcodeType::Wifi)
         }
 
         #[template_callback]
         fn is_wifi_needs_password_closure(&self, type_index: u32, security_index: u32) -> bool {
-            if QrcodeType::from_index(type_index) == Some(QrcodeType::Wifi)
+            QrcodeType::from_index(type_index) == Some(QrcodeType::Wifi)
                 && WifiSecurity::from_index(security_index) != Some(WifiSecurity::None)
-            {
-                true
-            } else {
-                false
-            }
         }
 
         #[template_callback]
         fn is_contact_closure(&self, type_index: u32) -> bool {
-            if QrcodeType::from_index(type_index) == Some(QrcodeType::Contact) {
-                true
-            } else {
-                false
-            }
+            QrcodeType::from_index(type_index) == Some(QrcodeType::Contact)
         }
 
         // Signal handlers
@@ -258,7 +237,7 @@ mod imp {
 
         // Other methods
         fn do_generation(&self) {
-            match QrcodeType::from_index(self.type_comborow.selected() as u32) {
+            match QrcodeType::from_index(self.type_comborow.selected()) {
                 Some(QrcodeType::TextUrl) => self.do_text_url_generation(),
                 Some(QrcodeType::GeoLocation) => self.do_geo_location_generation(),
                 Some(QrcodeType::Wifi) => self.do_wifi_generation(),
@@ -351,7 +330,7 @@ mod imp {
 
         fn do_wifi_generation(&self) {
             let ssid = self.wifi_ssid_entryrow.text();
-            let security_index = self.wifi_security_comborow.selected() as u32;
+            let security_index = self.wifi_security_comborow.selected();
             let password = self.wifi_password_entryrow.text();
             let hidden = self.wifi_hidden_switchrow.is_active();
 

@@ -40,7 +40,7 @@ impl ConversionResult {
 pub fn do_conversion(input: &str, from: Base) -> ConversionResult {
     let value = match from {
         Base::Ascii | Base::Utf8 => input.chars().next().map(|c| c as u32),
-        Base::Decimal => u32::from_str_radix(input.trim(), 10).ok(),
+        Base::Decimal => input.trim().parse::<u32>().ok(),
         Base::Binary => u32::from_str_radix(input.trim(), 2).ok(),
         Base::Octal => u32::from_str_radix(input.trim(), 8).ok(),
         Base::Hexadecimal => u32::from_str_radix(input.trim(), 16).ok(),

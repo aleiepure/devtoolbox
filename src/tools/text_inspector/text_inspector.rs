@@ -73,7 +73,7 @@ mod imp {
         // Template callbacks and closures
         #[template_callback]
         fn on_signal_notify_selected_case_comborow(&self) {
-            if self.text_area.text().len() == 0 {
+            if self.text_area.text().is_empty() {
                 return;
             }
 

@@ -88,6 +88,7 @@ impl ToolOption {
         }
     }
 
+    #[allow(clippy::too_many_arguments)]
     pub fn number(
         id: &'static str,
         icon: &'static str,

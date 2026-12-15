@@ -12,14 +12,14 @@ use std::rc::Rc;
 
 use crate::core::options::{ToolOption, ToolOptionKind, ToolOptionValue, ToolOptions};
 
-/// Reusable builder for the options rows of a tool view.
-///
-/// A tool view hands this helper a `adw::PreferencesGroup`, the options declared
-/// by the tool, and a changed callback. The helper creates one row per option,
-/// keeps them in sync with `visible_when` rules, and can read the current values
-/// back as [`ToolOptions`].
-///
-/// Not a widget itself, only manages rows inside a group the view already owns.
+// Reusable builder for the options rows of a tool view.
+//
+// A tool view hands this helper a `adw::PreferencesGroup`, the options declared
+// by the tool, and a changed callback. The helper creates one row per option,
+// keeps them in sync with `visible_when` rules, and can read the current values
+// back as [`ToolOptions`].
+//
+// Not a widget itself, only manages rows inside a group the view already owns.
 
 enum OptionRow {
     Switch(adw::SwitchRow),

@@ -148,7 +148,7 @@ mod imp {
                     if !dismissed {
                         // Translator: {message} is replaced with the error message
                         let tmpl = pgettext("Error message", "Unable to open file: {message}");
-                        let msg = tmpl.replace("{message}", &err.message());
+                        let msg = tmpl.replace("{message}", err.message());
                         self.obj().emit_by_name::<()>("error", &[&msg]);
                     }
                 }

@@ -448,60 +448,40 @@ mod imp {
         fn update_field_visibility(&self, field: CronField, mode: CronMode) {
             let obj = self.obj();
 
-            let (set_every, set_list, set_range): (
-                Box<dyn Fn(bool)>,
-                Box<dyn Fn(bool)>,
-                Box<dyn Fn(bool)>,
-            ) = match field {
-                CronField::Minutes => (
-                    Box::new(|v| obj.set_minutes_every_visible(v)),
-                    Box::new(|v| obj.set_minutes_list_visible(v)),
-                    Box::new(|v| obj.set_minutes_range_visible(v)),
-                ),
-                CronField::Hours => (
-                    Box::new(|v| obj.set_hours_every_visible(v)),
-                    Box::new(|v| obj.set_hours_list_visible(v)),
-                    Box::new(|v| obj.set_hours_range_visible(v)),
-                ),
-                CronField::DayOfMonth => (
-                    Box::new(|v| obj.set_day_every_visible(v)),
-                    Box::new(|v| obj.set_day_list_visible(v)),
-                    Box::new(|v| obj.set_day_range_visible(v)),
-                ),
-                CronField::Month => (
-                    Box::new(|v| obj.set_month_every_visible(v)),
-                    Box::new(|v| obj.set_month_list_visible(v)),
-                    Box::new(|v| obj.set_month_range_visible(v)),
-                ),
-                CronField::DayOfWeek => (
-                    Box::new(|v| obj.set_dayofweek_every_visible(v)),
-                    Box::new(|v| obj.set_dayofweek_list_visible(v)),
-                    Box::new(|v| obj.set_dayofweek_range_visible(v)),
-                ),
+            let (every, list, range) = match mode {
+                CronMode::Every => (false, false, false),
+                CronMode::Repeated => (true, false, false),
+                CronMode::List => (false, true, false),
+                CronMode::Range => (false, false, true),
             };
 
-            match mode {
-                CronMode::Every => {
-                    set_every(false);
-                    set_list(false);
-                    set_range(false);
-                }
-                CronMode::Repeated => {
-                    set_every(true);
-                    set_list(false);
-                    set_range(false);
-                }
-                CronMode::List => {
-                    set_every(false);
-                    set_list(true);
-                    set_range(false);
-                }
-                CronMode::Range => {
-                    set_every(false);
-                    set_list(false);
-                    set_range(true);
-                }
-            }
+            match field {
+                CronField::Minutes => (
+                    obj.set_minutes_every_visible(every),
+                    obj.set_minutes_list_visible(list),
+                    obj.set_minutes_range_visible(range),
+                ),
+                CronField::Hours => (
+                    obj.set_hours_every_visible(every),
+                    obj.set_hours_list_visible(list),
+                    obj.set_hours_range_visible(range),
+                ),
+                CronField::DayOfMonth => (
+                    obj.set_day_every_visible(every),
+                    obj.set_day_list_visible(list),
+                    obj.set_day_range_visible(range),
+                ),
+                CronField::Month => (
+                    obj.set_month_every_visible(every),
+                    obj.set_month_list_visible(list),
+                    obj.set_month_range_visible(range),
+                ),
+                CronField::DayOfWeek => (
+                    obj.set_dayofweek_every_visible(every),
+                    obj.set_dayofweek_list_visible(list),
+                    obj.set_dayofweek_range_visible(range),
+                ),
+            };
         }
 
         fn populate_list_popover(

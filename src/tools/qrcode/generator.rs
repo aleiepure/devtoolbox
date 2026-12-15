@@ -41,7 +41,7 @@ impl QrcodeTypeImpl for QrcodeType {
 #[derive(Debug, PartialEq, Clone, Copy)]
 pub enum WifiSecurity {
     None,
-    WEP,
+    Wep,
     WpaWpa2,
     Wpa3Personal,
 }
@@ -56,7 +56,7 @@ impl WifiSecurityImpl for WifiSecurity {
     fn from_index(index: u32) -> Option<Self> {
         match index {
             0 => Some(WifiSecurity::None),
-            1 => Some(WifiSecurity::WEP),
+            1 => Some(WifiSecurity::Wep),
             2 => Some(WifiSecurity::WpaWpa2),
             3 => Some(WifiSecurity::Wpa3Personal),
             _ => unreachable!("Invalid security type index: {index}"),
@@ -97,7 +97,7 @@ pub fn generate_from_wifi(
 ) -> Result<gio::File, Box<dyn std::error::Error>> {
     let security_str = match security {
         WifiSecurity::None => "nopass",
-        WifiSecurity::WEP => "WEP",
+        WifiSecurity::Wep => "WEP",
         WifiSecurity::WpaWpa2 => "WPA",
         WifiSecurity::Wpa3Personal => "WPA3",
     };
@@ -110,7 +110,7 @@ pub fn generate_from_wifi(
     if hidden {
         encoded_string.push_str("H:true;");
     }
-    encoded_string.push_str(";");
+    encoded_string.push(';');
     generate_from_text(&encoded_string)
 }
 

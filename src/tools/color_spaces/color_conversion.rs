@@ -26,7 +26,7 @@ impl Color {
         }
     }
 
-    pub fn to_rgb_srgb(&self) -> Srgb {
+    pub fn to_rgb_srgb(self) -> Srgb {
         Srgb::new(self.red, self.green, self.blue)
     }
 

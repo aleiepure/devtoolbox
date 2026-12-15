@@ -82,7 +82,7 @@ pub static ALL_TOOLS: Lazy<Vec<&'static ToolMetadata>> = Lazy::new(|| {
         &*json_validator::JSON_VALIDATOR_TOOL_METADATA,
         &*xml_validator::XML_VALIDATOR_TOOL_METADATA,
     ];
-    tools.sort_by(|a, b| a.category.cmp(&b.category));
+    tools.sort_by(|a, b| a.category.cmp(b.category));
     tools
 });
 

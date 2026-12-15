@@ -261,7 +261,7 @@ mod imp {
                     if !dismissed {
                         // Translator: {message} is replaced with the error message
                         let tmpl = pgettext("Error message", "Unable to open file: {message}");
-                        let msg = tmpl.replace("{message}", &err.message());
+                        let msg = tmpl.replace("{message}", err.message());
                         self.obj().emit_by_name::<()>("error", &[&msg]);
                     }
                 }
@@ -336,7 +336,7 @@ mod imp {
                     if !dismissed {
                         // TRANSLATORS: {message} is replaced with the error message
                         let tmpl = pgettext("Error message", "Unable to save file: {message}");
-                        let msg = tmpl.replace("{message}", &err.message());
+                        let msg = tmpl.replace("{message}", err.message());
                         self.obj().emit_by_name::<()>("error", &[&msg]);
                     }
                 }
@@ -384,7 +384,7 @@ mod imp {
 
                 for ext_list in self.obj().filter_custom_file_extensions() {
                     for ext in ext_list.split(',') {
-                        custom_filter.add_suffix(&ext.trim().trim_start_matches('.'));
+                        custom_filter.add_suffix(ext.trim().trim_start_matches('.'));
                     }
                 }
                 filter_store.append(&custom_filter);
@@ -423,7 +423,7 @@ mod imp {
 
             match result {
                 Ok((data, _tags)) => {
-                    if data.len() > 0 {
+                    if !data.is_empty() {
                         if let Some(source_buffer) = self
                             .source_view
                             .buffer()

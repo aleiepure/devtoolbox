@@ -204,7 +204,7 @@ mod imp {
             let settings = Settings::new(APP_ID);
             if settings
                 .strv("favorite-tools")
-                .contains(&tool_id.to_string())
+                .contains(tool_id.to_string())
             {
                 self.mark_favorite_button.set_icon_name("star-delete");
                 self.mark_favorite_button

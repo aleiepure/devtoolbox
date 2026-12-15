@@ -138,7 +138,7 @@ fn pretty_print(text: &str, language: &str, indent_width: u32) -> Result<String,
     let result = format_text(FormatTextOptions {
         path: Path::new(filename),
         extension: None,
-        text: text.into(),
+        text,
         config: &config,
         external_formatter: None,
         memory: &memory,

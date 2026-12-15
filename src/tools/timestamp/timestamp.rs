@@ -118,13 +118,10 @@ mod imp {
         async fn on_signal_clicked_timestamp_paste_button(&self) {
             let clipboard = gdk::Display::default().unwrap().clipboard();
             let result = clipboard.read_text_future().await;
-            match result {
-                Ok(Some(text)) => {
-                    if let Ok(value) = text.as_str().parse::<f64>() {
-                        self.timestamp_spinrow.set_value(value);
-                    }
+            if let Ok(Some(text)) = result {
+                if let Ok(value) = text.as_str().parse::<f64>() {
+                    self.timestamp_spinrow.set_value(value);
                 }
-                _ => {}
             }
         }
 

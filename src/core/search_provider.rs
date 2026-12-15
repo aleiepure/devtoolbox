@@ -277,7 +277,7 @@ mod imp {
                 };
 
                 let dict = glib::VariantDict::new(None);
-                dict.insert("id", &meta.id);
+                dict.insert("id", meta.id);
                 dict.insert("name", &meta.title);
                 dict.insert("description", &meta.description);
 
@@ -287,7 +287,7 @@ mod imp {
             }
 
             let child_type = glib::VariantTy::new("a{sv}").expect("Built-in type a{sv}");
-            glib::Variant::array_from_iter_with_type(&child_type, &dicts)
+            glib::Variant::array_from_iter_with_type(child_type, &dicts)
         }
     }
 }
@@ -318,8 +318,12 @@ fn launch_app(flag: &str, value: &str) {
     let bin = std::env::args()
         .next()
         .unwrap_or_else(|| "devtoolbox".into());
-    std::process::Command::new(&bin)
+    let mut child = std::process::Command::new(&bin)
         .args([flag, value])
         .spawn()
         .expect("Application failed to start");
+
+    std::thread::spawn(move || {
+        let _ = child.wait();
+    });
 }

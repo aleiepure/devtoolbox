@@ -20,10 +20,10 @@ pub trait StringCase {
     fn to_reverse_alternating_case(&self) -> String;
 }
 
-fn map_lines(input: &str, mut transform: impl FnMut(&str) -> String) -> String {
+fn map_lines(input: &str, transform: impl FnMut(&str) -> String) -> String {
     input
         .split('\n')
-        .map(|line| transform(line))
+        .map(transform)
         .collect::<Vec<String>>()
         .join("\n")
 }
