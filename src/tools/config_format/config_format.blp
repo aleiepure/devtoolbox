@@ -93,6 +93,7 @@ template $ConfigFormatWidget: Adw.Bin {
               highlight-syntax: true;
               highlight-current-line: true;
               editable: true;
+              monospace: true;
               
               allow-drag-and-drop: true;
               dragging: bind template.dragging;
@@ -113,6 +114,8 @@ template $ConfigFormatWidget: Adw.Bin {
               show-line-numbers: true;
               highlight-syntax: true;
               highlight-current-line: false;
+              monospace: true;
+
               saved => $on_signal_output_area_saved() swapped;
               error => $on_signal_output_area_error() swapped;
             }

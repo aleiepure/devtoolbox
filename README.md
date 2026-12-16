@@ -10,8 +10,8 @@ SPDX-License-Identifier: GPL-3.0-or-later
 </div>
 
 <div align="center">
-  <a href="https://github.com/aleiepure/devtoolbox/actions/workflows/build.yml" title="Build">
-    <img src="https://github.com/aleiepure/devtoolbox/actions/workflows/build.yml/badge.svg" alt="Build status"/>
+  <a href="https://github.com/aleiepure/devtoolbox/actions/workflows/ci.yml" title="Build">
+    <img src="https://github.com/aleiepure/devtoolbox/actions/workflows/ci.yml/badge.svg" alt="Build status"/>
   </a>
   <a href="https://github.com/aleiepure/devtoolbox/blob/main/LICENSES/GPL-3.0-or-later.txt">
     <img src="https://img.shields.io/badge/License-GPL--3.0-blue.svg" alt="GPL 3 License">
