@@ -9,8 +9,8 @@ use adw::subclass::prelude::*;
 use gtk::prelude::*;
 use gtk::{gdk, gio, glib, glib::Properties, CompositeTemplate};
 
-use std::cell::RefCell;
 use gettextrs::gettext;
+use std::cell::RefCell;
 
 use crate::core::widgets::TextArea;
 

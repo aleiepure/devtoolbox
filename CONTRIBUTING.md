@@ -1,79 +1,93 @@
 # Contributing
 
-This app is written in Rust.
+## About
 
-## Dependencies
+Dev Toolbox is a GTK4 + libadwaita application written in Rust. Building is handled
+via Meson. The only supported packaging format is Flatpak.
 
-|Dependency|Description|
-|---|---|
-|`gettextrs`|Provides gettext functionality for translations|
-|`gtk-rs`|GTK bindings for Rust|
-|`inventory`|Used to auto-register tools without explicitly listing them|
+Unless the user is a developer, it is strongly recommended to install the application
+from [Flathub](https://flathub.org/apps/me.iepure.devtoolbox) instead of following
+the instructions below.
 
+## Development Build
 
-## Packaging
+For local development, Dev Toolbox can be built and run from source code.
 
-The only supported packaging method is Flatpak. 
+Prerequisites to be installed on your system:
 
-## Add a custom widget
+- `org.gnome.Platform 51` (flatpak)
+- `org.gnome.Sdk 51` (flatpak)
+- `flatpak-builder` (system package manager)
 
-Each custom widget has its owm module inside `src/core/widgets/<widget-name>`.
+> [!NOTE]
+> Versions might drift over time. Always match the versions of `org.gnome.Platform` and
+> `org.gnome.Sdk` with the ones listed under `runtime-version` in the
+> [manifest file](./me.iepure.devtoolbox.yaml).
 
-Add a `subdir('<widget-name>')` statement in `src/core/widgets/meson.build`.
+> [!important]
+> Make sure to uninstall the release version of Dev Toolbox from [Flathub](https://flathub.org/apps/me.iepure.devtoolbox) before running the development build. Both
+> versions share the same ID and will conflict with each other.
 
-Each widget contains: 
+```shell
+git clone https://github.com/aleiepure/devtoolbox.git && cd devtoolbox
+mkdir _repo _build
+flatpak-builder --repo=_repo --force-clean --user _build me.iepure.devtoolbox.yaml
+flatpak remote-add --user devtoolbox _repo --no-gpg-verify
+flatpak install --user devtoolbox me.iepure.devtoolbox
+```
 
-- `mod.rs`
-- `<widget-name>.blp`
-- `<widget-name>.rs`
+> [!tip]
+> It is recommended to use the [Flatpak extension for VS Code](https://marketplace.visualstudio.com/items?itemName=bilelmoussaoui.flatpak-vscode) to simply the
+> development process.
 
-Add an entry in gresource for the `.ui` file and in `src/meson.build` to compile the blueprint.
+### Bundle Generation
 
-## Adding a new tool
+To generate a `.flatpak` bundle for distribution, run the following command:
 
-A tool is a collection of information about a functionality available in the app. It's made up of several metadata and a widget that implements the UI.
+```shell
+flatpak build-export --arch=x86_64 _repo _build
+flatpak build-bundle --arch=x86_64 _repo output.flatpak me.iepure.devtoolbox
+```
 
-Each tool has its own module inside `src/tools/<tool-id>`. Inside each tool has the following files:
+The generated `output.flatpak` file can be distributed and installed on any system
+with Flatpak support.
 
-- `mod.rs`
-- `<tool-id>.rs`
-- `<tool-id>.blp`
-- any other file needed to implement its logic
+## Translations
 
-Inside `mod.rs` define the tool's metadata via the `define_tool!` macro. It takes the following parameters:
+Translations are handled via [Weblate](https://hosted.weblate.org/engage/devtoolbox/).
+If you want to contribute to translations, please follow the instructions available
+on Weblate.
 
-- `widget`: Object type of the widget to be shown
-- `id`: unique name for the tool inside the app (snake_case)
-- `title`: title shown at the top of the widget. If `sidebar_title` is not provided, also used for the sidebar
-- `description`: subtitle shown under the title at the top of the widget. Also used for sidebar tooltip on hover
-- `sidebar_title`: override the title shown in the sidebar. Set to `None` if not required
-- `category`: one of the available categories. Affects the position in the sidebar and search
-- `keywords`: keywords for searching
+When contributing to the codebase, please make sure to mark all strings for translation
+using `gettext` (`gettextrs` crate in Rust and `_()` in blueprint files). Translation
+templates are updated by running the `./utils/gen-po.sh` script.
 
-Tool icon in the sidebar is an svg named `<tool_id>_symbolic.svg` placed in `data/icons/symbolic/tools/`. Make sure to add an entry in the `gresource.xml` file as well.
+## Code Style and Linting
 
-Make sure to add a line in `src/meson.build` around line 51 to compile the tool's blueprint file and update the `gresource.xml`
-with a new line for the tool.
+Code style is enforced via CI checks using `clippy`, `rustfmt` and
+`blueprint-compiler`'s linter. Run these tools in a flatpak build terminal to
+ensure passing checks before submitting a pull request.
 
-In `gschema.xml` add a choice for the `last-tool` key (around line 25) with the tool id.
+```shell
+cargo clippy --all-targets -- -D warnings
+cargo fmt --all -- --check
+./utils/lint-blueprint.sh
+```
 
-In `src/tools/mod.rs` add a new line in the `ALL_TOOLS` array formatted as such: `&<tool_id>::<TOOL_ID>_TOOL_METADATA,`.
+## AI Use
 
-All tools need to have a toast overlay, the tool title widget at the top (bound to title and description from metadata), 
-options if needed and the rest of the ui. Make sure width is consistent across all tools.
+Generative AI tools are allowed under the following conditions:
 
-> [!TIP]
-> To simplify these steps, use the `new-tool.sh` script included in the repo.
-> 
-> `./new-tool.sh <tool_id>`
+- **No unreviewed output**: All output generated by AI tools including code, text,
+translations, and documentation must not be copied and pasted verbatim into the
+codebase. Every change must be reviewed and understood by a human contributor before
+submission.
+- **Human accountability**: Human contributors are fully responsible for the quality,
+correctness, security, licensing, and maintainability of everything submitted, including
+AI-generated content. Any change must be manually verified and tested in the running
+application.
+- **No low-effort submissions**: Issues and pull requests that consist solely of
+unreviewed, machine-generated content (aka "Slop") will be closed without review.
 
-<!-- ## Translations
-
-Translatable strings are gathered via gettext. List all files that contain translatable 
-strings in `po/POTFILES.in`. List all supported languages in `po/LINGUAS`.
-
-Generate the translation template with `` in a Flatpak build terminal. Update the
-current translations with the new template by calling `` in a Flatpak build terminal.
-
-After committing, WebLate will pick up the changes. Use the website for actual
-translation work. -->
+**TLDR**: AI tools yes, but you are responsible for the output. If you cannot
+explain it in you own words, you should not submit it.

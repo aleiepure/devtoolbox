@@ -1,6 +1,7 @@
 # GNOME Builder
 build/
 _build/
+_repo/
 builddir/
 build-aux/app
 build-aux/.flatpak-builder/

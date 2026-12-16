@@ -36,6 +36,15 @@ cleanup:
   - "*.a"
 
 modules:
+  # Blueprint compiler is included in the flatpak runtime, but the shipped version
+  # ignores lint ignores. Temporary workaround until a new version it bundled.
+  - name: blueprint-compiler
+    buildsystem: meson
+    cleanup: ["*"]
+    sources:
+    - type: git
+      url: https://gitlab.gnome.org/jwestman/blueprint-compiler
+      commit: ddf3710f0676ffa1971d0f6ace5aed7a9b2181dd
   - name: devtoolbox
     builddir: true
     buildsystem: meson
