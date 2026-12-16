@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: devtoolbox\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 18:48+0100\n"
+"POT-Creation-Date: 2026-12-16 13:41+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -70,7 +70,7 @@ msgid "Includes:"
 msgstr ""
 
 #: data/me.iepure.devtoolbox.metainfo.xml.in:31
-msgid "JSON to YAML converter and vice-versa"
+msgid "Converters between different data formats (JSON, YAML, TOML)"
 msgstr ""
 
 #: data/me.iepure.devtoolbox.metainfo.xml.in:32
@@ -78,31 +78,35 @@ msgid "CRON expressions parser"
 msgstr ""
 
 #: data/me.iepure.devtoolbox.metainfo.xml.in:33
-msgid "GZip compressor and decompressor"
+msgid "Formatters and minifiers for common programming languages"
 msgstr ""
 
 #: data/me.iepure.devtoolbox.metainfo.xml.in:34
-msgid "Formatters for common programming languages"
+msgid "Hash generator"
 msgstr ""
 
 #: data/me.iepure.devtoolbox.metainfo.xml.in:35
-msgid "Hash generators"
-msgstr ""
-
-#: data/me.iepure.devtoolbox.metainfo.xml.in:36
 msgid "Regex tester"
 msgstr ""
 
-#: data/me.iepure.devtoolbox.metainfo.xml.in:37
-msgid "Markdown Previewer"
+#: data/me.iepure.devtoolbox.metainfo.xml.in:36
+msgid "Much more…"
 msgstr ""
 
-#: data/me.iepure.devtoolbox.metainfo.xml.in:38
-msgid "Image converters"
+#: data/me.iepure.devtoolbox.metainfo.xml.in:60
+msgid "Configuration Format Converter"
 msgstr ""
 
-#: data/me.iepure.devtoolbox.metainfo.xml.in:39
-msgid "Much more..."
+#: data/me.iepure.devtoolbox.metainfo.xml.in:64
+msgid "Hash Generator"
+msgstr ""
+
+#: data/me.iepure.devtoolbox.metainfo.xml.in:68
+msgid "Timestamp Converter"
+msgstr ""
+
+#: data/me.iepure.devtoolbox.metainfo.xml.in:72
+msgid "Side Navigation"
 msgstr ""
 
 #: src/core/application.rs:42
@@ -389,7 +393,7 @@ msgstr ""
 #: src/core/widgets/image_area/image_area.rs:445
 #: src/core/widgets/text_area/text_area.rs:506
 #: src/core/widgets/text_area/text_area.rs:672
-msgid "Loading..."
+msgid "Loading…"
 msgstr ""
 
 #: src/core/widgets/image_area/image_area.rs:495
@@ -463,7 +467,7 @@ msgstr ""
 msgid "Input"
 msgstr ""
 
-#: src/encoders/encoder.rs:50 src/tools/config_format/config_format.blp:108
+#: src/encoders/encoder.rs:50 src/tools/config_format/config_format.blp:109
 msgid "Output"
 msgstr ""
 
@@ -2133,7 +2137,7 @@ msgid "Known Hash"
 msgstr ""
 
 #: src/tools/hash/hash.rs:184
-msgid "Computing..."
+msgid "Computing…"
 msgstr ""
 
 #: src/tools/hash/mod.rs:19

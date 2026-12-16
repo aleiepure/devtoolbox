@@ -17,7 +17,7 @@ TEMP_POTFILES=$(mktemp)
 find src -type f \( -name "*.blp" -o -name "*.rs" -o -name "*.ui" \) | while read -r file; do
     case "$file" in
         *.blp|*.ui)
-            # Check for _("...") pattern in blueprint/UI files
+            # Check for _("…") pattern in blueprint/UI files
             if grep -q '_("' "$file" 2>/dev/null; then
                 echo "$file"
             fi

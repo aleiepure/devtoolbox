@@ -181,7 +181,7 @@ mod imp {
 
             for (row, algorithm) in rows {
                 row.set_working(true);
-                row.set_text(&gettext("Computing..."));
+                row.set_text(&gettext("Computing…"));
 
                 let file = file.clone();
                 let obj = self.obj().downgrade();

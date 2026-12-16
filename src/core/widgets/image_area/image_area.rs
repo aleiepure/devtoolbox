@@ -130,7 +130,7 @@ mod imp {
         default_save_filename: RefCell<String>,
 
         /// The label shown when loading a file. Useful when opening large files that may take some time to load. Defaults
-        /// to "Loading..." in the current locale.
+        /// to "Loading…" in the current locale.
         #[property(set, get, type = String)]
         loading_label: RefCell<String>,
 
@@ -442,7 +442,7 @@ mod imp {
 
             // Set default loading label
             if self.loading_label.borrow().is_empty() {
-                self.obj().set_loading_label(gettext("Loading..."));
+                self.obj().set_loading_label(gettext("Loading…"));
             }
 
             // Error state

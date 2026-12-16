@@ -43,7 +43,7 @@ the most common daily development problems:
 - Formatters for common languages
 - Hash generators
 - Regex tester
-- Much more...
+- Much more…
 
 ## Install
 
